@@ -1,0 +1,29 @@
+# Build outputs & extracted game data (never commit original game files)
+/build/out/
+/game/
+/sdk/
+*.iso
+*.nrg
+*.cue
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.bin
+
+# Python / editor / OS noise
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

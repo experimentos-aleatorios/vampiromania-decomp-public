@@ -13,6 +13,7 @@ int32_t _floadlanguagefile(BBStr * filename) {
     (void)phrase_count;
     struct _tphrase * cur_phrase = NULL;
     (void)cur_phrase;
+    phrase_count = 0.0f;
     _vglangfile = 0;
     _vglangfile = _freadfile(__bbStrLoad(&filename));
     for (int32_t _each_1 = __bbObjEachFirst(&cur_phrase, &_tphrase_type); _each_1; _each_1 = __bbObjEachNext(&cur_phrase)) {
@@ -35,9 +36,6 @@ int32_t _floadlanguagefile(BBStr * filename) {
         }
     }
     _fclosefile(_vglangfile);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(filename);
     __bbStrRelease(line_str);
     __bbObjRelease((BBObj *)cur_phrase);
@@ -82,6 +80,7 @@ BBStr * _fmsg(BBStr * key) {
     (void)unset_false;
     struct _tphrase * cur_phrase = NULL;
     (void)cur_phrase;
+    match_pos = 0.0f;
     do {
         found_flag = unset_false;
         match_pos = (float)(_finstr(__bbStrLoad(&_vglangindex), _flower(__bbStrLoad(&key)), bb_f2i((match_pos + 1.0f))));

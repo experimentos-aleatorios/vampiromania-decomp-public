@@ -1,0 +1,930 @@
+; Auto-lifted Blitz3D Type and Global declarations (87 Types, 85 Globals)
+
+Type gameskeleton
+    Field target_fps
+    Field game_speed#
+    Field frame_period
+    Field use_tween
+    Field use_update_world
+    Field use_render_world
+    Field fps_timer#
+    Field frame_count
+    Field avg_fps#
+    Field cur_fps#
+    Field tween#
+    Field frame_time
+    Field resume_flag
+    Field end_game
+End Type
+Type tangles
+    Field x#[1]
+    Field y#[1]
+    Field z#[1]
+End Type
+Type tparticle_range
+    Field min_val#
+    Field max_val#
+End Type
+Type tparticle_color
+    Field r#
+    Field g#
+    Field b#
+End Type
+Type tparticle_vector
+    Field x#
+    Field y#
+    Field z#
+End Type
+Type tparticle_def
+    Field entity
+    Field sizes.tparticle_range[1]
+    Field colors.tparticle_color[1]
+    Field life_range.tparticle_range
+    Field alphas#[1]
+    Field damping#
+    Field chaos#
+    Field bounce#
+    Field stretch#
+    Field rotate
+End Type
+Type tparticle
+    Field active
+    Field entity
+    Field vel_x#
+    Field vel_y#
+    Field vel_z#
+    Field max_life#
+    Field life#
+    Field start_size#
+    Field end_size#
+End Type
+Type temitter
+    Field rate#
+    Field num_particles
+    Field pool_size
+    Field spawn_accum#
+    Field time_left#
+    Field auto_free
+    Field state
+    Field owns_parent
+    Field parent
+    Field spawn_pivot
+    Field particle_def.tparticle_def
+    Field pos_offset.tparticle_vector
+    Field pos_spread.tparticle_vector
+    Field speed_offset.tparticle_vector
+    Field speed_spread.tparticle_vector
+    Field velocity.tparticle_vector
+    Field global_speed.tparticle_vector
+    Field seek_entity
+    Field seek_force#
+    Field prev_pos.tparticle_vector
+    Field particles.tparticle[200]
+    Field auto_velocity
+End Type
+Type gmesh
+    Field entity
+    Field name$
+    Field mesh_type
+    Field detail_texture
+    Field next_mesh.gmesh
+End Type
+Type gentfield
+    Field name$
+    Field value$
+    Field next_field.gentfield
+End Type
+Type gentframe
+    Field pos_x#
+    Field pos_y#
+    Field pos_z#
+    Field pitch#
+    Field yaw#
+    Field roll#
+    Field scale_x#
+    Field scale_y#
+    Field scale_z#
+    Field frame_time#
+    Field next_frame.gentframe
+End Type
+Type gentity
+    Field name$
+    Field entity
+    Field mesh_type
+    Field detail_texture
+    Field parent
+    Field base_frame.gentframe
+    Field keyframes.gentframe
+    Field anim_time#
+    Field anim_playing
+    Field anim_forward
+    Field anim_mode
+    Field anim_speed#
+    Field anim_length#
+    Field shininess#
+    Field alpha#
+    Field color_r#
+    Field color_g#
+    Field color_b#
+    Field blend
+    Field fx
+    Field visible
+    Field params$[5]
+    Field fields.gentfield
+    Field user_data.gentusr
+    Field world.glworld
+    Field next_entity.gentity
+End Type
+Type genv
+    Field ambient_r#
+    Field ambient_g#
+    Field ambient_b#
+    Field skybox_enabled
+    Field skybox_path$
+    Field skybox_scale#
+    Field skybox_offset_y#
+    Field fog_mode
+    Field fog_r#
+    Field fog_g#
+    Field fog_b#
+    Field fog_near#
+    Field fog_far#
+    Field cls_r#
+    Field cls_g#
+    Field cls_b#
+    Field cam_near#
+    Field cam_far#
+    Field skybox_entity
+End Type
+Type glworld
+    Field filename$
+    Field entities.gentity
+    Field env.genv
+    Field camera
+End Type
+Type guid8
+    Field id
+End Type
+Type guid16
+    Field id
+End Type
+Type guid32
+    Field id
+End Type
+Type untweenparams
+    Field entity
+    Field command
+    Field is_global
+    Field delay_frames
+    Field param_1#
+    Field param_2#
+    Field param_3#
+End Type
+Type phrase
+    Field key$
+    Field value$
+End Type
+Type soundgroup
+    Field volume#
+    Field enabled
+End Type
+Type soundparams
+    Field available
+    Field enabled
+    Field master_volume#
+    Field music_enabled
+    Field music_channel
+    Field music_volume#
+    Field groups.soundgroup[2]
+    Field channel_count
+    Field init_time_ms
+End Type
+Type sound
+    Field group.soundgroup
+    Field filename$
+    Field is_3d
+    Field sound_handle
+End Type
+Type soundchannel
+    Field channel_handle
+    Field priority#
+    Field volume#
+    Field pitch
+    Field sound.sound
+End Type
+Type hqimage
+    Field id
+    Field image_handle
+    Field x
+    Field y
+End Type
+Type hqsound
+    Field id
+    Field sound_handle
+    Field channel_handle
+    Field volume#
+End Type
+Type hqtext
+    Field id
+    Field content$
+    Field x
+    Field y
+    Field center_x
+End Type
+Type mapsound
+    Field filename$
+    Field sound_handle
+    Field ref_count
+    Field is_3d
+    Field next_sound.mapsound
+End Type
+Type gentusr
+    Field parsed
+    Field usable
+    Field class_id
+    Field target_name$
+    Field target$
+    Field kill_target$
+    Field killed
+    Field health#
+    Field dmg_types
+    Field player_spawn.tplayer_spawn
+    Field func_skyplane.tfunc_skyplane
+    Field particle_emitter.tparticle_emitter
+    Field trigger_touch.ttrigger_touch
+    Field mana_fountain.tmana_fountain
+    Field func_animate.tfunc_animate
+    Field message.tmessage
+    Field func_item.tfunc_item
+    Field func_button.tfunc_button
+    Field monster_eyes.tmonster_eyes
+    Field func_changelevel.tfunc_changelevel
+    Field func_waterplane.tfunc_waterplane
+    Field func_sound.tfunc_sound
+    Field trigger_hurt.ttrigger_hurt
+    Field monster_spitplant.tmonster_spitplant
+    Field monster_magictree.tmonster_magictree
+    Field func_looserocks.tfunc_looserocks
+    Field func_keyfit.tfunc_keyfit
+    Field monster_ghost.tmonster_ghost
+    Field monster_zombie.tmonster_zombie
+    Field trigger_count.ttrigger_count
+    Field func_coltype.tfunc_coltype
+    Field monster_vlad.tmonster_vlad
+    Field path_point.tpath_point
+    Field func_env.tfunc_env
+    Field func_glass.tfunc_glass
+    Field func_portal.tfunc_portal
+    Field monster_batdemon.tmonster_batdemon
+    Field func_endgame.tfunc_endgame
+    Field trigger_spawnlevel.ttrigger_spawnlevel
+End Type
+Type tplayer_spawn
+    Field avatar_type
+    Field spawn_level
+End Type
+Type tfunc_skyplane
+    Field speed_x#
+    Field speed_z#
+End Type
+Type tparticle_emitter
+    Field unused_0
+    Field emitter.temitter
+End Type
+Type ttrigger_touch
+    Field wait_timer#
+    Field wait_time#
+    Field retouch
+    Field touched
+    Field remaining_count
+    Field no_sneak
+    Field msg_key$
+End Type
+Type tmana_fountain
+    Field amount#
+    Field max_amount#
+    Field recharge_rate#
+    Field recharge_delay#
+    Field fountain_type
+    Field beam_entity
+    Field beam_fade_timer#
+    Field emitter.temitter
+    Field base_emit_rate#
+    Field base_chaos#
+    Field active
+End Type
+Type tfunc_animate
+    Field anim_mode
+    Field anim_time#
+    Field anim_speed#
+    Field target_entity.gentity
+    Field map_sound.mapsound
+    Field sound_channel
+    Field volume
+End Type
+Type tmessage
+    Field msg_key$
+    Field wait_time#
+    Field broadcast
+End Type
+Type tfunc_item
+    Field item_id
+    Field picked_up
+    Field msg_key$
+    Field pickup_sound.mapsound
+End Type
+Type tfunc_button
+    Field activate_sound.mapsound
+End Type
+Type tmonster_eyes
+    Field emitter.temitter
+    Field cooldown_timer#
+End Type
+Type tfunc_changelevel
+    Field target_level
+    Field remain_msg_count
+    Field remain_msg_key$
+End Type
+Type tfunc_waterplane
+    Field anim_speed#
+    Field depth#
+    Field frame_accum#
+    Field cur_frame
+    Field anim_texture
+    Field last_frame
+    Field forward_dir
+    Field anim_mode
+    Field has_anim_tex
+End Type
+Type tfunc_sound
+    Field volume#
+    Field map_sound.mapsound
+    Field source_entity.gentity
+    Field sound_channel
+End Type
+Type ttrigger_hurt
+    Field damage#
+    Field wait_time#
+    Field wait_timer#
+End Type
+Type tmonster_spitplant
+End Type
+Type tmonster_magictree
+End Type
+Type tfunc_looserocks
+    Field trigger_box.gentity
+    Field spawn_rate#
+    Field spawn_accum#
+    Field half_extent_x#
+    Field half_extent_y#
+    Field half_extent_z#
+End Type
+Type tfunc_keyfit
+    Field item_id
+    Field locked
+    Field notify_on_fit
+    Field no_key_msg_key$
+    Field clear_msg_key$
+    Field touched
+End Type
+Type tmonster_ghost
+End Type
+Type tmonster_zombie
+End Type
+Type ttrigger_count
+    Field remaining_count
+    Field triggered
+End Type
+Type tfunc_coltype
+    Field col_type
+End Type
+Type tmonster_vlad
+    Field path_name$
+End Type
+Type tpath_point
+    Field path_type$
+End Type
+Type waypoint
+    Field x#
+    Field y#
+    Field z#
+    Field next_waypoint.waypoint
+End Type
+Type tfunc_env
+    Field fog_r#
+    Field fog_g#
+    Field fog_b#
+    Field fog_near#
+    Field fog_far#
+    Field active
+End Type
+Type tfunc_glass
+End Type
+Type tfunc_portal
+    Field sprite_entity
+    Field anim_texture
+    Field cur_frame
+    Field frame_accum#
+    Field spawned_handles[4]
+    Field spawned_count
+    Field prev_health#
+    Field spawn_timer#
+    Field hurt_timer#
+    Field destroyed
+End Type
+Type tmonster_batdemon
+    Field path_name$
+End Type
+Type tfunc_endgame
+    Field state
+End Type
+Type ttrigger_spawnlevel
+    Field spawn_level
+End Type
+Type avataraction
+    Field action_type
+    Field started
+    Field timer#
+    Field stuck_timer#
+    Field last_dist#
+    Field target_gentity.gentity
+    Field target_avatar.avatar
+    Field mana_bolt.manabolt
+    Field phase
+    Field fatigue_rate#
+    Field mode
+    Field speed#
+    Field unused_12#
+    Field unused_13#
+    Field unused_14#
+    Field target_x#
+    Field target_y#
+    Field target_z#
+    Field next_action.avataraction
+End Type
+Type avatar
+    Field avatar_class
+    Field radius#
+    Field cur_action.avataraction
+    Field owner.player
+    Field entity
+    Field vel_x#
+    Field vel_y#
+    Field vel_z#
+    Field prev_x#
+    Field prev_y#
+    Field prev_z#
+    Field pos_reset
+    Field frame_vel_x#
+    Field frame_vel_y#
+    Field frame_vel_z#
+    Field is_dead
+    Field on_ground
+    Field is_parented
+    Field health#
+    Field mana#
+    Field fatigue#
+    Field items[3]
+    Field item_count
+    Field has_shield
+    Field shield_scale#
+    Field has_crossbow
+    Field spawn_level
+    Field invulnerable
+    Field state
+    Field fade_timer#
+    Field ai_gentity.gentity
+    Field box_gentity.gentity
+    Field mana_emitter.temitter
+    Field ai_counter
+    Field sound_channel
+    Field shield_channel
+    Field footstep_channel
+    Field delete_queued
+    Field cam_pitch#
+    Field cam_yaw#
+    Field selected
+    Field waypoints.waypoint
+    Field next_avatar.avatar
+End Type
+Type player
+    Field id
+    Field name$
+    Field avatar_count
+    Field avatars.avatar[3]
+    Field next_player.player
+End Type
+Type manabolt
+    Field entity
+    Field trail_emitter.temitter
+    Field seek_emitter.temitter
+    Field launched
+    Field life#
+    Field supercharged
+End Type
+Type firebolt
+    Field entity
+    Field life#
+End Type
+Type spitslime
+    Field entity
+    Field life#
+End Type
+Type fallingrock
+    Field entity
+    Field life#
+    Field vel_y#
+End Type
+Type fireball
+    Field vel_x#
+    Field vel_y#
+    Field vel_z#
+    Field entity
+    Field fire_emitter.temitter
+    Field smoke_emitter.temitter
+    Field life#
+    Field bounce_count
+End Type
+Type homingbat
+    Field entity
+    Field life#
+    Field speed#
+    Field anim_timer#
+    Field anim_frame
+    Field homing_timer#
+    Field target_entity
+End Type
+Type game
+    Field local_player.player
+    Field player_list.player
+    Field queued_level
+    Field level_fade_out#
+    Field level_fade_in#
+    Field level_started
+    Field current_level
+    Field spawn_level
+    Field fullhud_sprite
+    Field fullhud_locked
+    Field game_time_ms
+    Field rng_seed
+    Field avatar_list.avatar
+    Field world.glworld
+End Type
+Type scrmessage
+    Field message$
+    Field time_left#
+End Type
+Type interface
+    Field petru_portrait
+    Field petru_life_icon
+    Field petru_life_bar
+    Field ecaterina_portrait
+    Field ecaterina_life_icon
+    Field ecaterina_life_bar
+    Field ecaterina_mana_icon
+    Field ecaterina_mana_bar
+    Field teodor_portrait
+    Field teodor_life_icon
+    Field teodor_life_bar
+    Field btn_sneak_off
+    Field btn_walk_off
+    Field btn_run_off
+    Field btn_sneak_on
+    Field btn_walk_on
+    Field btn_run_on
+    Field button_spacing#
+    Field scale_x#
+    Field scale_y#
+    Field item_icons[6]
+End Type
+Type tsavegame
+    Field level
+    Field game_time_ms
+End Type
+Type tscrolltext
+    Field line_text$
+    Field y
+End Type
+Type tscrollsets
+    Field loop_scroll
+    Field text_x
+    Field step_delay_sec#
+    Field last_tick_ms
+End Type
+Type tvideocardlist
+    Field driver_index
+    Field driver_name$
+End Type
+Type tvideomodelist
+    Field list_index
+    Field gfx_mode_index
+    Field width
+    Field height
+    Field depth
+End Type
+Type tmenuinfo
+    Field menu_count
+    Field pointer_hit_img
+    Field pointer_img
+    Field font_name$
+    Field font_handle
+    Field font_height
+    Field font_bold
+    Field font_italic
+    Field font_underline
+    Field text_r
+    Field text_g
+    Field text_b
+    Field video_mode_count
+    Field origin_x
+    Field origin_y
+    Field current_driver
+    Field unused_16
+    Field unused_17
+End Type
+Type tmenuroot
+    Field name$
+    Field bg_img
+    Field x
+    Field y
+End Type
+Type tmenuimage
+    Field name$
+    Field parent_menu$
+    Field img
+    Field x
+    Field y
+    Field visible
+End Type
+Type tmenubutton
+    Field name$
+    Field parent_menu$
+    Field x
+    Field y
+    Field img_off
+    Field img_on
+    Field hovered
+    Field target_menu$
+    Field visible
+End Type
+Type tmenucheckbox
+    Field name$
+    Field parent_menu$
+    Field x
+    Field y
+    Field img_off
+    Field img_on
+    Field checked
+    Field enabled
+    Field linked_bar$
+End Type
+Type tmenuprogressbar
+    Field name$
+    Field parent_menu$
+    Field dec_x
+    Field dec_y
+    Field dec_img_off
+    Field dec_img_on
+    Field dec_hovered
+    Field inc_x
+    Field inc_y
+    Field inc_img_off
+    Field inc_img_on
+    Field inc_hovered
+    Field min_value
+    Field max_value
+    Field value
+    Field step_size
+    Field show_value
+    Field bar_r
+    Field bar_g
+    Field bar_b
+    Field text_r
+    Field text_g
+    Field text_b
+    Field linked_checkbox$
+    Field unused_24
+End Type
+Type tmenuitembox
+    Field name$
+    Field parent_menu$
+    Field dec_x
+    Field dec_y
+    Field dec_img_off
+    Field dec_img_on
+    Field dec_hovered
+    Field inc_x
+    Field inc_y
+    Field inc_img_off
+    Field inc_img_on
+    Field inc_hovered
+    Field text_x
+    Field text_y
+    Field min_index
+    Field max_index
+    Field selected_index
+End Type
+Type tcreditsimage
+    Field top_img
+    Field top_x
+    Field top_y
+    Field bottom_img
+    Field bottom_x
+    Field bottom_y
+End Type
+Type resources
+    Field petru_mesh
+    Field petru_pain_sounds[3]
+    Field petru_dead_sound
+    Field petru_breath_sound
+    Field petru_jump_up_sounds[3]
+    Field petru_jump_down_sounds[3]
+    Field petru_respawn_sounds[3]
+    Field petru_crossbow_mesh
+    Field petru_fire_sound
+    Field firebolt_mesh
+    Field ecaterina_mesh
+    Field ecaterina_pain_sounds[3]
+    Field ecaterina_dead_sound
+    Field ecaterina_breath_sound
+    Field ecaterina_jump_up_sounds[3]
+    Field ecaterina_jump_down_sounds[3]
+    Field ecaterina_respawn_sounds[3]
+    Field mana_sprite
+    Field manabolt_mesh
+    Field ecaterina_fire_sound
+    Field ecaterina_hit_sound
+    Field ecaterina_charge_life_sound
+    Field ecaterina_mana_charge_sound
+    Field teodor_mesh
+    Field teodor_pain_sounds[3]
+    Field teodor_dead_sound
+    Field teodor_breath_sound
+    Field teodor_jump_up_sounds[3]
+    Field teodor_jump_down_sounds[3]
+    Field teodor_respawn_sounds[3]
+    Field teodor_shield_mesh
+    Field teodor_shield_up_sound
+    Field font_regular
+    Field font_bold
+    Field screen_message_sound
+    Field eyes_sprite
+    Field move_target_sprite
+    Field anchor_sprite
+    Field anchor_alpha#
+    Field select_avatar_sound
+    Field end_level_sound
+    Field walk_run_sound
+    Field spitplant_mesh
+    Field spitplant_laugh_sound
+    Field spitslime_mesh
+    Field spitplant_shot_sounds[2]
+    Field spitplant_fire_sounds[2]
+    Field spitslime_sprite
+    Field magic_tree_mesh
+    Field magic_tree_hit_sound
+    Field falling_rock_mesh
+    Field falling_rock_hit_sound
+    Field rock_fragment_sprite
+    Field ghost_mesh
+    Field ghost_spawn_sound
+    Field ghost_die_sound
+    Field ghost_hurt_sound
+    Field ghost_attack_sound
+    Field zombie_mesh
+    Field zombie_spawn_sound
+    Field zombie_die_sound
+    Field zombie_hurt_sound
+    Field zombie_attack_sound
+    Field batdemon_mesh
+    Field batdemon_idle_sounds[2]
+    Field batdemon_die_sound
+    Field batdemon_hurt_sounds[3]
+    Field batdemon_attack_sounds[2]
+    Field vlad_mesh
+    Field vlad_idle_sounds[2]
+    Field vlad_die_sound
+    Field vlad_hurt_sounds[3]
+    Field vlad_fire_sounds[2]
+    Field glass_piece_sprite
+    Field glass_break_sound
+    Field fireball_mesh
+    Field smoke_sprite
+    Field fire_sprite
+    Field fireball_hit_sound
+    Field fireball_shot_sound
+    Field homing_bat_texture
+End Type
+Type vcr
+    Field file
+    Field state
+    Field flags
+End Type
+Type controls
+    Field mouse_x
+    Field mouse_y
+    Field mouse_left_hit
+    Field mouse_right_hit
+    Field always_run
+    Field walk_mode
+    Field jump
+    Field select_next_avatar
+    Field select_avatar_1
+    Field select_avatar_2
+    Field select_avatar_3
+    Field multi_select
+    Field cam_yaw#
+    Field cam_pitch#
+    Field cam_zoom_in
+    Field cam_zoom_out
+    Field cam_height_up
+    Field cam_height_down
+    Field key_char
+    Field cheat_buffer$
+End Type
+
+Global g_gameskeleton.gameskeleton
+Global g_fdeltatime#
+Global g_ideltatime
+Global anglesix#
+Global anglesiy#
+Global anglesiz#
+Global gnumparsed
+Global g_otempmeshes.gmesh
+Global glw_file
+Global glw_tos
+Global gcurgent.gentity
+Global gcurglworld.glworld
+Global curguid8
+Global curguid16
+Global curguid32
+Global glangfile
+Global glangdescription
+Global glangindex$
+Global g_sound.soundparams
+Global g_hq_exitnow
+Global g_hq_subtitle
+Global g_hq_sound
+Global g_hq_width
+Global g_hq_height
+Global sblitzsysdllnamea101b6$
+Global sblitzsysdllversiona101b6$
+Global bchoosecolorfailedflaga101b6
+Global iblitzsyslasterrornumbera101b6
+Global sblitzsyslasterrordescriptiona101b6$
+Global g_bboxent
+Global g_bboxx#
+Global g_bboxy#
+Global g_bboxz#
+Global g_bboxsx#
+Global g_bboxsy#
+Global g_bboxsz#
+Global g_showcredits
+Global g_game.game
+Global g_curavatar.avatar
+Global g_numselavatars
+Global g_ijumptotime
+Global g_selcenterx#
+Global g_selcentery#
+Global g_selcenterz#
+Global g_interface.interface
+Global g_savegame.tsavegame
+Global g_savegamepath$
+Global g_savegamefilename$
+Global g_savegamecurrentslot
+Global g_scrolltext.tscrolltext
+Global g_scrolltimer.tscrollsets
+Global g_camtarget
+Global g_fcamheight#
+Global g_fcamdist#
+Global g_flastcamx#
+Global g_flastcamy#
+Global g_flastcamz#
+Global g_bdirtyangle
+Global g_bcancenter
+Global g_fcampitch#
+Global g_fcamyaw#
+Global g_res.resources
+Global g_vcr.vcr
+Global g_controls.controls
+Global g_walkmode
+Global g_iscrwidth
+Global g_iscrheight
+Global g_iscrdepth
+Global g_iscrmode
+Global g_bscrinfo
+Global g_bwire
+Global g_bwbuffer
+Global g_bhwmultitex
+Global g_bdither
+Global g_mirror
+Global g_detail
+Global g_voiceon
+Global g_musicon
+Global g_sfxon
+Global g_imusicvolume
+Global g_isfxvolume
+Global g_playername$
+Global g_drive_letter$
+Global g_mousex
+Global g_mousey

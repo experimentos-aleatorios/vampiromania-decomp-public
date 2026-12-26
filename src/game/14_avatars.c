@@ -6,7 +6,6 @@ void _favatarpetru_create(struct _tavatar * av) {
     (void)av;
     (av)->entity = _fcopyentity((_vg_res)->petru_mesh, 0);
     (av)->radius = 0.5f;
-    return;
 }
 
 /* _favatarpetru_loop @ 0x030a70 (1488 B) */
@@ -15,8 +14,6 @@ void _favatarpetru_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -30,14 +27,13 @@ void _favatarpetru_loop(struct _tavatar * av, int32_t collision_pass) {
     } else {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 _favatarfstepssounds(av, action, 0.5f, 1.2f, 1.8f);
                 _favatarwalkdefaultloop(av, action, 1.0f, 2.3f, 4.8000002f, 0.0099999998f);
                 break;
             case 2:
-                if (_favatarshotdefaultloop(av, action, 9, 5.0f) != 0) {
+                if (_favatarshotdefaultloop(av, action, 9, 5.0f, 0.30000001f) != 0) {
                     dx = (action)->target_x - _fentityx((av)->entity, 0);
                     dy = (action)->target_y - _fentityy((av)->entity, 0);
                     dz = (action)->target_z - _fentityz((av)->entity, 0);
@@ -72,8 +68,6 @@ void _favatarpetru_loop(struct _tavatar * av, int32_t collision_pass) {
         (void)_favatarbreathsounds(av, (_vg_res)->petru_breath_sound, 0.80000001f, 0.1f);
         (void)_favatarapplygravity(av, 7, 9.8000002f);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
 }
 
@@ -81,10 +75,7 @@ L_leave:;
 void _favatarpetru_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_favatarwalkdefaultstart(av, action, 3, 2, 4);
         break;
@@ -125,17 +116,13 @@ void _favatarpetru_startaction(struct _tavatar * av, struct _tavataraction * act
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    return;
 }
 
 /* _favatarpetru_endaction @ 0x031460 (304 B) */
 void _favatarpetru_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_fgchannelvolume((av)->footstep_channel, 0.0f);
         break;
@@ -144,7 +131,6 @@ void _favatarpetru_endaction(struct _tavatar * av, struct _tavataraction * actio
         (av)->sound_channel = _fplaygsound((_vg_res)->petru_respawn_sounds[_frand(0, 2)], (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         break;
     }
-    return;
 }
 
 /* _favatarpetrugetcrossbow @ 0x031590 (304 B) */
@@ -172,7 +158,6 @@ void _favatarecaterina_create(struct _tavatar * av) {
     (void)av;
     (av)->entity = _fcopyentity((_vg_res)->ecaterina_mesh, 0);
     (av)->radius = 0.80000001f;
-    return;
 }
 
 /* _favatarecaterina_loop @ 0x031730 (2304 B) */
@@ -181,8 +166,6 @@ void _favatarecaterina_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     int32_t hand_ent = 0;
     (void)hand_ent;
     float dx = 0.0f;
@@ -198,8 +181,7 @@ void _favatarecaterina_loop(struct _tavatar * av, int32_t collision_pass) {
     } else {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 _favatarfstepssounds(av, action, 0.60000002f, 1.2f, 1.6f);
                 _favatarwalkdefaultloop(av, action, 1.0f, 2.3f, 4.3000002f, 0.0099999998f);
@@ -217,7 +199,7 @@ void _favatarecaterina_loop(struct _tavatar * av, int32_t collision_pass) {
                         }
                     }
                 }
-                if (_favatarshotdefaultloop(av, action, 9, 35.0f) != 0) {
+                if (_favatarshotdefaultloop(av, action, 9, 35.0f, 0.30000001f) != 0) {
                     dx = (action)->target_x - _fentityx((av)->entity, 0);
                     dy = (action)->target_y - _fentityy((av)->entity, 0);
                     dz = (action)->target_z - _fentityz((av)->entity, 0);
@@ -261,8 +243,6 @@ void _favatarecaterina_loop(struct _tavatar * av, int32_t collision_pass) {
         (void)_favatarbreathsounds(av, (_vg_res)->ecaterina_breath_sound, 0.80000001f, 0.1f);
         (void)_favatarapplygravity(av, 7, 9.8000002f);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
 }
 
@@ -270,16 +250,13 @@ L_leave:;
 void _favatarecaterina_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float mana_cost = 0.0f;
     (void)mana_cost;
     int32_t hand_ent = 0;
     (void)hand_ent;
     struct _ttemitter * emitter = NULL;
     (void)emitter;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_favatarwalkdefaultstart(av, action, 3, 2, 4);
         break;
@@ -340,8 +317,6 @@ void _favatarecaterina_startaction(struct _tavatar * av, struct _tavataraction *
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
 }
 
@@ -349,12 +324,9 @@ L_leave:;
 void _favatarecaterina_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     struct _ttmana_fountain * fountain = NULL;
     (void)fountain;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_fgchannelvolume((av)->footstep_channel, 0.0f);
         break;
@@ -375,8 +347,6 @@ void _favatarecaterina_endaction(struct _tavatar * av, struct _tavataraction * a
         (av)->sound_channel = _fplaygsound((_vg_res)->ecaterina_respawn_sounds[_frand(0, 2)], (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         break;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)fountain);
 }
 
@@ -429,8 +399,6 @@ void _factionmanastart(struct _tavatar * av, struct _tavataraction * action) {
     (void)_fparticledefchaos(((fountain)->emitter)->particle_def, 0.050000001f);
     (void)_fstopgchannel((av)->sound_channel);
     (av)->sound_channel = _fplaygsound((_vg_res)->ecaterina_mana_charge_sound, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)fountain);
 }
 
@@ -472,8 +440,6 @@ int32_t _factionmanaloop(struct _tavatar * av, struct _tavataraction * action) {
         _ret = 0;
         goto L_leave;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)fountain);
     return _ret;
@@ -487,10 +453,10 @@ float _fmanafountaingetamount(struct _tavatar * av, struct _ttmana_fountain * fo
     (void)amount;
     amount = 8.0f * _vg_fdeltatime;
     if (((fountain)->amount - amount) < 0.0f) {
-        amount = ((fountain)->amount - amount) + amount;
+        amount = amount + ((fountain)->amount - amount);
     }
     if (((av)->mana + amount) > 100.0f) {
-        amount = (100.0f - ((av)->mana + amount)) + amount;
+        amount = amount + (100.0f - ((av)->mana + amount));
     }
     return amount;
 }
@@ -530,7 +496,6 @@ void _favatarteodor_create(struct _tavatar * av) {
     (void)av;
     (av)->entity = _fcopyentity((_vg_res)->teodor_mesh, 0);
     (av)->radius = 0.80000001f;
-    return;
 }
 
 /* _favatarteodor_loop @ 0x0335d0 (2480 B) */
@@ -539,8 +504,6 @@ void _favatarteodor_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     int32_t sound_idx = 0;
     (void)sound_idx;
     int32_t shield_energy_ent = 0;
@@ -552,8 +515,7 @@ void _favatarteodor_loop(struct _tavatar * av, int32_t collision_pass) {
     } else {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 _favatarfstepssounds(av, action, 0.60000002f, 1.2f, 1.6f);
                 _favatarwalkdefaultloop(av, action, 1.0f, 2.3f, 4.0f, 0.0099999998f);
@@ -595,7 +557,7 @@ void _favatarteodor_loop(struct _tavatar * av, int32_t collision_pass) {
             if (_fanimseq((av)->entity) != 9) {
                 _fanimate((av)->entity, 1, 24.0f, 9, 0.2f);
             }
-            (av)->shield_scale = (_vg_fdeltatime * 3.0f) + (av)->shield_scale;
+            (av)->shield_scale = (av)->shield_scale + (_vg_fdeltatime * 3.0f);
             if ((av)->shield_scale > 1.0f) {
                 (av)->shield_scale = 1.0f;
             }
@@ -629,8 +591,6 @@ void _favatarteodor_loop(struct _tavatar * av, int32_t collision_pass) {
             (void)_favatarapplygravity(av, 7, 9.8000002f);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
 }
 
@@ -638,10 +598,7 @@ L_leave:;
 void _favatarteodor_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_favatarwalkdefaultstart(av, action, 3, 2, 4);
         break;
@@ -678,17 +635,13 @@ void _favatarteodor_startaction(struct _tavatar * av, struct _tavataraction * ac
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    return;
 }
 
 /* _favatarteodor_endaction @ 0x034360 (304 B) */
 void _favatarteodor_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_fgchannelvolume((av)->footstep_channel, 0.0f);
         break;
@@ -697,7 +650,6 @@ void _favatarteodor_endaction(struct _tavatar * av, struct _tavataraction * acti
         (av)->sound_channel = _fplaygsound((_vg_res)->teodor_respawn_sounds[_frand(0, 2)], (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         break;
     }
-    return;
 }
 
 /* _favatarteodorgetshield @ 0x034490 (304 B) */
@@ -727,7 +679,6 @@ void _favatarspitplant_create(struct _tavatar * av) {
     (av)->radius = 0.5f;
     (av)->health = 100.0f;
     (av)->invulnerable = 1;
-    return;
 }
 
 /* _favatarspitplant_loop @ 0x034640 (2048 B) */
@@ -736,8 +687,6 @@ void _favatarspitplant_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -746,7 +695,7 @@ void _favatarspitplant_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)dz;
     float dist = 0.0f;
     (void)dist;
-    int32_t unused_dy = 0;
+    float unused_dy = 0.0f;
     (void)unused_dy;
     float spread_angle = 0.0f;
     (void)spread_angle;
@@ -765,34 +714,36 @@ void _favatarspitplant_loop(struct _tavatar * av, int32_t collision_pass) {
     if (collision_pass == 0) {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            if (action_type != 2) {
-            } else if (_favatarshotdefaultloop(av, action, 2, 10.0f) != 0) {
-                dx = (action)->target_x - _fentityx((av)->entity, 1);
-                dy = ((action)->target_y - _fentityy((av)->entity, 1)) - 0.2f;
-                dz = (action)->target_z - _fentityz((av)->entity, 1);
-                dist = _fsqr(((__bbFPow(dx, 2.0f) + __bbFPow(bb_i2f_bits(unused_dy), 2.0f)) + __bbFPow(dz, 2.0f)));
-                if (dist > 15.0f) {
-                    dist = 15.0f;
+            switch ((action)->action_type) {
+            case 2:
+                if (_favatarshotdefaultloop(av, action, 2, 10.0f, 0.30000001f) != 0) {
+                    dx = (action)->target_x - _fentityx((av)->entity, 1);
+                    dy = ((action)->target_y - _fentityy((av)->entity, 1)) - 0.2f;
+                    dz = (action)->target_z - _fentityz((av)->entity, 1);
+                    dist = _fsqr(((__bbFPow(dx, 2.0f) + __bbFPow(unused_dy, 2.0f)) + __bbFPow(dz, 2.0f)));
+                    if (dist > 15.0f) {
+                        dist = 15.0f;
+                    }
+                    if (dist < 2.0f) {
+                        dist = 2.0f;
+                    }
+                    spread_angle = (15.0f - dist) * 0.80000001f;
+                    _ftformpoint(0.0f, 0.5f, 1.0f, (av)->entity, 0);
+                    spawn_x = _ftformedx();
+                    spawn_y = _ftformedy();
+                    spawn_z = _ftformedz();
+                    aim_pivot = _fcreatepivot(0);
+                    _faligntovector(aim_pivot, dx, dy, dz, 3, 1.0f);
+                    _fturnentity(aim_pivot, 0.0f, (-(spread_angle)), 0.0f, 0);
+                    _ftformvector(0.0f, 0.0f, 1.0f, aim_pivot, 0);
+                    (void)_fshotspitslime(spawn_x, spawn_y, spawn_z, _ftformedx(), _ftformedy(), _ftformedz());
+                    _faligntovector(aim_pivot, dx, dy, dz, 3, 1.0f);
+                    _fturnentity(aim_pivot, 0.0f, spread_angle, 0.0f, 0);
+                    _ftformvector(0.0f, 0.0f, 1.0f, aim_pivot, 0);
+                    (void)_fshotspitslime(spawn_x, spawn_y, spawn_z, _ftformedx(), _ftformedy(), _ftformedz());
+                    _ffreeentity(aim_pivot);
                 }
-                if (dist < 2.0f) {
-                    dist = 2.0f;
-                }
-                spread_angle = (15.0f - dist) * 0.80000001f;
-                _ftformpoint(0.0f, 0.5f, 1.0f, (av)->entity, 0);
-                spawn_x = _ftformedx();
-                spawn_y = _ftformedy();
-                spawn_z = _ftformedz();
-                aim_pivot = _fcreatepivot(0);
-                _faligntovector(aim_pivot, dx, dy, dz, 3, 1.0f);
-                _fturnentity(aim_pivot, 0.0f, (-(spread_angle)), 0.0f, 0);
-                _ftformvector(0.0f, 0.0f, 1.0f, aim_pivot, 0);
-                (void)_fshotspitslime(spawn_x, spawn_y, spawn_z, _ftformedx(), _ftformedy(), _ftformedz());
-                _faligntovector(aim_pivot, dx, dy, dz, 3, 1.0f);
-                _fturnentity(aim_pivot, 0.0f, spread_angle, 0.0f, 0);
-                _ftformvector(0.0f, 0.0f, 1.0f, aim_pivot, 0);
-                (void)_fshotspitslime(spawn_x, spawn_y, spawn_z, _ftformedx(), _ftformedy(), _ftformedz());
-                _ffreeentity(aim_pivot);
+                break;
             }
         } else {
             if (_fanimseq((av)->entity) != 1) {
@@ -814,8 +765,6 @@ void _favatarspitplant_loop(struct _tavatar * av, int32_t collision_pass) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
     __bbObjRelease((BBObj *)player_av);
 }
@@ -824,27 +773,23 @@ L_leave:;
 void _favatarspitplant_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    if (action_type != 2) {
-        (void)_favatarfinishaction(av, action, 1);
-    } else {
+    switch ((action)->action_type) {
+    case 2:
         (void)_fstopgchannel((av)->sound_channel);
         (av)->sound_channel = _fplaygsound((_vg_res)->spitplant_shot_sounds[_frand(0, 1)], (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         (void)_favatarshotdefaultstart(av, action, 2);
+        break;
+    default:
+        (void)_favatarfinishaction(av, action, 1);
+        break;
     }
-    return;
 }
 
 /* _favatarspitplant_endaction @ 0x034f80 (64 B) */
 void _favatarspitplant_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarspitplant_ai @ 0x034fc0 (864 B) */
@@ -884,8 +829,6 @@ int32_t _favatarspitplant_ai(struct _tavatar * av) {
             (void)_favataractionshot(av, 0.0f, 0.0f, 0.0f, 0, target_av, 0);
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)target_av);
     __bbObjRelease((BBObj *)player_av);
@@ -897,7 +840,6 @@ void _favatarmagictree_create(struct _tavatar * av) {
     (void)av;
     (av)->entity = _fcopyentity(_fgetmagictreemesh(), 0);
     (av)->radius = 0.5f;
-    return;
 }
 
 /* _favatarmagictree_loop @ 0x035380 (1472 B) */
@@ -906,8 +848,6 @@ void _favatarmagictree_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     int32_t hit_any = 0;
     (void)hit_any;
     int32_t i = 0;
@@ -918,33 +858,35 @@ void _favatarmagictree_loop(struct _tavatar * av, int32_t collision_pass) {
     if (collision_pass == 0) {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            if (action_type != 2) {
-            } else if ((action)->timer == 0.0f) {
-                hit_any = 0;
-                for (i = 0; i <= (((_vg_game)->local_player)->avatar_count - 1); i = i + 1) {
-                    __bbObjStore(&player_av, (BBObj *)(((_vg_game)->local_player)->avatars[i]));
-                    if ((player_av)->is_dead == 0) {
-                        if (_fgentityspheretest((av)->ai_gentity, _fentityx((player_av)->entity, 1), _fentityy((player_av)->entity, 1), _fentityz((player_av)->entity, 1), (player_av)->radius) != 0) {
-                            (void)_favatarhurt(player_av, 50.0f, 0);
-                            t_7 = _frand((-1), 1);
-                            (void)t_7;
-                            _favatarapplyspeed(player_av, (float)((t_7 * 10)), 2.0f, (float)((_frand((-1), 1) * 10)), 1);
-                            hit_any = 1;
+            switch ((action)->action_type) {
+            case 2:
+                if ((action)->timer == 0.0f) {
+                    hit_any = 0;
+                    for (i = 0; i <= (((_vg_game)->local_player)->avatar_count - 1); i = i + 1) {
+                        __bbObjStore(&player_av, (BBObj *)(((_vg_game)->local_player)->avatars[i]));
+                        if ((player_av)->is_dead == 0) {
+                            if (_fgentityspheretest((av)->ai_gentity, _fentityx((player_av)->entity, 1), _fentityy((player_av)->entity, 1), _fentityz((player_av)->entity, 1), (player_av)->radius) != 0) {
+                                (void)_favatarhurt(player_av, 50.0f, 0);
+                                t_7 = _frand((-1), 1);
+                                (void)t_7;
+                                _favatarapplyspeed(player_av, (float)((t_7 * 10)), 2.0f, (float)((_frand((-1), 1) * 10)), 1);
+                                hit_any = 1;
+                            }
                         }
                     }
+                    (action)->timer = 1.0f;
+                    if (hit_any == 0) {
+                        (void)_favatarfinishaction(av, action, 1);
+                    } else if (_fgchannelplaying((av)->sound_channel) == 0) {
+                        (av)->sound_channel = _fplaygsound((_vg_res)->magic_tree_hit_sound, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
+                    }
+                } else {
+                    (action)->timer = (action)->timer - _vg_fdeltatime;
+                    if ((action)->timer < 0.0f) {
+                        (action)->timer = 0.0f;
+                    }
                 }
-                (action)->timer = 1.0f;
-                if (hit_any == 0) {
-                    (void)_favatarfinishaction(av, action, 1);
-                } else if (_fgchannelplaying((av)->sound_channel) == 0) {
-                    (av)->sound_channel = _fplaygsound((_vg_res)->magic_tree_hit_sound, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
-                }
-            } else {
-                (action)->timer = (action)->timer - _vg_fdeltatime;
-                if ((action)->timer < 0.0f) {
-                    (action)->timer = 0.0f;
-                }
+                break;
             }
         } else {
             if (_fanimseq((av)->entity) != 1) {
@@ -958,8 +900,6 @@ void _favatarmagictree_loop(struct _tavatar * av, int32_t collision_pass) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
     __bbObjRelease((BBObj *)player_av);
 }
@@ -968,27 +908,23 @@ L_leave:;
 void _favatarmagictree_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    if (action_type != 2) {
-        (void)_favatarfinishaction(av, action, 1);
-    } else {
+    switch ((action)->action_type) {
+    case 2:
         (av)->sound_channel = _fplaygsound((_vg_res)->magic_tree_hit_sound, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         _fanimate((av)->entity, 1, 24.0f, 2, 0.2f);
         (action)->timer = 0.2f;
+        break;
+    default:
+        (void)_favatarfinishaction(av, action, 1);
+        break;
     }
-    return;
 }
 
 /* _favatarmagictree_endaction @ 0x035a70 (64 B) */
 void _favatarmagictree_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarmagictree_ai @ 0x035ab0 (880 B) */
@@ -1025,8 +961,6 @@ int32_t _favatarmagictree_ai(struct _tavatar * av) {
             (void)_favataractionshot(av, 0.0f, 0.0f, 0.0f, 0, NULL, 0);
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)player_av);
     __bbObjRelease((BBObj *)player_action);
@@ -1043,7 +977,6 @@ void _favatarghost_create(struct _tavatar * av) {
     (av)->ai_counter = 1;
     _fhideentity((av)->entity);
     _fentityalpha((av)->entity, 0.0f);
-    return;
 }
 
 /* _favatarghost_loop @ 0x035ee0 (3776 B) */
@@ -1052,8 +985,6 @@ void _favatarghost_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -1075,8 +1006,7 @@ void _favatarghost_loop(struct _tavatar * av, int32_t collision_pass) {
     if (collision_pass == 0) {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 dx = _fentityx(((action)->target_avatar)->entity, 1) - _fentityx((av)->entity, 1);
                 dy = _fentityy(((action)->target_avatar)->entity, 1) - _fentityy((av)->entity, 1);
@@ -1098,7 +1028,7 @@ void _favatarghost_loop(struct _tavatar * av, int32_t collision_pass) {
                 if (keep_active == 0) {
                     (void)_favatarfinishaction(av, action, 1);
                 } else {
-                    (action)->speed = (1.5f * _vg_fdeltatime) + (action)->speed;
+                    (action)->speed = (action)->speed + (1.5f * _vg_fdeltatime);
                     if ((action)->speed > 6.0f) {
                         (action)->speed = 6.0f;
                     }
@@ -1181,8 +1111,6 @@ void _favatarghost_loop(struct _tavatar * av, int32_t collision_pass) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
 }
 
@@ -1190,16 +1118,13 @@ L_leave:;
 void _favatarghost_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     struct _tavatar * attacker_av = NULL;
     (void)attacker_av;
     struct _tfirebolt * fire_bolt = NULL;
     (void)fire_bolt;
     struct _tmanabolt * mana_bolt = NULL;
     (void)mana_bolt;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         if (_fanimseq((av)->entity) != 2) {
             _fanimate((av)->entity, 1, 24.0f, 2, 0.2f);
@@ -1257,8 +1182,6 @@ void _favatarghost_startaction(struct _tavatar * av, struct _tavataraction * act
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)attacker_av);
     __bbObjRelease((BBObj *)fire_bolt);
     __bbObjRelease((BBObj *)mana_bolt);
@@ -1268,10 +1191,7 @@ L_leave:;
 void _favatarghost_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarghost_ai @ 0x037510 (2192 B) */
@@ -1361,8 +1281,6 @@ int32_t _favatarghost_ai(struct _tavatar * av) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)player_av);
     __bbObjRelease((BBObj *)target_av);
@@ -1378,7 +1296,6 @@ void _favatarzombie_create(struct _tavatar * av) {
     (av)->ai_counter = _frand(1, 3);
     (av)->state = 0;
     _fanimate((av)->entity, 3, 720.0f, 4, 0.2f);
-    return;
 }
 
 /* _favatarzombie_loop @ 0x037e80 (3472 B) */
@@ -1394,8 +1311,6 @@ int32_t _favatarzombie_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)dist;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -1441,8 +1356,7 @@ int32_t _favatarzombie_loop(struct _tavatar * av, int32_t collision_pass) {
     } else {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 _favatarwalkdefaultloop(av, action, 0.0f, 2.5f, 0.0f, 1.2f);
                 break;
@@ -1523,8 +1437,6 @@ int32_t _favatarzombie_loop(struct _tavatar * av, int32_t collision_pass) {
         }
         (void)_favatarapplygravity(av, 0, 9.8000002f);
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)player_av);
     __bbObjRelease((BBObj *)action);
@@ -1535,16 +1447,13 @@ L_leave:;
 void _favatarzombie_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     struct _tavatar * attacker_av = NULL;
     (void)attacker_av;
     struct _tfirebolt * fire_bolt = NULL;
     (void)fire_bolt;
     struct _tmanabolt * mana_bolt = NULL;
     (void)mana_bolt;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         (void)_favatarwalkdefaultstart(av, action, 0, 2, 0);
         break;
@@ -1603,8 +1512,6 @@ void _favatarzombie_startaction(struct _tavatar * av, struct _tavataraction * ac
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)attacker_av);
     __bbObjRelease((BBObj *)fire_bolt);
     __bbObjRelease((BBObj *)mana_bolt);
@@ -1614,10 +1521,7 @@ L_leave:;
 void _favatarzombie_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarzombie_ai @ 0x039350 (1136 B) */
@@ -1671,8 +1575,6 @@ void _favatarzombie_ai(struct _tavatar * av) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)target_av);
     __bbObjRelease((BBObj *)player_av);
     __bbObjRelease((BBObj *)walk_action);
@@ -1686,7 +1588,6 @@ void _favatarbatdemon_create(struct _tavatar * av) {
     (av)->state = 0;
     (av)->ai_counter = 1;
     (av)->health = 500.0f;
-    return;
 }
 
 /* _favatarbatdemon_loop @ 0x039850 (3824 B) */
@@ -1700,8 +1601,6 @@ int32_t _favatarbatdemon_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)player_av;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -1744,8 +1643,7 @@ int32_t _favatarbatdemon_loop(struct _tavatar * av, int32_t collision_pass) {
     if (collision_pass == 0) {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 dx = (action)->target_x - _fentityx((av)->entity, 1);
                 dy = (action)->target_y - _fentityy((av)->entity, 1);
@@ -1777,7 +1675,7 @@ int32_t _favatarbatdemon_loop(struct _tavatar * av, int32_t collision_pass) {
                 }
                 break;
             case 2:
-                if (_favatarshotdefaultloop(av, action, 4, 10.0f) != 0) {
+                if (_favatarshotdefaultloop(av, action, 4, 10.0f, 6.0f) != 0) {
                     dx = ((action)->target_x - _fentityx((av)->entity, 0)) * 2.0f;
                     dy = ((action)->target_y - _fentityy((av)->entity, 0)) * 2.0f;
                     dz = ((action)->target_z - _fentityz((av)->entity, 0)) * 2.0f;
@@ -1823,8 +1721,6 @@ int32_t _favatarbatdemon_loop(struct _tavatar * av, int32_t collision_pass) {
         }
         (void)_fbatdemondodge(av);
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)player_av);
     __bbObjRelease((BBObj *)action);
@@ -1835,18 +1731,12 @@ L_leave:;
 void _favatarbatdemon_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    int32_t action_mode = 0;
-    (void)action_mode;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         if (_fanimseq((av)->entity) != 2) {
             _fanimate((av)->entity, 1, 24.0f, 2, 0.2f);
         }
-        action_mode = (action)->mode;
-        switch (action_mode) {
+        switch ((action)->mode) {
         case 2:
             (action)->speed = 8.0f;
             break;
@@ -1880,17 +1770,13 @@ void _favatarbatdemon_startaction(struct _tavatar * av, struct _tavataraction * 
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    return;
 }
 
 /* _favatarbatdemon_endaction @ 0x03aba0 (64 B) */
 void _favatarbatdemon_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarbatdemon_ai @ 0x03abe0 (480 B) */
@@ -1922,9 +1808,6 @@ int32_t _favatarbatdemon_ai(struct _tavatar * av) {
     if (__bbObjCompare((BBObj *)(target_av), NULL) != 0) {
         _fbatdemonseektarget(av, target_av);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)target_av);
     __bbObjRelease((BBObj *)player_av);
     return _ret;
@@ -1977,8 +1860,6 @@ void _fbatdemonseektarget(struct _tavatar * av, struct _tavatar * target_av) {
             (void)_favataractionshot(av, 0.0f, 0.0f, 0.0f, 0, target_av, 1);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_wp);
     __bbObjRelease((BBObj *)start_wp);
 }
@@ -2021,8 +1902,6 @@ int32_t _fbatdemondodge(struct _tavatar * av) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)action);
     __bbObjRelease((BBObj *)unused_obj);
@@ -2038,7 +1917,6 @@ void _favatarvlad_create(struct _tavatar * av) {
     (av)->state = 0;
     (av)->ai_counter = 1;
     (av)->health = 11999.0f;
-    return;
 }
 
 /* _favatarvlad_loop @ 0x03b9f0 (3408 B) */
@@ -2047,8 +1925,6 @@ void _favatarvlad_loop(struct _tavatar * av, int32_t collision_pass) {
     (void)collision_pass;
     struct _tavataraction * action = NULL;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -2078,8 +1954,7 @@ void _favatarvlad_loop(struct _tavatar * av, int32_t collision_pass) {
     if (collision_pass == 0) {
         if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
             __bbObjStore(&action, (BBObj *)((av)->cur_action));
-            action_type = (action)->action_type;
-            switch (action_type) {
+            switch ((action)->action_type) {
             case 1:
                 dx = (action)->target_x - _fentityx((av)->entity, 1);
                 dy = (action)->target_y - _fentityy((av)->entity, 1);
@@ -2111,7 +1986,7 @@ void _favatarvlad_loop(struct _tavatar * av, int32_t collision_pass) {
                 }
                 break;
             case 2:
-                if (_favatarshotdefaultloop(av, action, 5, 26.0f) != 0) {
+                if (_favatarshotdefaultloop(av, action, 5, 26.0f, 6.0f) != 0) {
                     dx = ((action)->target_x - _fentityx((av)->entity, 0)) * 2.0f;
                     dy = ((action)->target_y - _fentityy((av)->entity, 0)) * 2.0f;
                     dz = ((action)->target_z - _fentityz((av)->entity, 0)) * 2.0f;
@@ -2164,8 +2039,6 @@ void _favatarvlad_loop(struct _tavatar * av, int32_t collision_pass) {
         }
         (void)_fvladdodge(av);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
 }
 
@@ -2173,20 +2046,14 @@ L_leave:;
 void _favatarvlad_startaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    int32_t action_mode = 0;
-    (void)action_mode;
     struct _ttemitter * emitter = NULL;
     (void)emitter;
-    action_type = (action)->action_type;
-    switch (action_type) {
+    switch ((action)->action_type) {
     case 1:
         if (_fanimseq((av)->entity) != 2) {
             _fanimate((av)->entity, 1, 24.0f, 2, 0.2f);
         }
-        action_mode = (action)->mode;
-        switch (action_mode) {
+        switch ((action)->mode) {
         case 2:
             (action)->speed = 4.5f;
             break;
@@ -2228,8 +2095,6 @@ void _favatarvlad_startaction(struct _tavatar * av, struct _tavataraction * acti
         (void)_favatarfinishaction(av, action, 1);
         break;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
 }
 
@@ -2237,10 +2102,7 @@ L_leave:;
 void _favatarvlad_endaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t action_type = 0;
-    (void)action_type;
-    action_type = (action)->action_type;
-    return;
+    (void)((action)->action_type);
 }
 
 /* _favatarvlad_ai @ 0x03cd30 (480 B) */
@@ -2272,9 +2134,6 @@ int32_t _favatarvlad_ai(struct _tavatar * av) {
     if (__bbObjCompare((BBObj *)(target_av), NULL) != 0) {
         (void)_fvladseektarget(av, target_av);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)target_av);
     __bbObjRelease((BBObj *)player_av);
     return _ret;
@@ -2328,9 +2187,6 @@ int32_t _fvladseektarget(struct _tavatar * av, struct _tavatar * target_av) {
             (void)_favataractionshot(av, 0.0f, 0.0f, 0.0f, 0, target_av, 1);
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_wp);
     __bbObjRelease((BBObj *)start_wp);
     return _ret;
@@ -2372,8 +2228,6 @@ int32_t _fvladdodge(struct _tavatar * av) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)action);
     __bbObjRelease((BBObj *)unused_obj);
@@ -2455,8 +2309,6 @@ struct _tavatar * _fcreateavatar(struct _tavatar * avatar_list, int32_t avatar_c
     struct _tavatar * _ret = NULL;
     struct _tavatar * av = NULL;
     (void)av;
-    int32_t sel_class = 0;
-    (void)sel_class;
     struct _tavatar * cur = NULL;
     (void)cur;
     __bbObjStore(&av, (BBObj *)((struct _tavatar *)__bbObjNew(&_tavatar_type)));
@@ -2464,8 +2316,7 @@ struct _tavatar * _fcreateavatar(struct _tavatar * avatar_list, int32_t avatar_c
     __bbObjStore(&(av)->owner, (BBObj *)(owner));
     (av)->health = 100.0f;
     (av)->pos_reset = 1;
-    sel_class = (av)->avatar_class;
-    switch (sel_class) {
+    switch ((av)->avatar_class) {
     case 1:
         _favatarpetru_create(av);
         break;
@@ -2550,7 +2401,6 @@ void _favatarapplyspeed(struct _tavatar * av, float vx, float vy, float vz, int3
         }
         (av)->on_ground = 0;
     }
-    return;
 }
 
 /* _fdeleteavatar @ 0x03e5a0 (496 B) */
@@ -2589,7 +2439,6 @@ L_leave:;
 void _favatarqueuedelete(struct _tavatar * av) {
     (void)av;
     (av)->delete_queued = 1;
-    return;
 }
 
 /* _fclearavatars @ 0x03e7c0 (320 B) */
@@ -2607,9 +2456,6 @@ int32_t _fclearavatars(struct _tavatar * avatar_list) {
         _ffreeentity((cur)->entity);
         __bbObjStore(&cur, (BBObj *)(next_av));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur);
     __bbObjRelease((BBObj *)next_av);
     return _ret;
@@ -2665,8 +2511,6 @@ int32_t _favataraddaction(struct _tavatar * av, struct _tavataraction * action, 
         __bbObjStore(&(av)->cur_action, (BBObj *)(action));
         _favatarstartaction(av, action);
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)cur);
     return _ret;
@@ -2697,9 +2541,6 @@ int32_t _favatarremoveaction(struct _tavatar * av, struct _tavataraction * actio
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur);
     return _ret;
 }
@@ -2735,8 +2576,6 @@ int32_t _favatarcancelactions(struct _tavatar * av, int32_t action_type, int32_t
         }
         __bbObjStore(&cur, (BBObj *)(next_action));
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)cur);
     __bbObjRelease((BBObj *)next_action);
@@ -2760,13 +2599,10 @@ int32_t _favatarfinishaction(struct _tavatar * av, struct _tavataraction * actio
 void _favatarstartaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t avatar_class = 0;
-    (void)avatar_class;
     if ((av)->is_dead != 0) {
         (void)_favatarfinishaction(av, action, 1);
     }
-    avatar_class = (av)->avatar_class;
-    switch (avatar_class) {
+    switch ((av)->avatar_class) {
     case 1:
         _favatarpetru_startaction(av, action);
         break;
@@ -2795,17 +2631,13 @@ void _favatarstartaction(struct _tavatar * av, struct _tavataraction * action) {
         _favatarvlad_startaction(av, action);
         break;
     }
-    return;
 }
 
 /* _favatarendaction @ 0x03f2a0 (496 B) */
 int32_t _favatarendaction(struct _tavatar * av, struct _tavataraction * action) {
     (void)av;
     (void)action;
-    int32_t avatar_class = 0;
-    (void)avatar_class;
-    avatar_class = (av)->avatar_class;
-    switch (avatar_class) {
+    switch ((av)->avatar_class) {
     case 1:
         _favatarpetru_endaction(av, action);
         break;
@@ -2847,8 +2679,6 @@ int32_t _favatarloop(struct _tavatar * av, int32_t post_update) {
     (void)dy;
     float dz = 0.0f;
     (void)dz;
-    int32_t avatar_class = 0;
-    (void)avatar_class;
     if (post_update == 0) {
         _fentityparent((av)->entity, 0, 1);
         if ((av)->pos_reset == 0) {
@@ -2869,7 +2699,7 @@ int32_t _favatarloop(struct _tavatar * av, int32_t post_update) {
                 (av)->fatigue = 0.0f;
             }
         } else {
-            (av)->fatigue = (((av)->cur_action)->fatigue_rate * _vg_fdeltatime) + (av)->fatigue;
+            (av)->fatigue = (av)->fatigue + (((av)->cur_action)->fatigue_rate * _vg_fdeltatime);
             if ((av)->fatigue > 100.0f) {
                 (av)->fatigue = 100.0f;
             }
@@ -2877,8 +2707,7 @@ int32_t _favatarloop(struct _tavatar * av, int32_t post_update) {
     }
     _fscaleentity((av)->entity, 1.0f, 1.0f, 1.0f, 0);
     _frotateentity((av)->entity, 0.0f, _fentityyaw((av)->entity, 0), 0.0f, 0);
-    avatar_class = (av)->avatar_class;
-    switch (avatar_class) {
+    switch ((av)->avatar_class) {
     case 1:
         _favatarpetru_loop(av, post_update);
         break;
@@ -2976,9 +2805,9 @@ void _favatardefaultcollisions(struct _tavatar * av) {
     avg_nz = 0.0f;
     normal_count = 0.0f;
     for (i = 1; i <= col_count; i = i + 1) {
-        avg_nx = _fcollisionnx((av)->entity, i) + avg_nx;
-        avg_ny = _fcollisionny((av)->entity, i) + avg_ny;
-        avg_nz = _fcollisionnz((av)->entity, i) + avg_nz;
+        avg_nx = avg_nx + _fcollisionnx((av)->entity, i);
+        avg_ny = avg_ny + _fcollisionny((av)->entity, i);
+        avg_nz = avg_nz + _fcollisionnz((av)->entity, i);
         normal_count = normal_count + 1.0f;
     }
     if (col_count > 0) {
@@ -3028,8 +2857,6 @@ void _favatardefaultcollisions(struct _tavatar * av) {
         (av)->vel_y = (av)->vel_y + (av)->frame_vel_y;
         (av)->vel_z = (av)->vel_z + (av)->frame_vel_z;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)gent);
 }
 
@@ -3058,9 +2885,6 @@ int32_t _favatarapplygravity(struct _tavatar * av, int32_t fall_anim, float grav
     if ((av)->vel_y < -1.5f) {
         (void)_favataractionfall(av, 1);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)action);
     return _ret;
 }
@@ -3103,15 +2927,12 @@ int32_t _favatarheal(struct _tavatar * av, float amount) {
 int32_t _favatargetitem(struct _tavatar * av, int32_t item_id) {
     (void)av;
     (void)item_id;
-    int32_t sel_item = 0;
-    (void)sel_item;
     int32_t slot = 0;
     (void)slot;
     if (((__bbObjCompare((BBObj *)((av)->owner), NULL) == 0) | (item_id == 0)) != 0) {
         return 0;
     }
-    sel_item = item_id;
-    switch (sel_item) {
+    switch (item_id) {
     case 1:
         if ((av)->avatar_class == 3) {
             (void)_favatarteodorgetshield(av);
@@ -3143,13 +2964,12 @@ int32_t _favatardropitem(struct _tavatar * av, int32_t item_id) {
     (void)item_id;
     int32_t slot = 0;
     (void)slot;
-    while (slot <= 2) {
+    for (slot = 0; slot <= 2; slot = slot + 1) {
         if ((av)->items[slot] == item_id) {
             (av)->items[slot] = 0;
             (av)->item_count = (av)->item_count - 1;
             return 1;
         }
-        slot = slot + 1;
     }
     return 0;
 }
@@ -3219,8 +3039,6 @@ void _favatarwalkdefaultloop(struct _tavatar * av, struct _tavataraction * actio
     (void)fwd_dot;
     float dist_delta = 0.0f;
     (void)dist_delta;
-    int32_t walk_mode = 0;
-    (void)walk_mode;
     if (__bbObjCompare((BBObj *)((action)->target_avatar), NULL) != 0) {
         (action)->target_x = _fentityx(((action)->target_avatar)->entity, 1);
         (action)->target_y = _fentityy(((action)->target_avatar)->entity, 1);
@@ -3264,8 +3082,7 @@ void _favatarwalkdefaultloop(struct _tavatar * av, struct _tavataraction * actio
         (void)_favatarfinishaction(av, action, 1);
     } else {
         _faligntovector((av)->entity, dx, dy, dz, 3, (6.0f * _vg_fdeltatime));
-        walk_mode = (action)->mode;
-        switch (walk_mode) {
+        switch ((action)->mode) {
         case 1:
             (action)->speed = sneak_speed;
             break;
@@ -3278,7 +3095,6 @@ void _favatarwalkdefaultloop(struct _tavatar * av, struct _tavataraction * actio
         }
         _fmoveentity((av)->entity, 0.0f, 0.0f, ((action)->speed * _vg_fdeltatime));
     }
-    return;
 }
 
 /* _favatarwalkdefaultstart @ 0x041530 (656 B) */
@@ -3288,14 +3104,11 @@ int32_t _favatarwalkdefaultstart(struct _tavatar * av, struct _tavataraction * a
     (void)sneak_anim;
     (void)walk_anim;
     (void)run_anim;
-    int32_t walk_mode = 0;
-    (void)walk_mode;
     if ((av)->on_ground == 0) {
         (void)_favatarfinishaction(av, action, 1);
         return 0;
     }
-    walk_mode = (action)->mode;
-    switch (walk_mode) {
+    switch ((action)->mode) {
     case 1:
         if (_fanimseq((av)->entity) != sneak_anim) {
             _fanimate((av)->entity, 1, 24.0f, sneak_anim, 0.2f);
@@ -3366,11 +3179,12 @@ int32_t _favatarshotdefaultstart(struct _tavatar * av, struct _tavataraction * a
 }
 
 /* _favatarshotdefaultloop @ 0x0419c0 (832 B) */
-int32_t _favatarshotdefaultloop(struct _tavatar * av, struct _tavataraction * action, int32_t anim_seq, float fire_time) {
+int32_t _favatarshotdefaultloop(struct _tavatar * av, struct _tavataraction * action, int32_t anim_seq, float fire_time, float p_4) {
     (void)av;
     (void)action;
     (void)anim_seq;
     (void)fire_time;
+    (void)p_4;
     float dx = 0.0f;
     (void)dx;
     float dy = 0.0f;
@@ -3423,7 +3237,6 @@ void _favatarusedefaultstart(struct _tavatar * av, struct _tavataraction * actio
         (void)_factivategentity((action)->target_gentity);
     }
     (void)_favatarfinishaction(av, action, 1);
-    return;
 }
 
 /* _favataractionjump @ 0x041eb0 (480 B) */
@@ -3437,6 +3250,7 @@ struct _tavataraction * _favataractionjump(struct _tavatar * av, float x, float 
     (void)walk_mode;
     struct _tavataraction * action = NULL;
     (void)action;
+    walk_mode = 0;
     if (__bbObjCompare((BBObj *)((av)->cur_action), NULL) != 0) {
         if (((av)->cur_action)->action_type == 1) {
             walk_mode = ((av)->cur_action)->mode;
@@ -3488,14 +3302,11 @@ int32_t _favatarjumpdefaultloop(struct _tavatar * av, struct _tavataraction * ac
     (void)dz;
     float dist = 0.0f;
     (void)dist;
-    int32_t walk_mode = 0;
-    (void)walk_mode;
     dx = (action)->target_x - _fentityx((av)->entity, 1);
     dy = 0.0f;
     dz = (action)->target_z - _fentityz((av)->entity, 1);
     dist = _fsqr(((__bbFPow(dx, 2.0f) + __bbFPow(dy, 2.0f)) + __bbFPow(dz, 2.0f)));
-    walk_mode = (action)->mode;
-    switch (walk_mode) {
+    switch ((action)->mode) {
     case 1:
         if (dist > 1.2f) {
             dist = 1.2f;
@@ -3524,8 +3335,7 @@ int32_t _favatarjumpdefaultloop(struct _tavatar * av, struct _tavataraction * ac
         (av)->vel_y = (av)->vel_y + 6.0f;
         (action)->phase = 1;
         return 1;
-    }
-    if (dist > 0.0f) {
+    } else if (dist > 0.0f) {
         _faligntovector((av)->entity, dx, dy, dz, 3, (6.0f * _vg_fdeltatime));
     }
     if (((_fanimseq((av)->entity) != anim_seq) | (_fanimating((av)->entity) == 0)) != 0) {
@@ -3571,12 +3381,10 @@ void _favatarfalldefaultstart(struct _tavatar * av, struct _tavataraction * acti
     if (_fanimseq((av)->entity) != anim_seq) {
         _fanimate((av)->entity, 1, 24.0f, anim_seq, 0.2f);
     }
-    return;
 }
 
 /* _favatarfalldefaultloop @ 0x0428c0 (32 B) */
 void _favatarfalldefaultloop(void) {
-    return;
 }
 
 /* _favataractionland @ 0x0428e0 (352 B) */
@@ -3597,8 +3405,6 @@ struct _tavataraction * _favataractionland(struct _tavatar * av, float impact_sp
             goto L_leave;
         }
     }
-    _ret = NULL;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)action);
     return _ret;
@@ -3623,7 +3429,6 @@ void _favatarlanddefaultloop(struct _tavatar * av, struct _tavataraction * actio
     if (((_fanimseq((av)->entity) != anim_seq) | (_fanimating((av)->entity) == 0)) != 0) {
         (void)_favatarfinishaction(av, action, 1);
     }
-    return;
 }
 
 /* _favataractionpain @ 0x042b80 (352 B) */
@@ -3677,7 +3482,6 @@ void _favatarpaindefaultloop(struct _tavatar * av, struct _tavataraction * actio
     } else {
         (void)_favatarfinishaction(av, action, 1);
     }
-    return;
 }
 
 /* _favataractiondeath @ 0x042e80 (256 B) */
@@ -3707,7 +3511,6 @@ void _favatardeathdefaultstart(struct _tavatar * av, struct _tavataraction * act
         _fanimate((av)->entity, 3, 24.0f, anim_seq, 0.2f);
     }
     (action)->timer = 1.0f;
-    return;
 }
 
 /* _favatardeathdefaultloop @ 0x043020 (1264 B) */
@@ -3744,8 +3547,6 @@ void _favatardeathdefaultloop(struct _tavatar * av, struct _tavataraction * acti
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spawn);
 }
 
@@ -3777,7 +3578,6 @@ void _favatarblockeddefaultstart(struct _tavatar * av, struct _tavataraction * a
     if (_fanimseq((av)->entity) != anim_seq) {
         _fanimate((av)->entity, 1, 24.0f, anim_seq, 0.2f);
     }
-    return;
 }
 
 /* _favatarblockeddefaultloop @ 0x0436e0 (288 B) */
@@ -3801,13 +3601,10 @@ void _favatarfstepssounds(struct _tavatar * av, struct _tavataraction * action, 
     (void)sneak_pitch;
     (void)walk_pitch;
     (void)run_pitch;
-    int32_t walk_mode = 0;
-    (void)walk_mode;
     if (_fgchannelplaying((av)->footstep_channel) == 0) {
         (av)->footstep_channel = _fplaygsound((_vg_res)->walk_run_sound, (av)->entity, 0.0f, 0.0f, 0.0f, 11025);
     }
-    walk_mode = (action)->mode;
-    switch (walk_mode) {
+    switch ((action)->mode) {
     case 1:
         (void)_fgchannelrelpitch((av)->footstep_channel, sneak_pitch);
         (void)_fgchannelvolume((av)->footstep_channel, 0.60000002f);
@@ -3821,7 +3618,6 @@ void _favatarfstepssounds(struct _tavatar * av, struct _tavataraction * action, 
         (void)_fgchannelvolume((av)->footstep_channel, 1.0f);
         break;
     }
-    return;
 }
 
 /* _favatarbreathsounds @ 0x0439d0 (400 B) */
@@ -3836,7 +3632,7 @@ int32_t _favatarbreathsounds(struct _tavatar * av, int32_t breath_snd, float bas
         if (_fgchannelplaying((av)->sound_channel) == 0) {
             (av)->sound_channel = _fplaygsound(breath_snd, (av)->entity, 0.0f, 1.0f, 0.0f, 22050);
             intensity = ((av)->fatigue - 40.0f) / 40.0f;
-            (void)_fgchannelrelpitch((av)->sound_channel, ((intensity * pitch_range) + base_pitch));
+            (void)_fgchannelrelpitch((av)->sound_channel, (base_pitch + (intensity * pitch_range)));
             (void)_fgchannelvolume((av)->sound_channel, intensity);
         }
     }
@@ -3852,8 +3648,6 @@ void _favatarlandsounds(struct _tavatar * av, struct _tavataraction * action, in
     (void)heavy_snd;
     int32_t sound_idx = 0;
     (void)sound_idx;
-    int32_t sel_idx = 0;
-    (void)sel_idx;
     sound_idx = -1;
     if ((action)->target_y > 3.0f) {
         sound_idx = 0;
@@ -3864,8 +3658,7 @@ void _favatarlandsounds(struct _tavatar * av, struct _tavataraction * action, in
     if ((action)->target_y > 7.0f) {
         sound_idx = 2;
     }
-    sel_idx = sound_idx;
-    switch (sel_idx) {
+    switch (sound_idx) {
     case 0:
         (void)_fstopgchannel((av)->sound_channel);
         (av)->sound_channel = _fplaygsound(light_snd, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
@@ -3879,5 +3672,4 @@ void _favatarlandsounds(struct _tavatar * av, struct _tavataraction * action, in
         (av)->sound_channel = _fplaygsound(heavy_snd, (av)->entity, 0.0f, 1.0f, 0.0f, 0);
         break;
     }
-    return;
 }

@@ -18,8 +18,6 @@ void _fworldparse(struct _tglworld * world) {
     t_5 = _fglworldgetgentities(world);
     (void)t_5;
     (void)_fentityshout(t_5, __bbStrConst("worldspawn"));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ent);
     __bbObjRelease((BBObj *)user_data);
 }
@@ -38,9 +36,6 @@ int32_t _fworlddelete(struct _tglworld * world) {
         (void)_fdeleteentity(ent);
         __bbObjStore(&ent, (BBObj *)(next_ent));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ent);
     __bbObjRelease((BBObj *)next_ent);
     return _ret;
@@ -50,6 +45,7 @@ L_leave:;
 int32_t _fparseentity(struct _tgentity * ent) {
     (void)ent;
     int32_t _ret = 0;
+    BBStr * _sel_1 = NULL;
     struct _tgentusr * user_data = NULL;
     (void)user_data;
     BBStr * class_name = NULL;
@@ -58,8 +54,6 @@ int32_t _fparseentity(struct _tgentity * ent) {
     (void)parent_name;
     struct _tgentity * parent_ent = NULL;
     (void)parent_ent;
-    BBStr * sel_class = NULL;
-    (void)sel_class;
     __bbObjStore(&user_data, (BBObj *)((ent)->user_data));
     if (((ent)->user_data)->parsed == 0) {
         if ((((((ent)->mesh_type == 0) | ((ent)->mesh_type == 1)) | ((ent)->mesh_type == 3)) | ((ent)->mesh_type == 2)) != 0) {
@@ -79,76 +73,73 @@ int32_t _fparseentity(struct _tgentity * ent) {
                 (void)_fgentitysetparent(ent, (parent_ent)->entity);
             }
         }
-        __bbStrStore(&sel_class, __bbStrLoad(&class_name));
-        if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("player_spawn")) == 0) {
+        __bbStrStore(&_sel_1, __bbStrLoad(&class_name));
+        if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("player_spawn")) == 0) {
             _fplayer_spawn_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_skyplane")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_skyplane")) == 0) {
             _ffunc_skyplane_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("particle_emitter")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("particle_emitter")) == 0) {
             _fparticle_emitter_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("trigger_touch")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("trigger_touch")) == 0) {
             _ftrigger_touch_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("mana_fountain")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("mana_fountain")) == 0) {
             _fmana_fountain_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_animate")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_animate")) == 0) {
             _ffunc_animate_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("message")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("message")) == 0) {
             _fmessage_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_item")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_item")) == 0) {
             _ffunc_item_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_button")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_button")) == 0) {
             _ffunc_button_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_eyes")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_eyes")) == 0) {
             _fmonster_eyes_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_changelevel")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_changelevel")) == 0) {
             _ffunc_changelevel_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_waterplane")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_waterplane")) == 0) {
             _ffunc_waterplane_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_sound")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_sound")) == 0) {
             _ffunc_sound_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("trigger_hurt")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("trigger_hurt")) == 0) {
             _ftrigger_hurt_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_spitplant")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_spitplant")) == 0) {
             _fmonster_spitplant_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_magictree")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_magictree")) == 0) {
             _fmonster_magictree_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_looserocks")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_looserocks")) == 0) {
             _ffunc_looserocks_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_keyfit")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_keyfit")) == 0) {
             _ffunc_keyfit_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_ghost")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_ghost")) == 0) {
             _fmonster_ghost_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_zombie")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_zombie")) == 0) {
             _fmonster_zombie_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("trigger_count")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("trigger_count")) == 0) {
             _ftrigger_count_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_coltype")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_coltype")) == 0) {
             _ffunc_coltype_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_vlad")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_vlad")) == 0) {
             _fmonster_vlad_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("path_point")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("path_point")) == 0) {
             _fpath_point_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_env")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_env")) == 0) {
             _ffunc_env_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_glass")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_glass")) == 0) {
             _ffunc_glass_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_portal")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_portal")) == 0) {
             _ffunc_portal_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("monster_batdemon")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("monster_batdemon")) == 0) {
             _fmonster_batdemon_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("func_endgame")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("func_endgame")) == 0) {
             _ffunc_endgame_parse(ent);
-        } else if (__bbStrCompare(__bbStrLoad(&sel_class), __bbStrConst("trigger_spawnlevel")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("trigger_spawnlevel")) == 0) {
             _ftrigger_spawnlevel_parse(ent);
         }
         (user_data)->parsed = 1;
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(class_name);
     __bbStrRelease(parent_name);
-    __bbStrRelease(sel_class);
     __bbObjRelease((BBObj *)user_data);
     __bbObjRelease((BBObj *)parent_ent);
     return _ret;
@@ -160,11 +151,8 @@ int32_t _fdeleteentity(struct _tgentity * ent) {
     int32_t _ret = 0;
     struct _tgentusr * user_data = NULL;
     (void)user_data;
-    int32_t class_id = 0;
-    (void)class_id;
     __bbObjStore(&user_data, (BBObj *)((ent)->user_data));
-    class_id = (user_data)->class_id;
-    switch (class_id) {
+    switch ((user_data)->class_id) {
     case 1:
         _fplayer_spawn_delete(ent);
         break;
@@ -256,9 +244,6 @@ int32_t _fdeleteentity(struct _tgentity * ent) {
         _ftrigger_spawnlevel_delete(ent);
         break;
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)user_data);
     return _ret;
 }
@@ -269,14 +254,11 @@ int32_t _fworldloop(struct _tglworld * world) {
     int32_t _ret = 0;
     struct _tgentity * ent = NULL;
     (void)ent;
-    int32_t class_id = 0;
-    (void)class_id;
     (void)_fglworldupdate(world, 1);
     __bbObjStore(&ent, (BBObj *)(_fglworldgetgentities(world)));
     while (__bbObjCompare((BBObj *)(ent), NULL) != 0) {
         if (((ent)->user_data)->killed == 0) {
-            class_id = ((ent)->user_data)->class_id;
-            switch (class_id) {
+            switch (((ent)->user_data)->class_id) {
             case 1:
                 _fplayer_spawn_loop(ent);
                 break;
@@ -371,9 +353,6 @@ int32_t _fworldloop(struct _tglworld * world) {
         }
         __bbObjStore(&ent, (BBObj *)(_fglworldnextgentity(ent)));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ent);
     return _ret;
 }
@@ -384,12 +363,9 @@ int32_t _factivategentity(struct _tgentity * ent) {
     int32_t _ret = 0;
     struct _tgentusr * user_data = NULL;
     (void)user_data;
-    int32_t class_id = 0;
-    (void)class_id;
     if (((ent)->user_data)->killed == 0) {
         __bbObjStore(&user_data, (BBObj *)((ent)->user_data));
-        class_id = (user_data)->class_id;
-        switch (class_id) {
+        switch ((user_data)->class_id) {
         case 1:
             _fplayer_spawn_activate(ent);
             break;
@@ -482,9 +458,6 @@ int32_t _factivategentity(struct _tgentity * ent) {
             break;
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)user_data);
     return _ret;
 }
@@ -509,9 +482,6 @@ int32_t _fentityshout(struct _tgentity * ent, BBStr * target) {
             __bbObjStore(&cur_ent, (BBObj *)((cur_ent)->next_entity));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(target);
     __bbObjRelease((BBObj *)cur_ent);
     return _ret;
@@ -536,9 +506,6 @@ int32_t _fentitykilltarget(struct _tgentity * ent, BBStr * kill_target) {
             __bbObjStore(&cur_ent, (BBObj *)((cur_ent)->next_entity));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(kill_target);
     __bbObjRelease((BBObj *)cur_ent);
     return _ret;
@@ -564,29 +531,26 @@ int32_t _fentityhurt(struct _tgentity * ent, float damage, int32_t dmg_type) {
 /* _fplayer_spawn_parse @ 0x022520 (848 B) */
 void _fplayer_spawn_parse(struct _tgentity * ent) {
     (void)ent;
+    BBStr * _sel_1 = NULL;
     struct _ttplayer_spawn * spawn = NULL;
     (void)spawn;
     BBStr * spawn_type = NULL;
     (void)spawn_type;
-    BBStr * sel_type = NULL;
-    (void)sel_type;
     ((ent)->user_data)->class_id = 1;
     __bbObjStore(&((ent)->user_data)->player_spawn, (BBObj *)((struct _ttplayer_spawn *)__bbObjNew(&_ttplayer_spawn_type)));
     __bbObjStore(&spawn, (BBObj *)(((ent)->user_data)->player_spawn));
     __bbStrStore(&spawn_type, _flower(_fgentitygetfieldvalue(ent, __bbStrConst("type"))));
-    __bbStrStore(&sel_type, __bbStrLoad(&spawn_type));
-    if (__bbStrCompare(__bbStrLoad(&sel_type), __bbStrConst("petru")) == 0) {
+    __bbStrStore(&_sel_1, __bbStrLoad(&spawn_type));
+    if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("petru")) == 0) {
         (spawn)->avatar_type = 1;
-    } else if (__bbStrCompare(__bbStrLoad(&sel_type), __bbStrConst("ecaterina")) == 0) {
+    } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ecaterina")) == 0) {
         (spawn)->avatar_type = 2;
-    } else if (__bbStrCompare(__bbStrLoad(&sel_type), __bbStrConst("teodor")) == 0) {
+    } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("teodor")) == 0) {
         (spawn)->avatar_type = 3;
     }
     (spawn)->spawn_level = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("level")));
-    goto L_leave;
-L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(spawn_type);
-    __bbStrRelease(sel_type);
     __bbObjRelease((BBObj *)spawn);
 }
 
@@ -597,8 +561,6 @@ void _fplayer_spawn_delete(struct _tgentity * ent) {
     (void)spawn;
     __bbObjStore(&spawn, (BBObj *)(((ent)->user_data)->player_spawn));
     __bbObjDelete((BBObj *)(spawn));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spawn);
 }
 
@@ -608,8 +570,6 @@ void _fplayer_spawn_loop(struct _tgentity * ent) {
     struct _ttplayer_spawn * spawn = NULL;
     (void)spawn;
     __bbObjStore(&spawn, (BBObj *)(((ent)->user_data)->player_spawn));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spawn);
 }
 
@@ -619,8 +579,6 @@ void _fplayer_spawn_activate(struct _tgentity * ent) {
     struct _ttplayer_spawn * spawn = NULL;
     (void)spawn;
     __bbObjStore(&spawn, (BBObj *)(((ent)->user_data)->player_spawn));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spawn);
 }
 
@@ -669,8 +627,6 @@ void _ffunc_skyplane_parse(struct _tgentity * ent) {
     }
     _fentitytype((ent)->entity, 0, 0);
     _fentitypickmode((ent)->entity, 0, 1);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)skyplane);
 }
 
@@ -681,8 +637,6 @@ void _ffunc_skyplane_loop(struct _tgentity * ent) {
     (void)skyplane;
     __bbObjStore(&skyplane, (BBObj *)(((ent)->user_data)->func_skyplane));
     _fmoveentity((ent)->entity, ((skyplane)->speed_x * _vg_fdeltatime), 0.0f, ((skyplane)->speed_z * _vg_fdeltatime));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)skyplane);
 }
 
@@ -692,8 +646,6 @@ void _ffunc_skyplane_activate(struct _tgentity * ent) {
     struct _ttfunc_skyplane * skyplane = NULL;
     (void)skyplane;
     __bbObjStore(&skyplane, (BBObj *)(((ent)->user_data)->func_skyplane));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)skyplane);
 }
 
@@ -704,8 +656,6 @@ void _ffunc_skyplane_delete(struct _tgentity * ent) {
     (void)skyplane;
     __bbObjStore(&skyplane, (BBObj *)(((ent)->user_data)->func_skyplane));
     __bbObjDelete((BBObj *)(skyplane));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)skyplane);
 }
 
@@ -889,8 +839,6 @@ void _fparticle_emitter_parse(struct _tgentity * ent) {
     (void)_femittersetglobalspeed(emitter, t_106, t_102, t_104);
     __bbObjStore(&(particle_emitter)->emitter, (BBObj *)(emitter));
     (void)_femitterplay((particle_emitter)->emitter, 9999999.0f, 0);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)particle_emitter);
     __bbObjRelease((BBObj *)emitter);
     __bbObjRelease((BBObj *)particle_def);
@@ -905,8 +853,6 @@ void _fparticle_emitter_delete(struct _tgentity * ent) {
     __bbObjStore(&particle_emitter, (BBObj *)(((ent)->user_data)->particle_emitter));
     (void)_ffreeemitter((particle_emitter)->emitter);
     __bbObjDelete((BBObj *)(particle_emitter));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)particle_emitter);
 }
 
@@ -916,8 +862,6 @@ void _fparticle_emitter_loop(struct _tgentity * ent) {
     struct _ttparticle_emitter * particle_emitter = NULL;
     (void)particle_emitter;
     __bbObjStore(&particle_emitter, (BBObj *)(((ent)->user_data)->particle_emitter));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)particle_emitter);
 }
 
@@ -928,8 +872,6 @@ void _fparticle_emitter_activate(struct _tgentity * ent) {
     (void)particle_emitter;
     __bbObjStore(&particle_emitter, (BBObj *)(((ent)->user_data)->particle_emitter));
     (void)_fentityshout(ent, __bbStrConst(""));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)particle_emitter);
 }
 
@@ -956,8 +898,6 @@ void _ftrigger_touch_parse(struct _tgentity * ent) {
     if (((ent)->user_data)->dmg_types == 0) {
         ((ent)->user_data)->dmg_types = 1;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
 }
 
@@ -968,8 +908,6 @@ void _ftrigger_touch_delete(struct _tgentity * ent) {
     (void)trigger;
     __bbObjStore(&trigger, (BBObj *)(((ent)->user_data)->trigger_touch));
     __bbObjDelete((BBObj *)(trigger));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
 }
 
@@ -1016,8 +954,6 @@ void _ftrigger_touch_loop(struct _tgentity * ent) {
     if ((trigger)->wait_timer < 0.0f) {
         (trigger)->wait_timer = 0.0f;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
     __bbObjRelease((BBObj *)av);
 }
@@ -1044,9 +980,6 @@ int32_t _ftrigger_touch_activate(struct _tgentity * ent) {
             (trigger)->remaining_count = (trigger)->remaining_count - 1;
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
     return _ret;
 }
@@ -1085,8 +1018,6 @@ void _fmana_fountain_parse(struct _tgentity * ent) {
         _fentityfx((fountain)->beam_entity, 17);
         (fountain)->beam_fade_timer = 2.0f;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)fountain);
 }
 
@@ -1098,8 +1029,6 @@ void _fmana_fountain_delete(struct _tgentity * ent) {
     __bbObjStore(&fountain, (BBObj *)(((ent)->user_data)->mana_fountain));
     (void)_ffreeemitter((fountain)->emitter);
     __bbObjDelete((BBObj *)(fountain));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)fountain);
 }
 
@@ -1145,7 +1074,7 @@ int32_t _fmana_fountain_loop(struct _tgentity * ent) {
         (fountain)->recharge_delay = 10.0f;
     }
     if ((fountain)->recharge_delay == 0.0f) {
-        (fountain)->amount = ((fountain)->recharge_rate * _vg_fdeltatime) + (fountain)->amount;
+        (fountain)->amount = (fountain)->amount + ((fountain)->recharge_rate * _vg_fdeltatime);
         if ((fountain)->amount > (fountain)->max_amount) {
             (fountain)->amount = (fountain)->max_amount;
         }
@@ -1158,8 +1087,6 @@ int32_t _fmana_fountain_loop(struct _tgentity * ent) {
     if (__bbObjCompare((BBObj *)((fountain)->emitter), NULL) != 0) {
         (void)_femittersetrate((fountain)->emitter, (((fountain)->amount / (fountain)->max_amount) * (fountain)->base_emit_rate));
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)fountain);
     __bbObjRelease((BBObj *)av);
@@ -1176,8 +1103,6 @@ void _fmana_fountain_activate(struct _tgentity * ent) {
         (void)_femitterplay((fountain)->emitter, 9999999.0f, 0);
         (fountain)->active = 1;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)fountain);
 }
 
@@ -1244,8 +1169,6 @@ void _ffunc_animate_parse(struct _tgentity * ent) {
     if ((anim)->volume == 0) {
         (anim)->volume = 1;
     }
-    goto L_leave;
-L_leave:;
     __bbStrRelease(sound_path);
     __bbObjRelease((BBObj *)anim);
 }
@@ -1257,8 +1180,6 @@ void _ffunc_animate_delete(struct _tgentity * ent) {
     (void)anim;
     __bbObjStore(&anim, (BBObj *)(((ent)->user_data)->func_animate));
     __bbObjDelete((BBObj *)(anim));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)anim);
 }
 
@@ -1273,8 +1194,6 @@ void _ffunc_animate_loop(struct _tgentity * ent) {
     } else if (_fgchannelplaying((anim)->sound_channel) == 0) {
         (anim)->sound_channel = _fplaymapsound((anim)->map_sound, ((anim)->target_entity)->entity, (float)((anim)->volume));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)anim);
 }
 
@@ -1294,8 +1213,6 @@ void _ffunc_animate_activate(struct _tgentity * ent) {
     if (_fgchannelplaying((anim)->sound_channel) == 0) {
         (anim)->sound_channel = _fplaymapsound((anim)->map_sound, ((anim)->target_entity)->entity, (float)((anim)->volume));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)anim);
 }
 
@@ -1310,8 +1227,6 @@ void _fmessage_parse(struct _tgentity * ent) {
     __bbStrStore(&(msg_data)->msg_key, _fgentitygetfieldvalue(ent, __bbStrConst("msg")));
     (msg_data)->wait_time = __bbStrToFloat(_fgentitygetfieldvalue(ent, __bbStrConst("wait")));
     (msg_data)->broadcast = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("broadcast")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)msg_data);
 }
 
@@ -1322,8 +1237,6 @@ void _fmessage_delete(struct _tgentity * ent) {
     (void)msg_data;
     __bbObjStore(&msg_data, (BBObj *)(((ent)->user_data)->message));
     __bbObjDelete((BBObj *)(msg_data));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)msg_data);
 }
 
@@ -1333,8 +1246,6 @@ void _fmessage_loop(struct _tgentity * ent) {
     struct _ttmessage * msg_data = NULL;
     (void)msg_data;
     __bbObjStore(&msg_data, (BBObj *)(((ent)->user_data)->message));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)msg_data);
 }
 
@@ -1348,8 +1259,6 @@ void _fmessage_activate(struct _tgentity * ent) {
     t_1 = _fmsg(__bbStrLoad(&(msg_data)->msg_key));
     (void)t_1;
     (void)_faddscrmessage(t_1, (msg_data)->wait_time, 1);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)msg_data);
 }
 
@@ -1372,8 +1281,6 @@ void _ffunc_item_parse(struct _tgentity * ent) {
     }
     __bbObjStore(&(item)->pickup_sound, (BBObj *)(_faddmapsound(__bbStrLoad(&sound_path), 1)));
     _fentitytype((ent)->entity, 0, 0);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(sound_path);
     __bbObjRelease((BBObj *)item);
 }
@@ -1385,8 +1292,6 @@ void _ffunc_item_delete(struct _tgentity * ent) {
     (void)item;
     __bbObjStore(&item, (BBObj *)(((ent)->user_data)->func_item));
     __bbObjDelete((BBObj *)(item));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)item);
 }
 
@@ -1405,8 +1310,6 @@ void _ffunc_item_loop(struct _tgentity * ent) {
         }
         __bbObjStore(&av, (BBObj *)((av)->next_avatar));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)item);
     __bbObjRelease((BBObj *)av);
 }
@@ -1417,8 +1320,6 @@ void _ffunc_item_activate(struct _tgentity * ent) {
     struct _ttfunc_item * item = NULL;
     (void)item;
     __bbObjStore(&item, (BBObj *)(((ent)->user_data)->func_item));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)item);
 }
 
@@ -1477,8 +1378,6 @@ void _ffunc_button_parse(struct _tgentity * ent) {
         __bbStrStore(&sound_path, __bbStrConst("shared\\activated.wav"));
     }
     __bbObjStore(&(button)->activate_sound, (BBObj *)(_faddmapsound(__bbStrLoad(&sound_path), 1)));
-    goto L_leave;
-L_leave:;
     __bbStrRelease(sound_path);
     __bbObjRelease((BBObj *)button);
 }
@@ -1490,8 +1389,6 @@ void _ffunc_button_delete(struct _tgentity * ent) {
     (void)button;
     __bbObjStore(&button, (BBObj *)(((ent)->user_data)->func_button));
     __bbObjDelete((BBObj *)(button));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)button);
 }
 
@@ -1501,8 +1398,6 @@ void _ffunc_button_loop(struct _tgentity * ent) {
     struct _ttfunc_button * button = NULL;
     (void)button;
     __bbObjStore(&button, (BBObj *)(((ent)->user_data)->func_button));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)button);
 }
 
@@ -1517,8 +1412,6 @@ void _ffunc_button_activate(struct _tgentity * ent) {
         (void)_fentityshout(ent, __bbStrConst(""));
         (void)_fplaymapsound((button)->activate_sound, (ent)->entity, 1.0f);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)button);
 }
 
@@ -1532,8 +1425,6 @@ void _fmonster_eyes_parse(struct _tgentity * ent) {
     __bbObjStore(&eyes, (BBObj *)(((ent)->user_data)->monster_eyes));
     __bbObjStore(&(eyes)->emitter, (BBObj *)(_fcreateeyesemitter((ent)->entity, 0.40000001f, __bbStrToFloat(_fgentitygetfieldvalue(ent, __bbStrConst("rate"))), ((ent)->base_frame)->scale_x, ((ent)->base_frame)->scale_y, ((ent)->base_frame)->scale_z)));
     (void)_femitterplay((eyes)->emitter, 9999999.0f, 0);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)eyes);
 }
 
@@ -1545,8 +1436,6 @@ void _fmonster_eyes_delete(struct _tgentity * ent) {
     __bbObjStore(&eyes, (BBObj *)(((ent)->user_data)->monster_eyes));
     (void)_ffreeemitter((eyes)->emitter);
     __bbObjDelete((BBObj *)(eyes));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)eyes);
 }
 
@@ -1612,8 +1501,6 @@ void _fmonster_eyes_loop(struct _tgentity * ent) {
             (eyes)->cooldown_timer = 0.0f;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)eyes);
     __bbObjRelease((BBObj *)av);
 }
@@ -1624,8 +1511,6 @@ void _fmonster_eyes_activate(struct _tgentity * ent) {
     struct _ttmonster_eyes * eyes = NULL;
     (void)eyes;
     __bbObjStore(&eyes, (BBObj *)(((ent)->user_data)->monster_eyes));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)eyes);
 }
 
@@ -1640,8 +1525,6 @@ void _ffunc_changelevel_parse(struct _tgentity * ent) {
     (changelevel)->target_level = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("level")));
     (changelevel)->remain_msg_count = 1;
     __bbStrStore(&(changelevel)->remain_msg_key, _fgentitygetfieldvalue(ent, __bbStrConst("remain_msg")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)changelevel);
 }
 
@@ -1652,8 +1535,6 @@ void _ffunc_changelevel_delete(struct _tgentity * ent) {
     (void)changelevel;
     __bbObjStore(&changelevel, (BBObj *)(((ent)->user_data)->func_changelevel));
     __bbObjDelete((BBObj *)(changelevel));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)changelevel);
 }
 
@@ -1670,8 +1551,6 @@ void _ffunc_changelevel_loop(struct _tgentity * ent) {
     (void)av;
     int32_t can_change = 0;
     (void)can_change;
-    int32_t target_level = 0;
-    (void)target_level;
     BBStr * t_11;
     __bbObjStore(&changelevel, (BBObj *)(((ent)->user_data)->func_changelevel));
     avatars_inside = 0;
@@ -1682,8 +1561,7 @@ void _ffunc_changelevel_loop(struct _tgentity * ent) {
         }
     }
     can_change = 1;
-    target_level = (changelevel)->target_level;
-    switch (target_level) {
+    switch ((changelevel)->target_level) {
     case 2:
         __bbObjStore(&av, (BBObj *)(_fgetplayeravatarbyclass((_vg_game)->local_player, 3)));
         if (__bbObjCompare((BBObj *)(av), NULL) != 0) {
@@ -1721,8 +1599,6 @@ void _ffunc_changelevel_loop(struct _tgentity * ent) {
             (void)_fgamequeuelevelchange((changelevel)->target_level, 1);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)changelevel);
     __bbObjRelease((BBObj *)av);
 }
@@ -1733,8 +1609,6 @@ void _ffunc_changelevel_activate(struct _tgentity * ent) {
     struct _ttfunc_changelevel * changelevel = NULL;
     (void)changelevel;
     __bbObjStore(&changelevel, (BBObj *)(((ent)->user_data)->func_changelevel));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)changelevel);
 }
 
@@ -1798,8 +1672,6 @@ void _ffunc_waterplane_parse(struct _tgentity * ent) {
     }
     _fentitytype((ent)->entity, 0, 0);
     _fentitypickmode((ent)->entity, 0, 1);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(anim_tex_path);
     __bbObjRelease((BBObj *)waterplane);
 }
@@ -1812,8 +1684,6 @@ void _ffunc_waterplane_delete(struct _tgentity * ent) {
     __bbObjStore(&waterplane, (BBObj *)(((ent)->user_data)->func_waterplane));
     _ffreetexture((waterplane)->anim_texture);
     __bbObjDelete((BBObj *)(waterplane));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)waterplane);
 }
 
@@ -1824,7 +1694,7 @@ void _ffunc_waterplane_loop(struct _tgentity * ent) {
     (void)waterplane;
     __bbObjStore(&waterplane, (BBObj *)(((ent)->user_data)->func_waterplane));
     if ((waterplane)->has_anim_tex != 0) {
-        (waterplane)->frame_accum = (_vg_fdeltatime * (waterplane)->anim_speed) + (waterplane)->frame_accum;
+        (waterplane)->frame_accum = (waterplane)->frame_accum + (_vg_fdeltatime * (waterplane)->anim_speed);
         while ((waterplane)->frame_accum >= 1.0f) {
             _fentitytexture((ent)->entity, (waterplane)->anim_texture, (waterplane)->cur_frame, 0);
             if ((waterplane)->forward_dir != 0) {
@@ -1851,8 +1721,6 @@ void _ffunc_waterplane_loop(struct _tgentity * ent) {
             (waterplane)->frame_accum = (waterplane)->frame_accum - 1.0f;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)waterplane);
 }
 
@@ -1862,8 +1730,6 @@ void _ffunc_waterplane_activate(struct _tgentity * ent) {
     struct _ttfunc_waterplane * waterplane = NULL;
     (void)waterplane;
     __bbObjStore(&waterplane, (BBObj *)(((ent)->user_data)->func_waterplane));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)waterplane);
 }
 
@@ -1894,8 +1760,6 @@ void _ffunc_sound_parse(struct _tgentity * ent) {
     if ((sound_data)->volume == 0.0f) {
         (sound_data)->volume = 1.0f;
     }
-    goto L_leave;
-L_leave:;
     __bbStrRelease(sound_path);
     __bbObjRelease((BBObj *)sound_data);
 }
@@ -1911,8 +1775,6 @@ void _ffunc_sound_delete(struct _tgentity * ent) {
         (sound_data)->sound_channel = 0;
     }
     __bbObjDelete((BBObj *)(sound_data));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)sound_data);
 }
 
@@ -1922,8 +1784,6 @@ void _ffunc_sound_loop(struct _tgentity * ent) {
     struct _ttfunc_sound * sound_data = NULL;
     (void)sound_data;
     __bbObjStore(&sound_data, (BBObj *)(((ent)->user_data)->func_sound));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)sound_data);
 }
 
@@ -1934,8 +1794,6 @@ void _ffunc_sound_activate(struct _tgentity * ent) {
     (void)sound_data;
     __bbObjStore(&sound_data, (BBObj *)(((ent)->user_data)->func_sound));
     (sound_data)->sound_channel = _fplaymapsound((sound_data)->map_sound, ((sound_data)->source_entity)->entity, (sound_data)->volume);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)sound_data);
 }
 
@@ -1949,8 +1807,6 @@ void _ftrigger_hurt_parse(struct _tgentity * ent) {
     __bbObjStore(&trigger, (BBObj *)(((ent)->user_data)->trigger_hurt));
     (trigger)->damage = __bbStrToFloat(_fgentitygetfieldvalue(ent, __bbStrConst("amount")));
     (trigger)->wait_time = __bbStrToFloat(_fgentitygetfieldvalue(ent, __bbStrConst("wait")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
 }
 
@@ -1961,8 +1817,6 @@ void _ftrigger_hurt_delete(struct _tgentity * ent) {
     (void)trigger;
     __bbObjStore(&trigger, (BBObj *)(((ent)->user_data)->trigger_hurt));
     __bbObjDelete((BBObj *)(trigger));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
 }
 
@@ -1990,8 +1844,6 @@ void _ftrigger_hurt_loop(struct _tgentity * ent) {
             (trigger)->wait_timer = 0.0f;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger);
     __bbObjRelease((BBObj *)av);
 }
@@ -2002,8 +1854,6 @@ void _ftrigger_hurt_activate(struct _tgentity * ent) {
     struct _tttrigger_hurt * trigger_hurt = NULL;
     (void)trigger_hurt;
     __bbObjStore(&trigger_hurt, (BBObj *)(((ent)->user_data)->trigger_hurt));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_hurt);
 }
 
@@ -2024,8 +1874,6 @@ void _fmonster_spitplant_parse(struct _tgentity * ent) {
     (void)_fpositionavatar(av, _fentityx((ent)->entity, 1), _fentityy((ent)->entity, 1), _fentityz((ent)->entity, 1));
     (void)_frotateavatar(av, _fentitypitch((ent)->entity, 0), _fentityyaw((ent)->entity, 0), _fentityroll((ent)->entity, 0));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(_ffindgentity((ent)->world, _fgentitygetfieldvalue(ent, __bbStrConst("box")))));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spitplant);
     __bbObjRelease((BBObj *)av);
 }
@@ -2037,8 +1885,6 @@ void _fmonster_spitplant_delete(struct _tgentity * ent) {
     (void)spitplant;
     __bbObjStore(&spitplant, (BBObj *)(((ent)->user_data)->monster_spitplant));
     __bbObjDelete((BBObj *)(spitplant));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spitplant);
 }
 
@@ -2048,8 +1894,6 @@ void _fmonster_spitplant_loop(struct _tgentity * ent) {
     struct _ttmonster_spitplant * spitplant = NULL;
     (void)spitplant;
     __bbObjStore(&spitplant, (BBObj *)(((ent)->user_data)->monster_spitplant));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spitplant);
 }
 
@@ -2059,8 +1903,6 @@ void _fmonster_spitplant_activate(struct _tgentity * ent) {
     struct _ttmonster_spitplant * spitplant = NULL;
     (void)spitplant;
     __bbObjStore(&spitplant, (BBObj *)(((ent)->user_data)->monster_spitplant));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spitplant);
 }
 
@@ -2081,8 +1923,6 @@ void _fmonster_magictree_parse(struct _tgentity * ent) {
     (void)_fpositionavatar(av, _fentityx((ent)->entity, 1), _fentityy((ent)->entity, 1), _fentityz((ent)->entity, 1));
     (void)_frotateavatar(av, _fentitypitch((ent)->entity, 0), _fentityyaw((ent)->entity, 0), _fentityroll((ent)->entity, 0));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(_ffindgentity((ent)->world, _fgentitygetfieldvalue(ent, __bbStrConst("box")))));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)magictree);
     __bbObjRelease((BBObj *)av);
 }
@@ -2094,8 +1934,6 @@ void _fmonster_magictree_delete(struct _tgentity * ent) {
     (void)magictree;
     __bbObjStore(&magictree, (BBObj *)(((ent)->user_data)->monster_magictree));
     __bbObjDelete((BBObj *)(magictree));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)magictree);
 }
 
@@ -2105,8 +1943,6 @@ void _fmonster_magictree_loop(struct _tgentity * ent) {
     struct _ttmonster_magictree * magictree = NULL;
     (void)magictree;
     __bbObjStore(&magictree, (BBObj *)(((ent)->user_data)->monster_magictree));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)magictree);
 }
 
@@ -2116,8 +1952,6 @@ void _fmonster_magictree_activate(struct _tgentity * ent) {
     struct _ttmonster_magictree * magictree = NULL;
     (void)magictree;
     __bbObjStore(&magictree, (BBObj *)(((ent)->user_data)->monster_magictree));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)magictree);
 }
 
@@ -2134,8 +1968,6 @@ void _ffunc_looserocks_parse(struct _tgentity * ent) {
     (looserocks)->half_extent_x = ((ent)->base_frame)->scale_x / 2.0f;
     (looserocks)->half_extent_y = ((ent)->base_frame)->scale_y / 2.0f;
     (looserocks)->half_extent_z = ((ent)->base_frame)->scale_z / 2.0f;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)looserocks);
 }
 
@@ -2146,8 +1978,6 @@ void _ffunc_looserocks_delete(struct _tgentity * ent) {
     (void)looserocks;
     __bbObjStore(&looserocks, (BBObj *)(((ent)->user_data)->func_looserocks));
     __bbObjDelete((BBObj *)(looserocks));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)looserocks);
 }
 
@@ -2185,7 +2015,7 @@ void _ffunc_looserocks_loop(struct _tgentity * ent) {
         }
     }
     if (triggered != 0) {
-        (looserocks)->spawn_accum = (_vg_fdeltatime * (looserocks)->spawn_rate) + (looserocks)->spawn_accum;
+        (looserocks)->spawn_accum = (looserocks)->spawn_accum + (_vg_fdeltatime * (looserocks)->spawn_rate);
         while ((looserocks)->spawn_accum >= 1.0f) {
             offset_x = _frnd((-((looserocks)->half_extent_x)), (looserocks)->half_extent_x);
             offset_y = _frnd((-((looserocks)->half_extent_y)), (looserocks)->half_extent_y);
@@ -2195,8 +2025,6 @@ void _ffunc_looserocks_loop(struct _tgentity * ent) {
             (looserocks)->spawn_accum = (looserocks)->spawn_accum - 1.0f;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)looserocks);
     __bbObjRelease((BBObj *)av);
     __bbObjRelease((BBObj *)action);
@@ -2208,8 +2036,6 @@ void _ffunc_looserocks_activate(struct _tgentity * ent) {
     struct _ttfunc_looserocks * looserocks = NULL;
     (void)looserocks;
     __bbObjStore(&looserocks, (BBObj *)(((ent)->user_data)->func_looserocks));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)looserocks);
 }
 
@@ -2228,8 +2054,6 @@ void _ffunc_keyfit_parse(struct _tgentity * ent) {
     (keyfit)->locked = 1;
     (keyfit)->touched = 0;
     _fhideentity((ent)->entity);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)keyfit);
 }
 
@@ -2240,8 +2064,6 @@ void _ffunc_keyfit_delete(struct _tgentity * ent) {
     (void)keyfit;
     __bbObjStore(&keyfit, (BBObj *)(((ent)->user_data)->func_keyfit));
     __bbObjDelete((BBObj *)(keyfit));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)keyfit);
 }
 
@@ -2289,8 +2111,6 @@ void _ffunc_keyfit_loop(struct _tgentity * ent) {
             (keyfit)->touched = 0;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)keyfit);
     __bbObjRelease((BBObj *)av);
 }
@@ -2304,8 +2124,6 @@ void _ffunc_keyfit_activate(struct _tgentity * ent) {
     if ((keyfit)->locked == 0) {
         (void)_fentityshout(ent, __bbStrConst(""));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)keyfit);
 }
 
@@ -2326,8 +2144,6 @@ void _fmonster_ghost_parse(struct _tgentity * ent) {
     (void)_fpositionavatar(av, _fentityx((ent)->entity, 1), _fentityy((ent)->entity, 1), _fentityz((ent)->entity, 1));
     (void)_frotateavatar(av, _fentitypitch((ent)->entity, 0), _fentityyaw((ent)->entity, 0), _fentityroll((ent)->entity, 0));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(_ffindgentity((ent)->world, _fgentitygetfieldvalue(ent, __bbStrConst("box")))));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ghost);
     __bbObjRelease((BBObj *)av);
 }
@@ -2339,8 +2155,6 @@ void _fmonster_ghost_delete(struct _tgentity * ent) {
     (void)ghost;
     __bbObjStore(&ghost, (BBObj *)(((ent)->user_data)->monster_ghost));
     __bbObjDelete((BBObj *)(ghost));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ghost);
 }
 
@@ -2350,8 +2164,6 @@ void _fmonster_ghost_loop(struct _tgentity * ent) {
     struct _ttmonster_ghost * ghost = NULL;
     (void)ghost;
     __bbObjStore(&ghost, (BBObj *)(((ent)->user_data)->monster_ghost));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ghost);
 }
 
@@ -2361,8 +2173,6 @@ void _fmonster_ghost_activate(struct _tgentity * ent) {
     struct _ttmonster_ghost * ghost = NULL;
     (void)ghost;
     __bbObjStore(&ghost, (BBObj *)(((ent)->user_data)->monster_ghost));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ghost);
 }
 
@@ -2383,8 +2193,6 @@ void _fmonster_zombie_parse(struct _tgentity * ent) {
     (void)_fpositionavatar(av, _fentityx((ent)->entity, 1), _fentityy((ent)->entity, 1), _fentityz((ent)->entity, 1));
     (void)_frotateavatar(av, _fentitypitch((ent)->entity, 0), _fentityyaw((ent)->entity, 0), _fentityroll((ent)->entity, 0));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(_ffindgentity((ent)->world, _fgentitygetfieldvalue(ent, __bbStrConst("box")))));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)zombie);
     __bbObjRelease((BBObj *)av);
 }
@@ -2396,8 +2204,6 @@ void _fmonster_zombie_delete(struct _tgentity * ent) {
     (void)zombie;
     __bbObjStore(&zombie, (BBObj *)(((ent)->user_data)->monster_zombie));
     __bbObjDelete((BBObj *)(zombie));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)zombie);
 }
 
@@ -2407,8 +2213,6 @@ void _fmonster_zombie_loop(struct _tgentity * ent) {
     struct _ttmonster_zombie * zombie = NULL;
     (void)zombie;
     __bbObjStore(&zombie, (BBObj *)(((ent)->user_data)->monster_zombie));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)zombie);
 }
 
@@ -2418,8 +2222,6 @@ void _fmonster_zombie_activate(struct _tgentity * ent) {
     struct _ttmonster_zombie * zombie = NULL;
     (void)zombie;
     __bbObjStore(&zombie, (BBObj *)(((ent)->user_data)->monster_zombie));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)zombie);
 }
 
@@ -2432,8 +2234,6 @@ void _ftrigger_count_parse(struct _tgentity * ent) {
     __bbObjStore(&((ent)->user_data)->trigger_count, (BBObj *)((struct _tttrigger_count *)__bbObjNew(&_tttrigger_count_type)));
     __bbObjStore(&trigger_count, (BBObj *)(((ent)->user_data)->trigger_count));
     (trigger_count)->remaining_count = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("count")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_count);
 }
 
@@ -2444,8 +2244,6 @@ void _ftrigger_count_delete(struct _tgentity * ent) {
     (void)trigger_count;
     __bbObjStore(&trigger_count, (BBObj *)(((ent)->user_data)->trigger_count));
     __bbObjDelete((BBObj *)(trigger_count));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_count);
 }
 
@@ -2455,8 +2253,6 @@ void _ftrigger_count_loop(struct _tgentity * ent) {
     struct _tttrigger_count * trigger_count = NULL;
     (void)trigger_count;
     __bbObjStore(&trigger_count, (BBObj *)(((ent)->user_data)->trigger_count));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_count);
 }
 
@@ -2473,8 +2269,6 @@ void _ftrigger_count_activate(struct _tgentity * ent) {
             (trigger_count)->triggered = 1;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_count);
 }
 
@@ -2488,8 +2282,6 @@ void _ffunc_coltype_parse(struct _tgentity * ent) {
     __bbObjStore(&coltype, (BBObj *)(((ent)->user_data)->func_coltype));
     (coltype)->col_type = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("type")));
     _fentitytype((ent)->entity, (coltype)->col_type, 0);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)coltype);
 }
 
@@ -2500,8 +2292,6 @@ void _ffunc_coltype_delete(struct _tgentity * ent) {
     (void)coltype;
     __bbObjStore(&coltype, (BBObj *)(((ent)->user_data)->func_coltype));
     __bbObjDelete((BBObj *)(coltype));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)coltype);
 }
 
@@ -2511,8 +2301,6 @@ void _ffunc_coltype_loop(struct _tgentity * ent) {
     struct _ttfunc_coltype * coltype = NULL;
     (void)coltype;
     __bbObjStore(&coltype, (BBObj *)(((ent)->user_data)->func_coltype));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)coltype);
 }
 
@@ -2522,8 +2310,6 @@ void _ffunc_coltype_activate(struct _tgentity * ent) {
     struct _ttfunc_coltype * coltype = NULL;
     (void)coltype;
     __bbObjStore(&coltype, (BBObj *)(((ent)->user_data)->func_coltype));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)coltype);
 }
 
@@ -2545,8 +2331,6 @@ void _fmonster_vlad_parse(struct _tgentity * ent) {
     (void)_frotateavatar(av, _fentitypitch((ent)->entity, 0), _fentityyaw((ent)->entity, 0), _fentityroll((ent)->entity, 0));
     __bbStrStore(&(vlad)->path_name, _fgentitygetfieldvalue(ent, __bbStrConst("path")));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(ent));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)vlad);
     __bbObjRelease((BBObj *)av);
 }
@@ -2558,8 +2342,6 @@ void _fmonster_vlad_delete(struct _tgentity * ent) {
     (void)vlad;
     __bbObjStore(&vlad, (BBObj *)(((ent)->user_data)->monster_vlad));
     __bbObjDelete((BBObj *)(vlad));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)vlad);
 }
 
@@ -2569,8 +2351,6 @@ void _fmonster_vlad_loop(struct _tgentity * ent) {
     struct _ttmonster_vlad * vlad = NULL;
     (void)vlad;
     __bbObjStore(&vlad, (BBObj *)(((ent)->user_data)->monster_vlad));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)vlad);
 }
 
@@ -2580,8 +2360,6 @@ void _fmonster_vlad_activate(struct _tgentity * ent) {
     struct _ttmonster_vlad * vlad = NULL;
     (void)vlad;
     __bbObjStore(&vlad, (BBObj *)(((ent)->user_data)->monster_vlad));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)vlad);
 }
 
@@ -2594,8 +2372,6 @@ void _fpath_point_parse(struct _tgentity * ent) {
     __bbObjStore(&((ent)->user_data)->path_point, (BBObj *)((struct _ttpath_point *)__bbObjNew(&_ttpath_point_type)));
     __bbObjStore(&path_point, (BBObj *)(((ent)->user_data)->path_point));
     __bbStrStore(&(path_point)->path_type, _fgentitygetfieldvalue(ent, __bbStrConst("type")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)path_point);
 }
 
@@ -2606,8 +2382,6 @@ void _fpath_point_delete(struct _tgentity * ent) {
     (void)path_point;
     __bbObjStore(&path_point, (BBObj *)(((ent)->user_data)->path_point));
     __bbObjDelete((BBObj *)(path_point));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)path_point);
 }
 
@@ -2617,8 +2391,6 @@ void _fpath_point_loop(struct _tgentity * ent) {
     struct _ttpath_point * path_point = NULL;
     (void)path_point;
     __bbObjStore(&path_point, (BBObj *)(((ent)->user_data)->path_point));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)path_point);
 }
 
@@ -2628,8 +2400,6 @@ void _fpath_point_activate(struct _tgentity * ent) {
     struct _ttpath_point * path_point = NULL;
     (void)path_point;
     __bbObjStore(&path_point, (BBObj *)(((ent)->user_data)->path_point));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)path_point);
 }
 
@@ -2741,8 +2511,6 @@ void _ffunc_env_parse(struct _tgentity * ent) {
     (void)_fparsestring(t_10, __bbStrConst(" "));
     (env)->fog_near = __bbStrToFloat(_fgetparsedstring(0));
     (env)->fog_far = __bbStrToFloat(_fgetparsedstring(1));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)env);
 }
 
@@ -2753,8 +2521,6 @@ void _ffunc_env_delete(struct _tgentity * ent) {
     (void)env;
     __bbObjStore(&env, (BBObj *)(((ent)->user_data)->func_env));
     __bbObjDelete((BBObj *)(env));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)env);
 }
 
@@ -2784,8 +2550,6 @@ void _ffunc_env_loop(struct _tgentity * ent) {
         _fcameraclscolor((_vgcurglworld)->camera, ((_vgcurglworld)->env)->cls_r, ((_vgcurglworld)->env)->cls_g, ((_vgcurglworld)->env)->cls_b);
         _fcamerarange((_vgcurglworld)->camera, ((_vgcurglworld)->env)->cam_near, ((_vgcurglworld)->env)->cam_far);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)env);
     __bbObjRelease((BBObj *)world);
 }
@@ -2796,8 +2560,6 @@ void _ffunc_env_activate(struct _tgentity * ent) {
     struct _ttfunc_env * env = NULL;
     (void)env;
     __bbObjStore(&env, (BBObj *)(((ent)->user_data)->func_env));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)env);
 }
 
@@ -2812,8 +2574,6 @@ void _ffunc_glass_parse(struct _tgentity * ent) {
     _fentitypickmode((ent)->entity, 2, 1);
     ((ent)->user_data)->health = 5.0f;
     ((ent)->user_data)->dmg_types = 1;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)glass);
 }
 
@@ -2824,8 +2584,6 @@ void _ffunc_glass_delete(struct _tgentity * ent) {
     (void)glass;
     __bbObjStore(&glass, (BBObj *)(((ent)->user_data)->func_glass));
     __bbObjDelete((BBObj *)(glass));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)glass);
 }
 
@@ -2869,8 +2627,6 @@ void _ffunc_glass_loop(struct _tgentity * ent) {
         }
         (void)_fplaygsound((_vg_res)->glass_break_sound, (ent)->entity, 0.0f, 1.0f, 0.0f, 0);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)glass);
     __bbObjRelease((BBObj *)world);
     __bbObjRelease((BBObj *)emitter);
@@ -2883,8 +2639,6 @@ void _ffunc_glass_activate(struct _tgentity * ent) {
     struct _ttfunc_glass * glass = NULL;
     (void)glass;
     __bbObjStore(&glass, (BBObj *)(((ent)->user_data)->func_glass));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)glass);
 }
 
@@ -2952,8 +2706,6 @@ void _ffunc_portal_parse(struct _tgentity * ent) {
     _ffreeentity(preload_mesh);
     preload_mesh = _fgetghostmesh();
     _ffreeentity(preload_mesh);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)portal);
 }
 
@@ -2965,8 +2717,6 @@ void _ffunc_portal_delete(struct _tgentity * ent) {
     __bbObjStore(&portal, (BBObj *)(((ent)->user_data)->func_portal));
     _ffreetexture((portal)->anim_texture);
     __bbObjDelete((BBObj *)(portal));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)portal);
 }
 
@@ -2997,7 +2747,7 @@ int32_t _ffunc_portal_loop(struct _tgentity * ent) {
         _ret = 0;
         goto L_leave;
     }
-    (portal)->frame_accum = (_vg_fdeltatime * 20.0f) + (portal)->frame_accum;
+    (portal)->frame_accum = (portal)->frame_accum + (_vg_fdeltatime * 20.0f);
     while ((portal)->frame_accum >= 1.0f) {
         (portal)->cur_frame = (portal)->cur_frame + 1;
         if ((portal)->cur_frame > 3) {
@@ -3039,7 +2789,7 @@ int32_t _ffunc_portal_loop(struct _tgentity * ent) {
                 _ret = 0;
                 goto L_leave;
             }
-            sprite_scale = ((((ent)->user_data)->health / 160.0f) * 3.0f) + 0.5f;
+            sprite_scale = 0.5f + ((((ent)->user_data)->health / 160.0f) * 3.0f);
             _fscalesprite((portal)->sprite_entity, sprite_scale, sprite_scale);
         }
     }
@@ -3083,8 +2833,6 @@ int32_t _ffunc_portal_loop(struct _tgentity * ent) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)portal);
     __bbObjRelease((BBObj *)av);
@@ -3097,8 +2845,6 @@ void _ffunc_portal_activate(struct _tgentity * ent) {
     struct _ttfunc_portal * portal = NULL;
     (void)portal;
     __bbObjStore(&portal, (BBObj *)(((ent)->user_data)->func_portal));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)portal);
 }
 
@@ -3121,8 +2867,6 @@ void _fmonster_batdemon_parse(struct _tgentity * ent) {
     __bbStrStore(&(batdemon)->path_name, _fgentitygetfieldvalue(ent, __bbStrConst("path")));
     __bbObjStore(&(av)->ai_gentity, (BBObj *)(ent));
     __bbObjStore(&(av)->box_gentity, (BBObj *)(_ffindgentity((ent)->world, _fgentitygetfieldvalue(ent, __bbStrConst("box")))));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)batdemon);
     __bbObjRelease((BBObj *)av);
 }
@@ -3134,8 +2878,6 @@ void _fmonster_batdemon_delete(struct _tgentity * ent) {
     (void)batdemon;
     __bbObjStore(&batdemon, (BBObj *)(((ent)->user_data)->monster_batdemon));
     __bbObjDelete((BBObj *)(batdemon));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)batdemon);
 }
 
@@ -3145,8 +2887,6 @@ void _fmonster_batdemon_loop(struct _tgentity * ent) {
     struct _ttmonster_batdemon * batdemon = NULL;
     (void)batdemon;
     __bbObjStore(&batdemon, (BBObj *)(((ent)->user_data)->monster_batdemon));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)batdemon);
 }
 
@@ -3156,8 +2896,6 @@ void _fmonster_batdemon_activate(struct _tgentity * ent) {
     struct _ttmonster_batdemon * batdemon = NULL;
     (void)batdemon;
     __bbObjStore(&batdemon, (BBObj *)(((ent)->user_data)->monster_batdemon));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)batdemon);
 }
 
@@ -3169,8 +2907,6 @@ void _ffunc_endgame_parse(struct _tgentity * ent) {
     ((ent)->user_data)->class_id = 29;
     __bbObjStore(&((ent)->user_data)->func_endgame, (BBObj *)((struct _ttfunc_endgame *)__bbObjNew(&_ttfunc_endgame_type)));
     __bbObjStore(&func_endgame, (BBObj *)(((ent)->user_data)->func_endgame));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)func_endgame);
 }
 
@@ -3185,8 +2921,6 @@ void _ffunc_endgame_delete(struct _tgentity * ent) {
         _vg_showcredits = 0;
     }
     __bbObjDelete((BBObj *)(func_endgame));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)func_endgame);
 }
 
@@ -3227,8 +2961,6 @@ void _ffunc_endgame_loop(struct _tgentity * ent) {
         (void)_fscrolltext_finalize();
         (void)_fendgame();
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)func_endgame);
     __bbObjRelease((BBObj *)av);
 }
@@ -3239,8 +2971,6 @@ void _ffunc_endgame_activate(struct _tgentity * ent) {
     struct _ttfunc_endgame * func_endgame = NULL;
     (void)func_endgame;
     __bbObjStore(&func_endgame, (BBObj *)(((ent)->user_data)->func_endgame));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)func_endgame);
 }
 
@@ -3253,8 +2983,6 @@ void _ftrigger_spawnlevel_parse(struct _tgentity * ent) {
     __bbObjStore(&((ent)->user_data)->trigger_spawnlevel, (BBObj *)((struct _tttrigger_spawnlevel *)__bbObjNew(&_tttrigger_spawnlevel_type)));
     __bbObjStore(&trigger_spawnlevel, (BBObj *)(((ent)->user_data)->trigger_spawnlevel));
     (trigger_spawnlevel)->spawn_level = __bbStrToInt(_fgentitygetfieldvalue(ent, __bbStrConst("level")));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_spawnlevel);
 }
 
@@ -3265,8 +2993,6 @@ void _ftrigger_spawnlevel_delete(struct _tgentity * ent) {
     (void)trigger_spawnlevel;
     __bbObjStore(&trigger_spawnlevel, (BBObj *)(((ent)->user_data)->trigger_spawnlevel));
     __bbObjDelete((BBObj *)(trigger_spawnlevel));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_spawnlevel);
 }
 
@@ -3289,8 +3015,6 @@ void _ftrigger_spawnlevel_loop(struct _tgentity * ent) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_spawnlevel);
     __bbObjRelease((BBObj *)av);
 }
@@ -3301,7 +3025,5 @@ void _ftrigger_spawnlevel_activate(struct _tgentity * ent) {
     struct _tttrigger_spawnlevel * trigger_spawnlevel = NULL;
     (void)trigger_spawnlevel;
     __bbObjStore(&trigger_spawnlevel, (BBObj *)(((ent)->user_data)->trigger_spawnlevel));
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)trigger_spawnlevel);
 }

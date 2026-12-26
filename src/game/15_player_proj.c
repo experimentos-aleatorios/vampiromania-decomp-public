@@ -108,11 +108,10 @@ struct _tavatar * _fgetplayeravatarbyclass(struct _tplayer * plr, int32_t avatar
     (void)avatar_class;
     int32_t i = 0;
     (void)i;
-    while (i <= ((plr)->avatar_count - 1)) {
+    for (i = 0; i <= ((plr)->avatar_count - 1); i = i + 1) {
         if (((plr)->avatars[i])->avatar_class == avatar_class) {
             return (plr)->avatars[i];
         }
-        i = i + 1;
     }
     return NULL;
 }
@@ -272,8 +271,6 @@ void _fupdatemanabolts(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bolt);
     __bbObjRelease((BBObj *)hit_emitter);
     __bbObjRelease((BBObj *)hit_entity);
@@ -292,8 +289,6 @@ void _fclearmanabolts(void) {
         _ffreeentity((bolt)->entity);
         __bbObjDelete((BBObj *)(bolt));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bolt);
 }
 
@@ -402,8 +397,6 @@ void _fshotfirebolt(float x, float y, float z, float dir_x, float dir_y, float d
     _faligntovector((bolt)->entity, dir_x, dir_y, dir_z, 3, 1.0f);
     _fshowentity((bolt)->entity);
     (bolt)->life = 4.0f;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bolt);
 }
 
@@ -445,8 +438,6 @@ void _fupdatefirebolts(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bolt);
     __bbObjRelease((BBObj *)hit_entity);
     __bbObjRelease((BBObj *)hit_avatar);
@@ -460,8 +451,6 @@ void _fclearfirebolts(void) {
         _ffreeentity((bolt)->entity);
         __bbObjDelete((BBObj *)(bolt));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bolt);
 }
 
@@ -483,9 +472,6 @@ int32_t _fshotspitslime(float x, float y, float z, float dir_x, float dir_y, flo
     _faligntovector((slime)->entity, dir_x, dir_y, dir_z, 3, 1.0f);
     _fshowentity((slime)->entity);
     (slime)->life = 4.0f;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)slime);
     return _ret;
 }
@@ -539,8 +525,6 @@ void _fupdatespitslimes(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)slime);
     __bbObjRelease((BBObj *)hit_entity);
     __bbObjRelease((BBObj *)hit_avatar);
@@ -555,8 +539,6 @@ void _fclearspitslimes(void) {
         _ffreeentity((slime)->entity);
         __bbObjDelete((BBObj *)(slime));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)slime);
 }
 
@@ -604,9 +586,6 @@ int32_t _fshotfallingrock(float x, float y, float z) {
     _fshowentity((rock)->entity);
     (rock)->vel_y = 0.0f;
     (rock)->life = 5.0f;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)rock);
     return _ret;
 }
@@ -658,8 +637,6 @@ void _fupdatefallingrocks(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)rock);
     __bbObjRelease((BBObj *)hit_entity);
     __bbObjRelease((BBObj *)hit_avatar);
@@ -674,8 +651,6 @@ void _fclearfallingrocks(void) {
         _ffreeentity((rock)->entity);
         __bbObjDelete((BBObj *)(rock));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)rock);
 }
 
@@ -734,9 +709,6 @@ int32_t _fshotfireball(float x, float y, float z, float vel_x, float vel_y, floa
     (ball)->life = 4.0f;
     (ball)->bounce_count = 0;
     (void)_fplaygsound((_vg_res)->fireball_shot_sound, (ball)->entity, 0.0f, 1.0f, 0.0f, 0);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ball);
     return _ret;
 }
@@ -783,7 +755,7 @@ void _fupdatefireballs(int32_t check_collisions) {
                 norm_vel_z = _fcollisionnz((ball)->entity, 1) * vel_dot;
                 bounce_factor = 1.2f;
                 (ball)->vel_x = (ball)->vel_x - (norm_vel_x * bounce_factor);
-                (ball)->vel_y = (ball)->vel_y - ((bounce_factor + 0.2f) * norm_vel_y);
+                (ball)->vel_y = (ball)->vel_y - (norm_vel_y * (bounce_factor + 0.2f));
                 (ball)->vel_z = (ball)->vel_z - (norm_vel_z * bounce_factor);
                 damping = 28.0f * _vg_fdeltatime;
                 if (damping > 1.0f) {
@@ -832,8 +804,6 @@ void _fupdatefireballs(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ball);
     __bbObjRelease((BBObj *)cur_avatar);
     __bbObjRelease((BBObj *)explosion_emitter);
@@ -849,8 +819,6 @@ void _fclearfireballs(void) {
         _ffreeentity((ball)->entity);
         __bbObjDelete((BBObj *)(ball));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ball);
 }
 
@@ -978,8 +946,6 @@ void _fshothomingbat(float x, float y, float z, float pitch, float yaw, float ro
     (bat)->anim_timer = 0.0f;
     (bat)->anim_frame = 0;
     _fentitytexture((bat)->entity, _fgethomingbattexture(), (bat)->anim_frame, 0);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bat);
 }
 
@@ -1013,7 +979,7 @@ void _fupdatehomingbats(int32_t check_collisions) {
                 (bat)->life = 0.0f;
             }
             if ((bat)->life > 0.0f) {
-                (bat)->anim_timer = (_vg_fdeltatime * 8.0f) + (bat)->anim_timer;
+                (bat)->anim_timer = (bat)->anim_timer + (_vg_fdeltatime * 8.0f);
                 while ((bat)->anim_timer >= 1.0f) {
                     (bat)->anim_frame = (bat)->anim_frame + 1;
                     if ((bat)->anim_frame > 3) {
@@ -1029,7 +995,7 @@ void _fupdatehomingbats(int32_t check_collisions) {
                     dz = _fentityz((bat)->target_entity, 0) - _fentityz((bat)->entity, 0);
                     _faligntovector((bat)->entity, dx, dy, dz, 3, (3.0f * _vg_fdeltatime));
                     _fentitytype((bat)->entity, 11, 0);
-                    (bat)->speed = (3.0f * _vg_fdeltatime) + (bat)->speed;
+                    (bat)->speed = (bat)->speed + (3.0f * _vg_fdeltatime);
                     if ((bat)->speed > 8.0f) {
                         (bat)->speed = 8.0f;
                     }
@@ -1046,8 +1012,6 @@ void _fupdatehomingbats(int32_t check_collisions) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bat);
     __bbObjRelease((BBObj *)hit_avatar);
 }
@@ -1060,7 +1024,5 @@ void _fclearhomingbats(void) {
         _ffreeentity((bat)->entity);
         __bbObjDelete((BBObj *)(bat));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)bat);
 }

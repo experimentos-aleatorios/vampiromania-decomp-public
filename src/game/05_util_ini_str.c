@@ -7,9 +7,6 @@ int32_t _fglruntimeerror(BBStr * message) {
     int32_t _ret = 0;
     _fgraphics(640, 480, 16, 2);
     _fruntimeerror(__bbStrLoad(&message));
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(message);
     return _ret;
 }
@@ -27,7 +24,6 @@ void _fcopyxform(int32_t src_entity, int32_t dst_entity, int32_t tween) {
     if (tween == 0) {
         _fshowentity(dst_entity);
     }
-    return;
 }
 
 /* _fcurvevalue @ 0x006400 (96 B) */
@@ -35,7 +31,7 @@ float _fcurvevalue(float cur_val, float dest_val, int32_t smooth) {
     (void)cur_val;
     (void)dest_val;
     (void)smooth;
-    cur_val = ((dest_val - cur_val) / (float)(smooth)) + cur_val;
+    cur_val = cur_val + ((dest_val - cur_val) / (float)(smooth));
     return cur_val;
 }
 
@@ -171,6 +167,7 @@ BBStr * _fgetseqfilename(BBStr * prefix, BBStr * ext) {
     (void)seq_num;
     BBStr * filename = NULL;
     (void)filename;
+    seq_num = 0;
     do {
         seq_num = seq_num + 1;
         __bbStrStore(&filename, __bbStrConcat(__bbStrConcat(__bbStrConcat(__bbStrLoad(&prefix), _fstring(__bbStrConst("0"), (3 - _flen(__bbStrFromInt(seq_num))))), __bbStrFromInt(seq_num)), __bbStrLoad(&ext)));
@@ -232,9 +229,10 @@ BBStr * _freadinivalue(BBStr * filename, BBStr * section, BBStr * key, BBStr * d
     if (__bbStrCompare(__bbStrLoad(&result), __bbStrConst("")) != 0) {
         _ret = __bbStrLoad(&result);
         goto L_leave;
+    } else {
+        _ret = __bbStrLoad(&default_val);
+        goto L_leave;
     }
-    _ret = __bbStrLoad(&default_val);
-    goto L_leave;
 L_leave:;
     __bbStrRelease(filename);
     __bbStrRelease(section);
@@ -455,7 +453,7 @@ BBStr * _ffloatstring(float value, int32_t decimals) {
     (void)digits;
     int32_t digits_len = 0;
     (void)digits_len;
-    __bbStrStore(&digits, __bbStrFromInt(bb_f2i((__bbFPow(10.0f, (float)(decimals)) * value))));
+    __bbStrStore(&digits, __bbStrFromInt(bb_f2i((value * __bbFPow(10.0f, (float)(decimals))))));
     digits_len = _flen(__bbStrLoad(&digits));
     if (digits_len <= decimals) {
         __bbStrStore(&digits, __bbStrConcat(_fright(__bbStrConst("000000"), ((decimals + 1) - digits_len)), __bbStrLoad(&digits)));
@@ -518,6 +516,7 @@ L_leave:;
 float _fval(BBStr * input_str) {
     (void)input_str;
     float _ret = 0.0f;
+    BBStr * _sel_1 = NULL;
     float result = 0.0f;
     (void)result;
     int32_t frac_div = 0;
@@ -532,10 +531,8 @@ float _fval(BBStr * input_str) {
     (void)ch_code;
     int32_t base = 0;
     (void)base;
-    BBStr * base_ch = NULL;
-    (void)base_ch;
-    int32_t sel_code = 0;
-    (void)sel_code;
+    result = 0.0f;
+    frac_div = 0;
     sign = 1;
     base = 10;
     start_pos = _finstr(__bbStrLoad(&input_str), __bbStrConst("-"), 1);
@@ -544,14 +541,14 @@ float _fval(BBStr * input_str) {
     }
     pos = _finstr(__bbStrLoad(&input_str), __bbStrConst("&"), (start_pos + 1));
     if (pos != 0) {
-        __bbStrStore(&base_ch, _fmid(__bbStrLoad(&input_str), (start_pos + 1), 1));
-        if (__bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("B")) == 0 || __bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("b")) == 0) {
+        __bbStrStore(&_sel_1, _fmid(__bbStrLoad(&input_str), (start_pos + 1), 1));
+        if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("B")) == 0 || __bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("b")) == 0) {
             base = 2;
             start_pos = pos + 1;
-        } else if (__bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("O")) == 0 || __bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("o")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("O")) == 0 || __bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("o")) == 0) {
             base = 8;
             start_pos = pos + 1;
-        } else if (__bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("H")) == 0 || __bbStrCompare(__bbStrLoad(&base_ch), __bbStrConst("h")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("H")) == 0 || __bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("h")) == 0) {
             base = 16;
             start_pos = pos + 1;
         } else {
@@ -561,10 +558,9 @@ float _fval(BBStr * input_str) {
     frac_div = 0;
     for (pos = start_pos + 1; pos <= _flen(__bbStrLoad(&input_str)); pos = pos + 1) {
         ch_code = _fasc(_fmid(__bbStrLoad(&input_str), pos, 1));
-        sel_code = ch_code;
-        switch (sel_code) {
+        switch (ch_code) {
         case 44:
-            break;
+            goto L_11091;
         case 45:
             sign = -(sign);
             break;
@@ -619,6 +615,7 @@ float _fval(BBStr * input_str) {
         default:
             goto L_7393;
         }
+L_11091:;
     }
 L_7393:;
     if (frac_div != 0) {
@@ -627,8 +624,8 @@ L_7393:;
     _ret = result * (float)(sign);
     goto L_leave;
 L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(input_str);
-    __bbStrRelease(base_ch);
     return _ret;
 }
 
@@ -657,9 +654,10 @@ BBStr * _fnew_trim(BBStr * input_str) {
         } while (((__bbStrCompare(__bbStrLoad(&ch), __bbStrConst(" ")) != 0) | (end_pos == 1)) == 0);
         _ret = _fmid(__bbStrLoad(&input_str), start_pos, (end_pos - (start_pos - 1)));
         goto L_leave;
+    } else {
+        _ret = __bbStrConst("");
+        goto L_leave;
     }
-    _ret = __bbStrConst("");
-    goto L_leave;
 L_leave:;
     __bbStrRelease(input_str);
     __bbStrRelease(ch);
@@ -687,9 +685,6 @@ int32_t _fparsestring(BBStr * input_str, BBStr * delim) {
         __bbStrStore(&input_str, _fmid(__bbStrLoad(&input_str), (delim_pos + 1), (-1)));
         _vgnumparsed = _vgnumparsed + 1;
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(input_str);
     __bbStrRelease(delim);
     return _ret;
@@ -721,7 +716,7 @@ BBStr * _fgetrelativepath(BBStr * base_path, BBStr * target_path) {
     (void)i;
     BBStr * rel_path = NULL;
     (void)rel_path;
-    slash_pos = __bbStrToInt(_finstrrev(__bbStrLoad(&base_path), __bbStrConst("\\")));
+    slash_pos = __bbStrToInt(_finstrrev(__bbStrLoad(&base_path), __bbStrConst("\\"), 0));
     if (slash_pos > 0) {
         __bbStrStore(&base_path, _fleft(__bbStrLoad(&base_path), (slash_pos - 1)));
     }
@@ -738,7 +733,7 @@ BBStr * _fgetrelativepath(BBStr * base_path, BBStr * target_path) {
             __bbStrStore(&rel_path, __bbStrLoad(&target_path));
             break;
         }
-        slash_pos = __bbStrToInt(_finstrrev(__bbStrLoad(&base_path), __bbStrConst("\\")));
+        slash_pos = __bbStrToInt(_finstrrev(__bbStrLoad(&base_path), __bbStrConst("\\"), 0));
         if (slash_pos == 0) {
             if (__bbStrCompare(_fright(__bbStrLoad(&base_path), 1), __bbStrConst(":")) != 0) {
                 break;
@@ -758,9 +753,10 @@ L_leave:;
 }
 
 /* _finstrrev @ 0x00abe0 (976 B) */
-BBStr * _finstrrev(BBStr * haystack, BBStr * needle) {
+BBStr * _finstrrev(BBStr * haystack, BBStr * needle, int32_t p_2) {
     (void)haystack;
     (void)needle;
+    (void)p_2;
     BBStr * _ret = NULL;
     BBStr * remaining = NULL;
     (void)remaining;

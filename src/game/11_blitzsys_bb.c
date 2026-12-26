@@ -479,7 +479,6 @@ void _fdllfreecolorbank(int32_t color_bank) {
     if (color_bank != 0) {
         _ffreebank(color_bank);
     }
-    return;
 }
 
 /* _fdllsetbankcolor @ 0x01b760 (144 B) */
@@ -496,7 +495,7 @@ int32_t _fdllsetbankcolor(int32_t color_bank, int32_t slot_index, int32_t red, i
     if (slot_index > 16) {
         slot_index = 16;
     }
-    _fpokeint(color_bank, (int32_t)((uint32_t)(slot_index) << (2)), _fdllpackcolor(red, green, blue));
+    _fpokeint(color_bank, (int32_t)((uint32_t)(slot_index) << 2), _fdllpackcolor(red, green, blue));
     return 0;
 }
 
@@ -511,7 +510,7 @@ int32_t _fdllgetbankcolor(int32_t color_bank, int32_t slot_index) {
     if (slot_index > 16) {
         slot_index = 16;
     }
-    return _fpeekint(color_bank, (int32_t)((uint32_t)(slot_index) << (2)));
+    return _fpeekint(color_bank, (int32_t)((uint32_t)(slot_index) << 2));
 }
 
 /* _fdllpackcolor @ 0x01b860 (112 B) */
@@ -526,8 +525,8 @@ int32_t _fdllpackcolor(int32_t red, int32_t green, int32_t blue) {
     int32_t blue_bits = 0;
     (void)blue_bits;
     red_bits = red & 255;
-    green_bits = (int32_t)((uint32_t)((green & 255)) << (8));
-    blue_bits = (int32_t)((uint32_t)((blue & 255)) << (16));
+    green_bits = (int32_t)((uint32_t)((green & 255)) << 8);
+    blue_bits = (int32_t)((uint32_t)((blue & 255)) << 16);
     return (blue_bits | green_bits) | red_bits;
 }
 
@@ -540,13 +539,13 @@ int32_t _fdllgetcolorred(int32_t packed_color) {
 /* _fdllgetcolorgreen @ 0x01b900 (48 B) */
 int32_t _fdllgetcolorgreen(int32_t packed_color) {
     (void)packed_color;
-    return (int32_t)((uint32_t)((packed_color & 65280)) >> (8));
+    return (int32_t)((uint32_t)((packed_color & 65280)) >> 8);
 }
 
 /* _fdllgetcolorblue @ 0x01b930 (48 B) */
 int32_t _fdllgetcolorblue(int32_t packed_color) {
     (void)packed_color;
-    return (int32_t)((uint32_t)((packed_color & 16711680)) >> (16));
+    return (int32_t)((uint32_t)((packed_color & 16711680)) >> 16);
 }
 
 /* _fdllsetclipboardtext @ 0x01b960 (320 B) */
@@ -632,11 +631,8 @@ int32_t _fdllchoosefont(int32_t font_bank, int32_t flags, int32_t min_size, int3
 BBStr * _fdllgetfontattribute(int32_t font_bank, int32_t attr_id) {
     (void)font_bank;
     (void)attr_id;
-    int32_t select_attr = 0;
-    (void)select_attr;
     if (font_bank != 0) {
-        select_attr = attr_id;
-        switch (select_attr) {
+        switch (attr_id) {
         case 2:
             return __bbStrFromInt(_fpeekint(font_bank, 0));
         case 1:
@@ -667,7 +663,7 @@ BBStr * _fdllgetfontattribute(int32_t font_bank, int32_t attr_id) {
             return __bbStrConst("0");
         }
     }
-    return __bbStrConst("");
+    return NULL;
 }
 
 /* _fdllsetfontattribute @ 0x01c2a0 (1280 B) */
@@ -675,11 +671,8 @@ void _fdllsetfontattribute(int32_t font_bank, int32_t attr_id, BBStr * attr_valu
     (void)font_bank;
     (void)attr_id;
     (void)attr_value;
-    int32_t select_attr = 0;
-    (void)select_attr;
     if (font_bank != 0) {
-        select_attr = attr_id;
-        switch (select_attr) {
+        switch (attr_id) {
         case 2:
             _fpokeint(font_bank, 0, bb_f2i((__bbStrToFloat(__bbStrLoad(&attr_value)) * 1.3333334f)));
             break;
@@ -721,8 +714,6 @@ void _fdllsetfontattribute(int32_t font_bank, int32_t attr_id, BBStr * attr_valu
             break;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbStrRelease(attr_value);
 }
 
@@ -800,8 +791,6 @@ BBStr * _fdllgetvolumeinfo(BBStr * root_path, int32_t info_mode, int32_t buffer_
     (void)result;
     BBStr * info_str = NULL;
     (void)info_str;
-    int32_t select_mode = 0;
-    (void)select_mode;
     in_bank = _fcreatebank(buffer_size);
     out_bank = _fcreatebank(buffer_size);
     _fpokeint(in_bank, 0, info_mode);
@@ -810,8 +799,7 @@ BBStr * _fdllgetvolumeinfo(BBStr * root_path, int32_t info_mode, int32_t buffer_
     __bbStrStore(&info_str, _fpeekstring(out_bank, 0));
     _ffreebank(in_bank);
     _ffreebank(out_bank);
-    select_mode = info_mode;
-    switch (select_mode) {
+    switch (info_mode) {
     case 0:
     case 1:
         _ret = __bbStrLoad(&info_str);
@@ -1115,7 +1103,7 @@ int32_t _fdllcreatepolygonrgn(int32_t vertex_bank, int32_t fill_mode) {
 /* _fdllcreatepolygonvertexarray @ 0x01dee0 (64 B) */
 int32_t _fdllcreatepolygonvertexarray(int32_t vertex_count) {
     (void)vertex_count;
-    return _fcreatebank((int32_t)((uint32_t)((int32_t)((uint32_t)(vertex_count) << (2))) << (1)));
+    return _fcreatebank((int32_t)((uint32_t)((int32_t)((uint32_t)(vertex_count) << 2)) << 1));
 }
 
 /* _fdllsetpolygonvertexpoint @ 0x01df20 (128 B) */
@@ -1126,17 +1114,15 @@ void _fdllsetpolygonvertexpoint(int32_t vertex_bank, int32_t vertex_index, int32
     (void)y;
     int32_t offset = 0;
     (void)offset;
-    offset = (int32_t)((uint32_t)((int32_t)((uint32_t)(vertex_index) << (2))) << (1));
+    offset = (int32_t)((uint32_t)((int32_t)((uint32_t)(vertex_index) << 2)) << 1);
     _fpokeint(vertex_bank, offset, x);
     _fpokeint(vertex_bank, (offset + 4), y);
-    return;
 }
 
 /* _fdllfreepolygonvertexarray @ 0x01dfa0 (48 B) */
 void _fdllfreepolygonvertexarray(int32_t vertex_bank) {
     (void)vertex_bank;
     _ffreebank(vertex_bank);
-    return;
 }
 
 /* _fdllsetwindowrgn @ 0x01dfd0 (304 B) */
@@ -1244,9 +1230,6 @@ int32_t _fpokestring(int32_t bank, BBStr * str_val, int32_t offset) {
         offset = offset + 1;
     }
     _fpokebyte(bank, offset, 0);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(str_val);
     return _ret;
 }
@@ -1288,7 +1271,5 @@ void _foutbank(BBStr * filename, int32_t bank) {
     file_handle = _fwritefile(__bbStrLoad(&filename));
     (void)_fwritebytes(bank, file_handle, 0, _fbanksize(bank));
     _fclosefile(file_handle);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(filename);
 }

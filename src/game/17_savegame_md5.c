@@ -19,9 +19,6 @@ int32_t _fsavegame_initialize(BBStr * save_path, BBStr * filename) {
     __bbStrStore(&_vg_savegamepath, __bbStrLoad(&save_path));
     __bbStrStore(&_vg_savegamefilename, __bbStrLoad(&filename));
     (void)_fsavegame_read();
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(save_path);
     __bbStrRelease(filename);
     return _ret;
@@ -37,9 +34,6 @@ int32_t _fsavegame_finalize(void) {
     }
     __bbStrStore(&_vg_savegamepath, __bbStrConst(""));
     __bbStrStore(&_vg_savegamefilename, __bbStrConst(""));
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)slot);
     return _ret;
 }
@@ -50,8 +44,6 @@ int32_t _fsavegame_create(void) {
     (void)start_time;
     int32_t path_type = 0;
     (void)path_type;
-    int32_t select_path_type = 0;
-    (void)select_path_type;
     start_time = _fmillisecs();
     path_type = -1;
     do {
@@ -59,8 +51,7 @@ int32_t _fsavegame_create(void) {
             return 0;
         }
         path_type = _ffiletype(__bbStrLoad(&_vg_savegamepath));
-        select_path_type = path_type;
-        switch (select_path_type) {
+        switch (path_type) {
         case 0:
             _fcreatedir(__bbStrLoad(&_vg_savegamepath));
             break;
@@ -89,8 +80,6 @@ void _fsavegame_flush(void) {
         _fwritestring(file_handle, _finv_str(__bbStrLoad(&checksum)));
     }
     _fclosefile(file_handle);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(checksum);
 }
 
@@ -128,9 +117,10 @@ int32_t _fsavegame_read(void) {
             (void)_fsavegame_write();
             _ret = 0;
             goto L_leave;
+        } else {
+            (_vg_savegame)->level = level;
+            (_vg_savegame)->game_time_ms = game_time_ms;
         }
-        (_vg_savegame)->level = level;
-        (_vg_savegame)->game_time_ms = game_time_ms;
     }
     _fclosefile(file_handle);
     _ret = 1;
@@ -488,10 +478,9 @@ BBStr * _fwordtohex(int32_t word_val) {
     (void)byte_val;
     BBStr * hex_str = NULL;
     (void)hex_str;
-    while (byte_idx <= 3) {
+    for (byte_idx = 0; byte_idx <= 3; byte_idx = byte_idx + 1) {
         byte_val = (int32_t)((uint32_t)(word_val) >> (((int32_t)((uint32_t)(byte_idx) << 3)) & 31)) & 255;
         __bbStrStore(&hex_str, __bbStrConcat(__bbStrLoad(&hex_str), _fright(__bbStrConcat(__bbStrConst("0"), _fhex(byte_val)), 2)));
-        byte_idx = byte_idx + 1;
     }
     _ret = __bbStrLoad(&hex_str);
     goto L_leave;

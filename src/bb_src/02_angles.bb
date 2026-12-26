@@ -1,24 +1,22 @@
 ; Auto-lifted from vog.exe RT_RCDATA/1111 — module 02_angles (functions 8..16)
 
 ; === _fcreateangles @ 0x0011c0 (144 B) ===
-Function createangles.tangles*()
-    Local angles.tangles*
+Function createangles.tangles()
+    Local angles.tangles
     angles = New tangles
     Return angles
 End Function
 
 ; === _ffreeangles @ 0x001250 (48 B) ===
-Function freeangles(angles.tangles*)
+Function freeangles(angles.tangles)
     Delete angles
-    Return
 End Function
 
 ; === _fanglescontrolpoints @ 0x001280 (112 B) ===
-Function anglescontrolpoints(angles.tangles*, point_idx, x#, y#, z#)
-    angles\x(point_idx) = x
-    angles\y(point_idx) = y
-    angles\z(point_idx) = z
-    Return
+Function anglescontrolpoints(angles.tangles, point_idx, x#, y#, z#)
+    angles\x[point_idx] = x
+    angles\y[point_idx] = y
+    angles\z[point_idx] = z
 End Function
 
 ; === _fcurveangle @ 0x0012f0 (784 B) ===
@@ -36,14 +34,14 @@ Function curveangle#(start_angle#, end_angle#, factor#)
                 start_angle = start_angle + 360.0
             EndIf
         Else
-            start_angle = (delta * factor) + start_angle
+            start_angle = start_angle + (delta * factor)
             If start_angle > 180.0
                 start_angle = start_angle - 360.0
             EndIf
         EndIf
     ElseIf delta > 180.0
         delta = 360.0 - delta
-        start_angle = (delta * factor) + start_angle
+        start_angle = start_angle + (delta * factor)
         If start_angle > 180.0
             start_angle = start_angle - 360.0
         EndIf
@@ -76,17 +74,16 @@ Function anglediff#(from_angle#, to_angle#)
 End Function
 
 ; === _fanglesinterpolate @ 0x001790 (368 B) ===
-Function anglesinterpolate(angles.tangles*, factor#)
+Function anglesinterpolate(angles.tangles, factor#)
     If factor > 1.0
         factor = 1.0
     EndIf
     If factor < 0.0
         factor = 0.0
     EndIf
-    anglesix = curveangle(angles\x(0), angles\x(1), factor)
-    anglesiy = curveangle(angles\y(0), angles\y(1), factor)
-    anglesiz = curveangle(angles\z(0), angles\z(1), factor)
-    Return
+    anglesix = curveangle(angles\x[0], angles\x[1], factor)
+    anglesiy = curveangle(angles\y[0], angles\y[1], factor)
+    anglesiz = curveangle(angles\z[0], angles\z[1], factor)
 End Function
 
 ; === _fanglesx @ 0x001900 (48 B) ===

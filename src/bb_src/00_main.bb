@@ -6,17 +6,12 @@
     Local menu_action$
     Local level
     Local game_time_ms
-    Restore BB_DATA_FILESIZE_CHECKLIST
     AppTitle("Vampiromania - O Game", "")
     g_gameskeleton = New gameskeleton
-    ; __bbUndimArray(gparsedstr)
-    ; Dim gparsedstr(20)
-    ; __bbDimArray(gparsedstr)
+    Dim gparsedstr$(20)
     gnumparsed = 0
     g_otempmeshes = Null
-    ; __bbUndimArray(glw_stack)
-    ; Dim glw_stack(100)
-    ; __bbDimArray(glw_stack)
+    Dim glw_stack(100)
     gcurgent = Null
     gcurglworld = Null
     curguid8 = 0
@@ -39,9 +34,7 @@
     g_savegamepath = ""
     g_savegamefilename = ""
     g_savegamecurrentslot = 1
-    ; __bbUndimArray(md5_x)
-    ; Dim md5_x(0)
-    ; __bbDimArray(md5_x)
+    Dim md5_x(0)
     g_fcamheight = 0.80000001
     g_fcamdist = 2.0
     g_vcr = New vcr
@@ -56,14 +49,13 @@
     g_drive_letter = ""
     loadlanguagefile("pt-br.lng")
     initializesoundsys("sfx\test.wav")
-    If menu_initialize() <> 0
+    If menu_initialize()
         Graphics(640, 480, 16, 1)
         SetBuffer(BackBuffer())
         menu_showmovie("gfx\movies\brasoft_studios.avi")
         menu_showmovie("gfx\movies\green_land_studios.avi")
     Else
-        t_12 = msg("novideoboard")
-        glruntimeerror(t_12)
+        glruntimeerror(msg("novideoboard"))
     EndIf
     Graphics(800, 600, 16, 0)
     SetBuffer(BackBuffer())
@@ -101,9 +93,9 @@
             Graphics(800, 600, 16, 0)
             SetBuffer(BackBuffer())
             loading_img = LoadImage("gfx\menus\common\bg_loading.jpg")
+        Else
         EndIf
     Until menu_action = "_quit"
     FreeImage(loading_img)
     soundsysoff()
     End()
-    Return

@@ -4,7 +4,6 @@
 Function glwsetfile(file_handle)
     glw_tos = 0
     glw_file = file_handle
-    Return 0
 End Function
 
 ; === _fglwreadbyte @ 0x00b460 (64 B) ===
@@ -53,7 +52,6 @@ End Function
 Function glwexitchunk()
     SeekFile(glw_file, glw_stack(glw_tos))
     glw_tos = glw_tos - 1
-    Return
 End Function
 
 ; === _fglwchunksize @ 0x00b7d0 (96 B) ===
@@ -64,19 +62,16 @@ End Function
 ; === _fglwwritebyte @ 0x00b830 (64 B) ===
 Function glwwritebyte(byte_val)
     WriteByte(glw_file, byte_val)
-    Return
 End Function
 
 ; === _fglwwriteint @ 0x00b870 (64 B) ===
 Function glwwriteint(int_val)
     WriteInt(glw_file, int_val)
-    Return 0
 End Function
 
 ; === _fglwwritefloat @ 0x00b8b0 (64 B) ===
 Function glwwritefloat(float_val#)
     WriteFloat(glw_file, float_val)
-    Return
 End Function
 
 ; === _fglwwritestring @ 0x00b8f0 (288 B) ===
@@ -91,7 +86,6 @@ Function glwwritestring(str_val$)
         EndIf
     Next
     glwwritebyte(0)
-    Return 0
 End Function
 
 ; === _fglwbeginchunk @ 0x00ba10 (256 B) ===
@@ -103,7 +97,6 @@ Function glwbeginchunk(tag$)
     Next
     glwwriteint(0)
     glw_stack(glw_tos) = FilePos(glw_file)
-    Return
 End Function
 
 ; === _fglwendchunk @ 0x00bb10 (192 B) ===
@@ -114,20 +107,16 @@ Function glwendchunk()
     glwwriteint((end_pos - glw_stack(glw_tos)))
     SeekFile(glw_file, end_pos)
     glw_tos = glw_tos - 1
-    Return
 End Function
 
 ; === _floadglworld @ 0x00bbd0 (1168 B) ===
-Function loadglworld.glworld*(filename$)
+Function loadglworld.glworld(filename$)
     Local file_handle
     Local saved_dir$
-    Local world.glworld*
+    Local world.glworld
     Local version
     Local major_ver
     Local minor_ver
-    Local major_sel
-    Local cur_mesh.gmesh*
-    Local next_mesh.gmesh*
     file_handle = ReadFile(filename)
     glwsetfile(file_handle)
     saved_dir = CurrentDir()
@@ -140,11 +129,12 @@ Function loadglworld.glworld*(filename$)
         version = glwreadint()
         major_ver = version / 100
         minor_ver = version Mod 100
-        major_sel = major_ver
-        If major_sel <> 1
-        Else
-            readglwchunks(minor_ver)
-        EndIf
+        Select major_ver
+            Case 1
+                Local cur_mesh.gmesh
+                Local next_mesh.gmesh
+                readglwchunks(minor_ver)
+        End Select
         glwexitchunk()
         world\camera = CreateCamera(0)
         applygenv()
@@ -155,7 +145,7 @@ Function loadglworld.glworld*(filename$)
     next_mesh = Null
     While cur_mesh <> Null
         next_mesh = cur_mesh\next_mesh
-        If ((cur_mesh\mesh_type = 0) Or (cur_mesh\mesh_type = 2)) <> 0
+        If (cur_mesh\mesh_type = 0) Or (cur_mesh\mesh_type = 2)
             FreeEntity(cur_mesh\entity)
         EndIf
         Delete cur_mesh
@@ -166,20 +156,19 @@ Function loadglworld.glworld*(filename$)
 End Function
 
 ; === _ffreeglworld @ 0x00c060 (176 B) ===
-Function freeglworld(world.glworld*)
+Function freeglworld(world.glworld)
     freeglworldentitites(world)
-    If world\env\skybox_entity <> 0
+    If world\env\skybox_entity
         FreeEntity(world\env\skybox_entity)
     EndIf
     Delete world\env
     FreeEntity(world\camera)
-    Return
 End Function
 
 ; === _ffreeglworldentitites @ 0x00c110 (480 B) ===
-Function freeglworldentitites(world.glworld*)
-    Local cur_ent.gentity*
-    Local next_ent.gentity*
+Function freeglworldentitites(world.glworld)
+    Local cur_ent.gentity
+    Local next_ent.gentity
     cur_ent = world\entities
     While cur_ent <> Null
         EntityParent(cur_ent\entity, 0, 1)
@@ -193,15 +182,14 @@ Function freeglworldentitites(world.glworld*)
         Delete cur_ent
         cur_ent = next_ent
     Wend
-    Return 0
 End Function
 
 ; === _fglworldfreeentity @ 0x00c2f0 (640 B) ===
-Function glworldfreeentity(gent.gentity*)
-    Local cur_frame.gentframe*
-    Local next_frame.gentframe*
-    Local cur_field.gentfield*
-    Local next_field.gentfield*
+Function glworldfreeentity(gent.gentity)
+    Local cur_frame.gentframe
+    Local next_frame.gentframe
+    Local cur_field.gentfield
+    Local next_field.gentfield
     EntityParent(gent\entity, 0, 1)
     FreeEntity(gent\entity)
     Delete gent\base_frame
@@ -218,7 +206,6 @@ Function glworldfreeentity(gent.gentity*)
         cur_field = next_field
     Wend
     Delete gent\user_data
-    Return 0
 End Function
 
 ; === _freadglwchunks @ 0x00c570 (3472 B) ===
@@ -226,18 +213,16 @@ Function readglwchunks(minor_ver)
     Local saved_indent$
     Local indent$
     Local tag$
-    Local tag_sel$
-    Local keyframe.gentframe*
-    Local tail_frame.gentframe*
-    Local fld.gentfield*
-    Local tail_field.gentfield*
     saved_indent = indent
     indent = indent + " "
-    While glwchunksize() <> 0
+    While glwchunksize()
         tag = glwreadchunk()
-        tag_sel = tag
-        Select tag_sel
+        Select tag
             Case "ENVI"
+                Local keyframe.gentframe
+                Local tail_frame.gentframe
+                Local fld.gentfield
+                Local tail_field.gentfield
             Case "AMBL"
                 gcurglworld\env\ambient_r = glwreadfloat()
                 gcurglworld\env\ambient_g = glwreadfloat()
@@ -262,18 +247,18 @@ Function readglwchunks(minor_ver)
                 gcurglworld\env\fog_far = glwreadfloat()
             Case "MSHS"
             Case "MESH"
-                readglwmesh()
+                readglwmesh(minor_ver)
             Case "ENTS"
             Case "ENTI"
-                gcurgent = readglwentity()
+                gcurgent = readglwentity(minor_ver)
             Case "EFRM"
-                gcurgent\base_frame = readglwframe()
+                gcurgent\base_frame = readglwframe(minor_ver)
                 gentitysettime(gcurgent, 0.0)
             Case "EANM"
                 gcurgent\anim_length = glwreadfloat()
                 gcurgent\anim_speed = 1.0
             Case "EKFR"
-                keyframe = readglwframe()
+                keyframe = readglwframe(minor_ver)
                 tail_frame = gcurgent\keyframes
                 If tail_frame = Null
                     gcurgent\keyframes = keyframe
@@ -301,38 +286,25 @@ Function readglwchunks(minor_ver)
         readglwchunks(minor_ver)
         glwexitchunk()
     Wend
-    Return
 End Function
 
 ; === _freadglwmesh @ 0x00d300 (2384 B) ===
-Function readglwmesh()
+Function readglwmesh(p_0)
     Local mesh_name$
     Local filename$
     Local mesh_type
     Local tex_count
     Local entity
-    Local mesh_type_sel
-    Local light_type_sel$
-    Local mesh.gmesh*
-    Local layer_idx
-    Local tex_file$
-    Local tex_flags
-    Local tex_blend
-    Local scale_u#
-    Local scale_v#
-    Local tex_handle
-    Local tail_mesh.gmesh*
     mesh_name = glwreadstring()
     filename = glwreadstring()
     mesh_type = glwreadbyte()
     tex_count = glwreadbyte()
     ClearTextureFilters()
     entity = 0
-    mesh_type_sel = mesh_type
-    Select mesh_type_sel
+    Select mesh_type
         Case 0
             TextureFilter("", 9)
-            If Instr(Upper(filename), ".GLM", 1) <> 0
+            If Instr(Upper(filename), ".GLM", 1)
                 entity = loadglm(filename, "", 4)
             Else
                 entity = LoadMesh(filename, 0)
@@ -344,9 +316,17 @@ Function readglwmesh()
         Case 2
             entity = LoadSprite(filename, 9, 0)
         Case 4
-            light_type_sel = filename
-            Select light_type_sel
+            Select filename
                 Case "1"
+                    Local mesh.gmesh
+                    Local layer_idx
+                    Local tex_file$
+                    Local tex_flags
+                    Local tex_blend
+                    Local scale_u#
+                    Local scale_v#
+                    Local tex_handle
+                    Local tail_mesh.gmesh
                     entity = CreateLight(1, 0)
                 Case "2"
                     entity = CreateLight(2, 0)
@@ -371,13 +351,13 @@ Function readglwmesh()
         tex_blend = glwreadint()
         scale_u = glwreadfloat()
         scale_v = glwreadfloat()
-        If ((mesh_type <> 4) And (mesh_type <> 5)) <> 0
+        If (mesh_type <> 4) And (mesh_type <> 5)
             tex_handle = LoadTexture(tex_file, tex_flags)
-            If tex_handle <> 0
+            If tex_handle
                 TextureBlend(tex_handle, tex_blend)
                 ScaleTexture(tex_handle, scale_u, scale_v)
                 EntityTexture(mesh\entity, tex_handle, 0, layer_idx)
-                If ((layer_idx = 1) And (mesh_type = 1)) <> 0
+                If (layer_idx = 1) And (mesh_type = 1)
                     mesh\detail_texture = tex_handle
                 Else
                     FreeTexture(tex_handle)
@@ -395,27 +375,16 @@ Function readglwmesh()
         Wend
         tail_mesh\next_mesh = mesh
     EndIf
-    Return
 End Function
 
 ; === _freadglwentity @ 0x00dc50 (6688 B) ===
-Function readglwentity.gentity*()
-    Local gent.gentity*
+Function readglwentity.gentity(p_0)
+    Local gent.gentity
     Local ent_name$
     Local mesh_name$
-    Local mesh.gmesh*
+    Local mesh.gmesh
     Local param_count
     Local param_idx
-    Local mesh_type_sel
-    Local mirror_ent
-    Local cross_sprite
-    Local bounds_cube
-    Local cube_xz#
-    Local cube_y#
-    Local proxy_mesh
-    Local sprite_ent
-    Local cross_face
-    Local tail_ent.gentity*
     gent = New gentity
     ent_name = glwreadstring()
     mesh_name = glwreadstring()
@@ -423,7 +392,7 @@ Function readglwentity.gentity*()
     mesh = findgmesh(mesh_name)
     gent\mesh_type = mesh\mesh_type
     gent\user_data = New gentusr
-    If ((mesh\mesh_type <> 0) And (mesh\mesh_type <> 2)) <> 0
+    If (mesh\mesh_type <> 0) And (mesh\mesh_type <> 2)
         gent\entity = mesh\entity
     Else
         gent\entity = CopyEntity(mesh\entity, 0)
@@ -438,28 +407,35 @@ Function readglwentity.gentity*()
     gent\visible = glwreadbyte()
     param_count = glwreadbyte()
     For param_idx = 0 To param_count - 1
-        gent\params(param_idx) = glwreadstring()
+        gent\params[param_idx] = glwreadstring()
     Next
-    mesh_type_sel = mesh\mesh_type
-    Select mesh_type_sel
+    Select mesh\mesh_type
         Case 1
-            TerrainDetail(gent\entity, Int(gent\params(0)), Int(gent\params(1)))
-            TerrainShading(gent\entity, Int(gent\params(2)))
+            Local mirror_ent
+            Local cross_sprite
+            Local bounds_cube
+            Local cube_xz#
+            Local cube_y#
+            Local proxy_mesh
+            Local sprite_ent
+            Local cross_face
+            Local tail_ent.gentity
+            TerrainDetail(gent\entity, Int(gent\params[0]), Int(gent\params[1]))
+            TerrainShading(gent\entity, Int(gent\params[2]))
         Case 3
-            If gent\params(0) = "1"
+            If gent\params[0] = "1"
                 mirror_ent = CreateMirror(gent\entity)
                 PositionEntity(mirror_ent, 0.0, 0.0, 0.0, 0)
                 NameEntity(mirror_ent, "mirror")
             EndIf
         Case 2
-            RotateSprite(gent\entity, Float(gent\params(0)))
-            If Len(gent\params(1)) > 2
-                parsestring(gent\params(1), " ")
-                t_26 = Float(getparsedstring(0))
-                ScaleSprite(gent\entity, t_26, Float(getparsedstring(1)))
+            RotateSprite(gent\entity, Float(gent\params[0]))
+            If Len(gent\params[1]) > 2
+                parsestring(gent\params[1], " ")
+                ScaleSprite(gent\entity, Float(getparsedstring(0)), Float(getparsedstring(1)))
             EndIf
-            If gent\params(2) < "5"
-                SpriteViewMode(gent\entity, Int(gent\params(2)))
+            If gent\params[2] < "5"
+                SpriteViewMode(gent\entity, Int(gent\params[2]))
             Else
                 gent\fx = gent\fx Or 16
                 SpriteViewMode(gent\entity, 2)
@@ -480,20 +456,18 @@ Function readglwentity.gentity*()
                 PositionEntity(bounds_cube, 0.0, -0.69999999, 0.0, 0)
                 EntityAlpha(bounds_cube, 0.0)
             EndIf
-            If Len(gent\params(3)) > 2
-                parsestring(gent\params(3), " ")
-                t_40 = Float(getparsedstring(0))
-                HandleSprite(gent\entity, t_40, Float(getparsedstring(1)))
+            If Len(gent\params[3]) > 2
+                parsestring(gent\params[3], " ")
+                HandleSprite(gent\entity, Float(getparsedstring(0)), Float(getparsedstring(1)))
             EndIf
         Case 4
-            LightRange(gent\entity, Float(gent\params(0)))
-            If Len(gent\params(1)) > 2
-                parsestring(gent\params(1), " ")
-                t_47 = Float(getparsedstring(0))
-                LightConeAngles(gent\entity, t_47, Float(getparsedstring(1)))
+            LightRange(gent\entity, Float(gent\params[0]))
+            If Len(gent\params[1]) > 2
+                parsestring(gent\params[1], " ")
+                LightConeAngles(gent\entity, Float(getparsedstring(0)), Float(getparsedstring(1)))
             EndIf
     End Select
-    If ((((mesh\mesh_type <> 4) And (mesh\mesh_type <> 5)) And (mesh\mesh_type <> 6)) And (mesh\mesh_type <> 7)) <> 0
+    If (((mesh\mesh_type <> 4) And (mesh\mesh_type <> 5)) And (mesh\mesh_type <> 6)) And (mesh\mesh_type <> 7)
         EntityShininess(gent\entity, gent\shininess)
         EntityAlpha(gent\entity, gent\alpha)
         EntityColor(gent\entity, gent\color_r, gent\color_g, gent\color_b)
@@ -503,22 +477,19 @@ Function readglwentity.gentity*()
         LightColor(gent\entity, gent\color_r, gent\color_g, gent\color_b)
     EndIf
     If mesh\mesh_type = 2
-        If (((gent\params(2) = "1") Or (gent\params(2) = "3")) Or (gent\params(2) = "4")) <> 0
+        If ((gent\params[2] = "1") Or (gent\params[2] = "3")) Or (gent\params[2] = "4")
             proxy_mesh = CreateSphere(2, gent\entity)
-            parsestring(gent\params(1), " ")
-            t_56 = Float(getparsedstring(1))
-            t_58 = Float(getparsedstring(0))
-            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), t_56, t_58)
+            parsestring(gent\params[1], " ")
+            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), Float(getparsedstring(1)), Float(getparsedstring(0)))
             EntityAlpha(proxy_mesh, 0.0)
             EntityParent(proxy_mesh, 0, 1)
             sprite_ent = gent\entity
             gent\entity = proxy_mesh
             EntityParent(sprite_ent, gent\entity, 1)
-        ElseIf gent\params(2) = "2"
+        ElseIf gent\params[2] = "2"
             proxy_mesh = glwcreateface(gent\entity, 1)
-            parsestring(gent\params(1), " ")
-            t_65 = Float(getparsedstring(1))
-            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), t_65, 1.0)
+            parsestring(gent\params[1], " ")
+            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), Float(getparsedstring(1)), 1.0)
             EntityAlpha(proxy_mesh, 0.0)
             EntityParent(proxy_mesh, 0, 1)
             sprite_ent = gent\entity
@@ -526,23 +497,21 @@ Function readglwentity.gentity*()
             EntityParent(sprite_ent, gent\entity, 1)
         Else
             proxy_mesh = glwcreateface(gent\entity, 1)
-            parsestring(gent\params(1), " ")
-            t_71 = Float(getparsedstring(1))
-            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), t_71, 1.0)
+            parsestring(gent\params[1], " ")
+            ScaleMesh(proxy_mesh, Float(getparsedstring(0)), Float(getparsedstring(1)), 1.0)
             EntityAlpha(proxy_mesh, 0.0)
             EntityParent(proxy_mesh, 0, 1)
             sprite_ent = gent\entity
             gent\entity = proxy_mesh
             EntityParent(sprite_ent, gent\entity, 1)
             cross_face = glwcreateface(proxy_mesh, 1)
-            t_76 = Float(getparsedstring(1))
-            ScaleMesh(cross_face, Float(getparsedstring(0)), t_76, 1.0)
+            ScaleMesh(cross_face, Float(getparsedstring(0)), Float(getparsedstring(1)), 1.0)
             RotateEntity(cross_face, 0.0, 90.0, 0.0, 0)
             EntityAlpha(cross_face, 0.0)
         EndIf
     EndIf
     gent\detail_texture = mesh\detail_texture
-    If gent\visible <> 0
+    If gent\visible
         ShowEntity(gent\entity)
     Else
         HideEntity(gent\entity)
@@ -572,7 +541,7 @@ Function glwcreateface(parent, double_sided)
     AddVertex(surface, -1.0, -1.0, 0.0, 0.0, 1.0, 1.0)
     AddTriangle(surface, 0, 1, 2)
     AddTriangle(surface, 0, 2, 3)
-    If double_sided <> 0
+    If double_sided
         AddTriangle(surface, 2, 1, 0)
         AddTriangle(surface, 3, 2, 0)
     EndIf
@@ -580,8 +549,8 @@ Function glwcreateface(parent, double_sided)
 End Function
 
 ; === _freadglwframe @ 0x00f880 (1840 B) ===
-Function readglwframe.gentframe*()
-    Local frame.gentframe*
+Function readglwframe.gentframe(p_0)
+    Local frame.gentframe
     Local debug_str$
     frame = New gentframe
     frame\frame_time = glwreadfloat()
@@ -604,16 +573,16 @@ End Function
 ; === _fapplygenv @ 0x00ffb0 (1856 B) ===
 Function applygenv()
     AmbientLight(gcurglworld\env\ambient_r, gcurglworld\env\ambient_g, gcurglworld\env\ambient_b)
-    If gcurglworld\env\skybox_entity <> 0
+    If gcurglworld\env\skybox_entity
         FreeEntity(gcurglworld\env\skybox_entity)
         gcurglworld\env\skybox_entity = 0
     EndIf
-    If gcurglworld\env\skybox_enabled <> 0
-        If FileType(((gcurglworld\env\skybox_path + "_FR") + ".bmp")) <> 0
+    If gcurglworld\env\skybox_enabled
+        If FileType(((gcurglworld\env\skybox_path + "_FR") + ".bmp"))
             gcurglworld\env\skybox_entity = loadskybox(gcurglworld\env\skybox_path, ".bmp", gcurglworld\env\skybox_scale, gcurglworld\env\skybox_offset_y)
-        ElseIf FileType(((gcurglworld\env\skybox_path + "_FR") + ".png")) <> 0
+        ElseIf FileType(((gcurglworld\env\skybox_path + "_FR") + ".png"))
             gcurglworld\env\skybox_entity = loadskybox(gcurglworld\env\skybox_path, ".png", gcurglworld\env\skybox_scale, gcurglworld\env\skybox_offset_y)
-        ElseIf FileType(((gcurglworld\env\skybox_path + "_FR") + ".jpg")) <> 0
+        ElseIf FileType(((gcurglworld\env\skybox_path + "_FR") + ".jpg"))
             gcurglworld\env\skybox_entity = loadskybox(gcurglworld\env\skybox_path, ".jpg", gcurglworld\env\skybox_scale, gcurglworld\env\skybox_offset_y)
         EndIf
     EndIf
@@ -622,12 +591,11 @@ Function applygenv()
     CameraFogRange(gcurglworld\camera, gcurglworld\env\fog_near, gcurglworld\env\fog_far)
     CameraClsColor(gcurglworld\camera, gcurglworld\env\cls_r, gcurglworld\env\cls_g, gcurglworld\env\cls_b)
     CameraRange(gcurglworld\camera, gcurglworld\env\cam_near, gcurglworld\env\cam_far)
-    Return 0
 End Function
 
 ; === _ffindgmesh @ 0x0106f0 (336 B) ===
-Function findgmesh.gmesh*(mesh_name$)
-    Local cur_mesh.gmesh*
+Function findgmesh.gmesh(mesh_name$)
+    Local cur_mesh.gmesh
     cur_mesh = g_otempmeshes
     While cur_mesh <> Null
         If cur_mesh\name = mesh_name
@@ -639,8 +607,8 @@ Function findgmesh.gmesh*(mesh_name$)
 End Function
 
 ; === _ffindgentity @ 0x010840 (352 B) ===
-Function findgentity.gentity*(world.glworld*, ent_name$)
-    Local cur_ent.gentity*
+Function findgentity.gentity(world.glworld, ent_name$)
+    Local cur_ent.gentity
     cur_ent = world\entities
     While cur_ent <> Null
         If cur_ent\name = ent_name
@@ -652,8 +620,8 @@ Function findgentity.gentity*(world.glworld*, ent_name$)
 End Function
 
 ; === _ffindgentitybyent @ 0x0109a0 (240 B) ===
-Function findgentitybyent.gentity*(world.glworld*, entity)
-    Local cur_ent.gentity*
+Function findgentitybyent.gentity(world.glworld, entity)
+    Local cur_ent.gentity
     cur_ent = world\entities
     While cur_ent <> Null
         If cur_ent\entity = entity
@@ -665,12 +633,12 @@ Function findgentitybyent.gentity*(world.glworld*, entity)
 End Function
 
 ; === _fgentitysettime @ 0x010a90 (2672 B) ===
-Function gentitysettime(gent.gentity*, anim_time#)
-    Local prev_frame.gentframe*
-    Local next_frame.gentframe*
+Function gentitysettime(gent.gentity, anim_time#)
+    Local prev_frame.gentframe
+    Local next_frame.gentframe
     Local orig_parent
     Local temp_pivot
-    Local base_frame.gentframe*
+    Local base_frame.gentframe
     Local frame_span#
     Local elapsed_time#
     Local interp_t#
@@ -693,7 +661,7 @@ Function gentitysettime(gent.gentity*, anim_time#)
         prev_frame = gent\base_frame
         PositionEntity(gent\entity, prev_frame\pos_x, prev_frame\pos_y, prev_frame\pos_z, 0)
         RotateEntity(gent\entity, prev_frame\pitch, prev_frame\yaw, prev_frame\roll, 0)
-        If ((gent\mesh_type <> 6) And (gent\mesh_type <> 7)) <> 0
+        If (gent\mesh_type <> 6) And (gent\mesh_type <> 7)
             ScaleEntity(gent\entity, prev_frame\scale_x, prev_frame\scale_y, prev_frame\scale_z, 0)
         EndIf
         Return 0
@@ -703,8 +671,7 @@ Function gentitysettime(gent.gentity*, anim_time#)
     While next_frame <> Null
         If next_frame\frame_time > anim_time
             Exit
-        EndIf
-        If next_frame\frame_time = anim_time
+        ElseIf next_frame\frame_time = anim_time
             prev_frame = next_frame
             next_frame = Null
             Exit
@@ -736,22 +703,21 @@ Function gentitysettime(gent.gentity*, anim_time#)
         scale_z = ((1.0 - interp_t) * prev_frame\scale_z) + (interp_t * next_frame\scale_z)
         PositionEntity(gent\entity, pos_x, pos_y, pos_z, 0)
         RotateEntity(gent\entity, pitch, yaw, roll, 0)
-        If ((gent\mesh_type <> 6) And (gent\mesh_type <> 7)) <> 0
+        If (gent\mesh_type <> 6) And (gent\mesh_type <> 7)
         EndIf
     Else
         PositionEntity(gent\entity, prev_frame\pos_x, prev_frame\pos_y, prev_frame\pos_z, 0)
         RotateEntity(gent\entity, prev_frame\pitch, prev_frame\yaw, prev_frame\roll, 0)
-        If ((gent\mesh_type <> 6) And (gent\mesh_type <> 7)) <> 0
+        If (gent\mesh_type <> 6) And (gent\mesh_type <> 7)
         EndIf
     EndIf
     EntityParent(gent\entity, orig_parent, 1)
     FreeEntity(temp_pivot)
     gent\anim_time = anim_time
-    Return 0
 End Function
 
 ; === _fgentitysetparent @ 0x011500 (576 B) ===
-Function gentitysetparent(gent.gentity*, parent)
+Function gentitysetparent(gent.gentity, parent)
     EntityParent(gent\entity, parent, 1)
     NameEntity(gent\entity, "_child")
     gent\parent = parent
@@ -761,32 +727,31 @@ Function gentitysetparent(gent.gentity*, parent)
     gent\base_frame\pitch = EntityPitch(gent\entity, 0)
     gent\base_frame\yaw = EntityYaw(gent\entity, 0)
     gent\base_frame\roll = EntityRoll(gent\entity, 0)
-    Return 0
 End Function
 
 ; === _fglworldgetgentities @ 0x011740 (48 B) ===
-Function glworldgetgentities.gentity*(world.glworld*)
+Function glworldgetgentities.gentity(world.glworld)
     Return world\entities
 End Function
 
 ; === _fglworldnextgentity @ 0x011770 (48 B) ===
-Function glworldnextgentity.gentity*(gent.gentity*)
+Function glworldnextgentity.gentity(gent.gentity)
     Return gent\next_entity
 End Function
 
 ; === _fgentitygetfields @ 0x0117a0 (48 B) ===
-Function gentitygetfields.gentfield*(gent.gentity*)
+Function gentitygetfields.gentfield(gent.gentity)
     Return gent\fields
 End Function
 
 ; === _fgentitynextfield @ 0x0117d0 (48 B) ===
-Function gentitynextfield.gentfield*(fld.gentfield*)
+Function gentitynextfield.gentfield(fld.gentfield)
     Return fld\next_field
 End Function
 
 ; === _fgentitygetfield @ 0x011800 (352 B) ===
-Function gentitygetfield.gentfield*(gent.gentity*, field_name$)
-    Local cur_field.gentfield*
+Function gentitygetfield.gentfield(gent.gentity, field_name$)
+    Local cur_field.gentfield
     cur_field = gent\fields
     While cur_field <> Null
         If cur_field\name = field_name
@@ -798,8 +763,8 @@ Function gentitygetfield.gentfield*(gent.gentity*, field_name$)
 End Function
 
 ; === _fgentitygetfieldvalue @ 0x011960 (416 B) ===
-Function gentitygetfieldvalue$(gent.gentity*, field_name$)
-    Local cur_field.gentfield*
+Function gentitygetfieldvalue$(gent.gentity, field_name$)
+    Local cur_field.gentfield
     cur_field = gent\fields
     While cur_field <> Null
         If cur_field\name = field_name
@@ -811,26 +776,25 @@ Function gentitygetfieldvalue$(gent.gentity*, field_name$)
 End Function
 
 ; === _fglworldupdate @ 0x011b00 (480 B) ===
-Function glworldupdate(world.glworld*, update_entities)
-    Local cur_ent.gentity*
-    If world\env\skybox_entity <> 0
+Function glworldupdate(world.glworld, update_entities)
+    Local cur_ent.gentity
+    If world\env\skybox_entity
         PositionEntity(world\env\skybox_entity, EntityX(world\camera, 0), EntityY(world\camera, 0), EntityZ(world\camera, 0), 0)
     EndIf
-    If update_entities <> 0
+    If update_entities
         cur_ent = world\entities
         While cur_ent <> Null
             updategentity(cur_ent)
             cur_ent = cur_ent\next_entity
         Wend
     EndIf
-    Return 0
 End Function
 
 ; === _fupdategentity @ 0x011ce0 (768 B) ===
-Function updategentity(gent.gentity*)
-    If gent\anim_playing <> 0
-        If gent\anim_forward <> 0
-            gent\anim_time = (g_fdeltatime * gent\anim_speed) + gent\anim_time
+Function updategentity(gent.gentity)
+    If gent\anim_playing
+        If gent\anim_forward
+            gent\anim_time = gent\anim_time + (g_fdeltatime * gent\anim_speed)
         Else
             gent\anim_time = gent\anim_time - (g_fdeltatime * gent\anim_speed)
         EndIf
@@ -858,11 +822,10 @@ Function updategentity(gent.gentity*)
         EndIf
         gentitysettime(gent, gent\anim_time)
     EndIf
-    Return 0
 End Function
 
 ; === _fanimategentity @ 0x011fe0 (176 B) ===
-Function animategentity(gent.gentity*, anim_mode, start_time#)
+Function animategentity(gent.gentity, anim_mode, start_time#)
     gent\anim_time = start_time
     If anim_mode = 0
         gent\anim_playing = 0
@@ -872,11 +835,10 @@ Function animategentity(gent.gentity*, anim_mode, start_time#)
     EndIf
     gent\anim_mode = anim_mode
     gent\anim_forward = 1
-    Return 0
 End Function
 
 ; === _fgentityspheretest @ 0x012090 (1488 B) ===
-Function gentityspheretest(gent.gentity*, x#, y#, z#, radius#)
+Function gentityspheretest(gent.gentity, x#, y#, z#, radius#)
     Local max_x#
     Local max_y#
     Local max_z#
@@ -901,21 +863,21 @@ Function gentityspheretest(gent.gentity*, x#, y#, z#, radius#)
         min_z = -max_z
         dist_sq = 0.0
         If x < min_x
-            dist_sq = ((x - min_x) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((x - min_x) ^ 2.0)
         ElseIf x > max_x
-            dist_sq = ((x - max_x) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((x - max_x) ^ 2.0)
         EndIf
         If y < min_y
-            dist_sq = ((y - min_y) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((y - min_y) ^ 2.0)
         ElseIf y > max_y
-            dist_sq = ((y - max_y) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((y - max_y) ^ 2.0)
         EndIf
         If z < min_z
-            dist_sq = ((z - min_z) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((z - min_z) ^ 2.0)
         ElseIf z > max_z
-            dist_sq = ((z - max_z) ^ 2.0) + dist_sq
+            dist_sq = dist_sq + ((z - max_z) ^ 2.0)
         EndIf
-        If (radius ^ 2.0) > dist_sq
+        If dist_sq < (radius ^ 2.0)
             Return 1
         EndIf
     ElseIf gent\mesh_type = 7
@@ -931,11 +893,11 @@ Function gentityspheretest(gent.gentity*, x#, y#, z#, radius#)
 End Function
 
 ; === _fgetbspheregentity @ 0x012660 (288 B) ===
-Function getbspheregentity.gentity*(world.glworld*, x#, y#, z#, radius#)
-    Local cur_ent.gentity*
+Function getbspheregentity.gentity(world.glworld, x#, y#, z#, radius#)
+    Local cur_ent.gentity
     cur_ent = world\entities
     While cur_ent <> Null
-        If gentityspheretest(cur_ent, x, y, z, radius) <> 0
+        If gentityspheretest(cur_ent, x, y, z, radius)
             Return cur_ent
         EndIf
         cur_ent = cur_ent\next_entity

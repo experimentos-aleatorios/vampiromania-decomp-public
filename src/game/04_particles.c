@@ -158,7 +158,7 @@ int32_t _fupdateemitternotween(struct _ttemitter * emitter, float dt) {
     (void)emitter;
     (void)dt;
     if ((emitter)->state == 1) {
-        (emitter)->spawn_accum = (dt * (emitter)->rate) + (emitter)->spawn_accum;
+        (emitter)->spawn_accum = (emitter)->spawn_accum + (dt * (emitter)->rate);
         while ((emitter)->spawn_accum >= 1.0f) {
             (void)_fspawnnewparticle(emitter);
             (emitter)->spawn_accum = (emitter)->spawn_accum - 1.0f;
@@ -255,18 +255,18 @@ int32_t _fupdateemittertween(struct _ttemitter * emitter, float dt) {
             } else {
                 _fmoveentity((particle)->entity, ((particle)->vel_x * dt), ((particle)->vel_y * dt), ((particle)->vel_z * dt));
                 if (((emitter)->particle_def)->chaos != 0.0f) {
-                    (particle)->vel_x = _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos) + (particle)->vel_x;
-                    (particle)->vel_y = _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos) + (particle)->vel_y;
-                    (particle)->vel_z = _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos) + (particle)->vel_z;
+                    (particle)->vel_x = (particle)->vel_x + _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos);
+                    (particle)->vel_y = (particle)->vel_y + _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos);
+                    (particle)->vel_z = (particle)->vel_z + _frnd((-(((emitter)->particle_def)->chaos)), ((emitter)->particle_def)->chaos);
                 }
                 if (((emitter)->particle_def)->damping != 0.0f) {
                     damp_factor = ((emitter)->particle_def)->damping * dt;
                     if (damp_factor > 1.0f) {
                         damp_factor = 1.0f;
                     }
-                    (particle)->vel_x = (1.0f - damp_factor) * (particle)->vel_x;
-                    (particle)->vel_y = (1.0f - damp_factor) * (particle)->vel_y;
-                    (particle)->vel_z = (1.0f - damp_factor) * (particle)->vel_z;
+                    (particle)->vel_x = (particle)->vel_x * (1.0f - damp_factor);
+                    (particle)->vel_y = (particle)->vel_y * (1.0f - damp_factor);
+                    (particle)->vel_z = (particle)->vel_z * (1.0f - damp_factor);
                 }
                 if ((emitter)->seek_entity != 0) {
                     dx = _fentityx((emitter)->seek_entity, 1) - _fentityx((particle)->entity, 0);
@@ -286,18 +286,18 @@ int32_t _fupdateemittertween(struct _ttemitter * emitter, float dt) {
                         (particle)->vel_z = 0.0f;
                     }
                 } else {
-                    (particle)->vel_x = (((emitter)->global_speed)->x * dt) + (particle)->vel_x;
-                    (particle)->vel_y = (((emitter)->global_speed)->y * dt) + (particle)->vel_y;
-                    (particle)->vel_z = (((emitter)->global_speed)->z * dt) + (particle)->vel_z;
+                    (particle)->vel_x = (particle)->vel_x + (((emitter)->global_speed)->x * dt);
+                    (particle)->vel_y = (particle)->vel_y + (((emitter)->global_speed)->y * dt);
+                    (particle)->vel_z = (particle)->vel_z + (((emitter)->global_speed)->z * dt);
                 }
                 life_ratio = ((particle)->max_life - (particle)->life) / (particle)->max_life;
-                col_r = (((((emitter)->particle_def)->colors[1])->r - (((emitter)->particle_def)->colors[0])->r) * life_ratio) + (((emitter)->particle_def)->colors[0])->r;
-                col_g = (((((emitter)->particle_def)->colors[1])->g - (((emitter)->particle_def)->colors[0])->g) * life_ratio) + (((emitter)->particle_def)->colors[0])->g;
-                col_b = (((((emitter)->particle_def)->colors[1])->b - (((emitter)->particle_def)->colors[0])->b) * life_ratio) + (((emitter)->particle_def)->colors[0])->b;
+                col_r = (((emitter)->particle_def)->colors[0])->r + (((((emitter)->particle_def)->colors[1])->r - (((emitter)->particle_def)->colors[0])->r) * life_ratio);
+                col_g = (((emitter)->particle_def)->colors[0])->g + (((((emitter)->particle_def)->colors[1])->g - (((emitter)->particle_def)->colors[0])->g) * life_ratio);
+                col_b = (((emitter)->particle_def)->colors[0])->b + (((((emitter)->particle_def)->colors[1])->b - (((emitter)->particle_def)->colors[0])->b) * life_ratio);
                 _fentitycolor((particle)->entity, col_r, col_g, col_b);
-                alpha = ((((emitter)->particle_def)->alphas[1] - ((emitter)->particle_def)->alphas[0]) * life_ratio) + ((emitter)->particle_def)->alphas[0];
+                alpha = ((emitter)->particle_def)->alphas[0] + ((((emitter)->particle_def)->alphas[1] - ((emitter)->particle_def)->alphas[0]) * life_ratio);
                 _fentityalpha((particle)->entity, alpha);
-                size = (((particle)->end_size - (particle)->start_size) * life_ratio) + (particle)->start_size;
+                size = (particle)->start_size + (((particle)->end_size - (particle)->start_size) * life_ratio);
                 _fscalesprite((particle)->entity, (size * ((emitter)->particle_def)->stretch), size);
                 if (((emitter)->particle_def)->rotate != 0) {
                     _ftformnormal((particle)->vel_x, (particle)->vel_y, (particle)->vel_z, 0, cam_entity);
@@ -319,8 +319,6 @@ int32_t _fupdateemittertween(struct _ttemitter * emitter, float dt) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)particle);
     return _ret;
@@ -368,14 +366,14 @@ int32_t _fspawnnewparticle(struct _ttemitter * emitter) {
     _fentityparent((emitter)->spawn_pivot, (emitter)->parent, 1);
     _fpositionentity((emitter)->spawn_pivot, 0.0f, 0.0f, 0.0f, 0);
     _frotateentity((emitter)->spawn_pivot, 0.0f, 0.0f, 0.0f, 0);
-    vec_x = _frnd((-(((emitter)->pos_spread)->x)), ((emitter)->pos_spread)->x) + ((emitter)->pos_offset)->x;
-    vec_y = _frnd((-(((emitter)->pos_spread)->y)), ((emitter)->pos_spread)->y) + ((emitter)->pos_offset)->y;
-    vec_z = _frnd((-(((emitter)->pos_spread)->z)), ((emitter)->pos_spread)->z) + ((emitter)->pos_offset)->z;
+    vec_x = ((emitter)->pos_offset)->x + _frnd((-(((emitter)->pos_spread)->x)), ((emitter)->pos_spread)->x);
+    vec_y = ((emitter)->pos_offset)->y + _frnd((-(((emitter)->pos_spread)->y)), ((emitter)->pos_spread)->y);
+    vec_z = ((emitter)->pos_offset)->z + _frnd((-(((emitter)->pos_spread)->z)), ((emitter)->pos_spread)->z);
     _fmoveentity((emitter)->spawn_pivot, vec_x, vec_y, vec_z);
     _fpositionentity((particle)->entity, _fentityx((emitter)->spawn_pivot, 1), _fentityy((emitter)->spawn_pivot, 1), _fentityz((emitter)->spawn_pivot, 1), 0);
-    vec_x = _frnd((-(((emitter)->speed_spread)->x)), ((emitter)->speed_spread)->x) + ((emitter)->speed_offset)->x;
-    vec_y = _frnd((-(((emitter)->speed_spread)->y)), ((emitter)->speed_spread)->y) + ((emitter)->speed_offset)->y;
-    vec_z = _frnd((-(((emitter)->speed_spread)->z)), ((emitter)->speed_spread)->z) + ((emitter)->speed_offset)->z;
+    vec_x = ((emitter)->speed_offset)->x + _frnd((-(((emitter)->speed_spread)->x)), ((emitter)->speed_spread)->x);
+    vec_y = ((emitter)->speed_offset)->y + _frnd((-(((emitter)->speed_spread)->y)), ((emitter)->speed_spread)->y);
+    vec_z = ((emitter)->speed_offset)->z + _frnd((-(((emitter)->speed_spread)->z)), ((emitter)->speed_spread)->z);
     _ftformvector(vec_x, vec_y, vec_z, (emitter)->spawn_pivot, 0);
     (particle)->vel_x = _ftformedx();
     (particle)->vel_y = _ftformedy();
@@ -392,8 +390,6 @@ int32_t _fspawnnewparticle(struct _ttemitter * emitter) {
     _fentityalpha((particle)->entity, ((emitter)->particle_def)->alphas[0]);
     _fscalesprite((particle)->entity, ((particle)->start_size * ((emitter)->particle_def)->stretch), (particle)->start_size);
     _fshowentity((particle)->entity);
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)particle);
     return _ret;
@@ -470,7 +466,6 @@ void _femittersetparent(struct _ttemitter * emitter, int32_t parent) {
         (emitter)->owns_parent = 0;
     }
     (emitter)->parent = parent;
-    return;
 }
 
 /* _femittergetparent @ 0x005ba0 (48 B) */
@@ -494,7 +489,6 @@ int32_t _femitterplay(struct _ttemitter * emitter, float duration, int32_t auto_
 void _femitterpause(struct _ttemitter * emitter) {
     (void)emitter;
     (emitter)->state = 0;
-    return;
 }
 
 /* _femitterstop @ 0x005c50 (96 B) */
@@ -579,7 +573,6 @@ void _femittersetautovelocity(struct _ttemitter * emitter, int32_t auto_velocity
     (void)emitter;
     (void)auto_velocity;
     (emitter)->auto_velocity = auto_velocity;
-    return;
 }
 
 /* _femittersetseek @ 0x005f80 (64 B) */
@@ -600,8 +593,6 @@ void _fupdateparticlesnotween(float dt) {
     for (int32_t _each_1 = __bbObjEachFirst(&emitter, &_ttemitter_type); _each_1; _each_1 = __bbObjEachNext(&emitter)) {
         (void)_fupdateemitternotween(emitter, dt);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
 }
 
@@ -613,8 +604,6 @@ void _fupdateparticlestween(float dt) {
     for (int32_t _each_1 = __bbObjEachFirst(&emitter, &_ttemitter_type); _each_1; _each_1 = __bbObjEachNext(&emitter)) {
         (void)_fupdateemittertween(emitter, dt);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
 }
 
@@ -625,7 +614,5 @@ void _ffreeparticles(void) {
     for (int32_t _each_1 = __bbObjEachFirst(&emitter, &_ttemitter_type); _each_1; _each_1 = __bbObjEachNext(&emitter)) {
         (void)_ffreeemitter(emitter);
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
 }

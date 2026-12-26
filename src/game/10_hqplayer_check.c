@@ -22,6 +22,7 @@ int32_t _fpleasewait(int32_t seconds) {
 int32_t _fhqplayer_play(BBStr * script_file) {
     (void)script_file;
     int32_t _ret = 0;
+    BBStr * _sel_1 = NULL;
     int32_t file_handle = 0;
     (void)file_handle;
     int32_t font_handle = 0;
@@ -42,16 +43,12 @@ int32_t _fhqplayer_play(BBStr * script_file) {
     (void)line_str;
     BBStr * cmd = NULL;
     (void)cmd;
-    BBStr * cmd_sel = NULL;
-    (void)cmd_sel;
     int32_t origin_x = 0;
     (void)origin_x;
     int32_t origin_y = 0;
     (void)origin_y;
     int32_t bgm_channel = 0;
     (void)bgm_channel;
-    int32_t case_sel = 0;
-    (void)case_sel;
     BBStr * saved_dir = NULL;
     (void)saved_dir;
     struct _thqimage * cur_img = NULL;
@@ -85,14 +82,14 @@ int32_t _fhqplayer_play(BBStr * script_file) {
             }
             (void)_fparsestring(__bbStrLoad(&line_str), __bbStrConst("|"));
             __bbStrStore(&cmd, _fupper(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[0]))));
-            __bbStrStore(&cmd_sel, __bbStrLoad(&cmd));
-            if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("ROOT")) == 0) {
+            __bbStrStore(&_sel_1, __bbStrLoad(&cmd));
+            if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ROOT")) == 0) {
                 __bbStrStore(&root_dir, __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1])));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("PGFX")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("PGFX")) == 0) {
                 __bbStrStore(&gfx_dir, __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1])));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("PSND")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("PSND")) == 0) {
                 __bbStrStore(&sound_dir, __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1])));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("SIZE")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("SIZE")) == 0) {
                 _vg_hq_width = __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1])));
                 _vg_hq_height = __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2])));
                 if (_vg_hq_width != _fgraphicswidth()) {
@@ -100,7 +97,7 @@ int32_t _fhqplayer_play(BBStr * script_file) {
                     origin_y = (_fgraphicsheight() - _vg_hq_height) >> 1;
                     _forigin(origin_x, origin_y);
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("BGM")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("BGM")) == 0) {
                 bgm_channel = _fplaymusic(__bbStrConcat(__bbStrConcat(__bbStrLoad(&root_dir), __bbStrLoad(&sound_dir)), __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))));
                 if (bgm_channel == 0) {
                     (void)_fglruntimeerror(__bbStrConcat(__bbStrConcat(__bbStrConcat(__bbStrConcat(__bbStrConst("BGM not found: "), __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))), __bbStrConst(" (")), __bbStrFromInt(bgm_channel)), __bbStrConst(") ")));
@@ -108,9 +105,9 @@ int32_t _fhqplayer_play(BBStr * script_file) {
                     goto L_leave;
                 }
                 _fchannelvolume(bgm_channel, __bbStrToFloat(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2]))));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("WAIT")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("WAIT")) == 0) {
                 _vg_hq_exitnow = _fpleasewait(__bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("PLAY")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("PLAY")) == 0) {
                 if (_vg_hq_sound != 0) {
                     if (_fhqplayer_sound(__bbStrLoad(&root_dir), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))), __bbStrLoad(&sound_dir), __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2])), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[3]))), __bbStrToFloat(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[4]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[5])))) == 0) {
                         _vg_hq_exitnow = _fpleasewait(__bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[6]))));
@@ -118,14 +115,13 @@ int32_t _fhqplayer_play(BBStr * script_file) {
                 } else {
                     _vg_hq_exitnow = _fpleasewait(__bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[6]))));
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("IMG")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("IMG")) == 0) {
                 (void)_fhqplayer_image(__bbStrLoad(&root_dir), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[3]))), __bbStrLoad(&gfx_dir), __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[4])));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("CASE")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("CASE")) == 0) {
                 text_case = __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1])));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("TEXT")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("TEXT")) == 0) {
                 if (_vg_hq_subtitle != 0) {
-                    case_sel = text_case;
-                    switch (case_sel) {
+                    switch (text_case) {
                     case 0:
                         __bbStrStore(&text_str, __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[4])));
                         break;
@@ -138,9 +134,9 @@ int32_t _fhqplayer_play(BBStr * script_file) {
                     }
                     (void)_fhqplayer_text(__bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[3]))), __bbStrLoad(&text_str), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[5]))));
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("RGB")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("RGB")) == 0) {
                 _fcolor(__bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[3]))));
-            } else if (__bbStrCompare(__bbStrLoad(&cmd_sel), __bbStrConst("FONT")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("FONT")) == 0) {
                 __bbStrStore(&saved_dir, _fcurrentdir());
                 _fchangedir(__bbStrConcat(__bbStrConcat(_fcurrentdir(), __bbStrLoad(&root_dir)), __bbStrLoad(&(((BBStr * *)_agparsedstr.data)[1]))));
                 font_handle = _floadfont(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[2])), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[3]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[4]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[5]))), __bbStrToInt(__bbStrLoad(&(((BBStr * *)_agparsedstr.data)[6]))));
@@ -178,6 +174,7 @@ int32_t _fhqplayer_play(BBStr * script_file) {
     _ret = 1;
     goto L_leave;
 L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(script_file);
     __bbStrRelease(sound_dir);
     __bbStrRelease(gfx_dir);
@@ -186,7 +183,6 @@ L_leave:;
     __bbStrRelease(root_dir);
     __bbStrRelease(line_str);
     __bbStrRelease(cmd);
-    __bbStrRelease(cmd_sel);
     __bbStrRelease(saved_dir);
     __bbObjRelease((BBObj *)cur_img);
     __bbObjRelease((BBObj *)cur_snd);
@@ -209,9 +205,6 @@ int32_t _fhqupdate(void) {
         _ftext((cur_txt)->x, (cur_txt)->y, __bbStrLoad(&(cur_txt)->content), (cur_txt)->center_x, 0);
     }
     _fflip(1);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_img);
     __bbObjRelease((BBObj *)cur_txt);
     return _ret;
@@ -224,9 +217,10 @@ int32_t _fisspecialcommand(BBStr * cmd_str) {
     if (((__bbStrCompare(__bbStrLoad(&cmd_str), __bbStrConst("#")) == 0) | (__bbStrCompare(__bbStrLoad(&cmd_str), __bbStrConst("=")) == 0)) != 0) {
         _ret = 1;
         goto L_leave;
+    } else {
+        _ret = 0;
+        goto L_leave;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(cmd_str);
     return _ret;
@@ -375,8 +369,6 @@ int32_t _fhqplayer_image(BBStr * root_dir, int32_t image_id, int32_t x, int32_t 
         (cur_img)->x = x;
         (cur_img)->y = y;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(root_dir);
     __bbStrRelease(gfx_dir);
@@ -432,8 +424,6 @@ int32_t _fhqplayer_text(int32_t text_id, int32_t x, int32_t y, BBStr * content, 
         }
         (cur_txt)->y = y;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(content);
     __bbObjRelease((BBObj *)cur_txt);

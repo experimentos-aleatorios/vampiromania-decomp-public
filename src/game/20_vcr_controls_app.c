@@ -99,10 +99,9 @@ L_leave:;
 /* _fvcr_startframe @ 0x067f80 (4400 B) */
 int32_t _fvcr_startframe(void) {
     int32_t _ret = 0;
+    BBStr * _sel_1 = NULL;
     int32_t cheat_matched = 0;
     (void)cheat_matched;
-    BBStr * cheat_code = NULL;
-    (void)cheat_code;
     int32_t avatar_idx = 0;
     (void)avatar_idx;
     struct _tavatar * cur_avatar = NULL;
@@ -155,18 +154,18 @@ int32_t _fvcr_startframe(void) {
             }
         }
         if (cheat_matched != 0) {
-            __bbStrStore(&cheat_code, __bbStrLoad(&(_vg_controls)->cheat_buffer));
-            if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\soumuitotanga")) == 0) {
+            __bbStrStore(&_sel_1, __bbStrLoad(&(_vg_controls)->cheat_buffer));
+            if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\soumuitotanga")) == 0) {
                 if ((_vg_game)->current_level != 10) {
                     (void)_fgamequeuelevelchange(((_vg_game)->current_level + 1), 1);
                     __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\mulhersuperpoderosa")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\mulhersuperpoderosa")) == 0) {
                 (((_vg_game)->local_player)->avatars[1])->mana = 100.0f;
                 (void)_fspawneffectent((((_vg_game)->local_player)->avatars[1])->entity);
                 (void)_fplaygsound((_vg_res)->ecaterina_charge_life_sound, (((_vg_game)->local_player)->avatars[1])->entity, 0.0f, 1.0f, 0.0f, 0);
                 __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\aimeucalo")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\aimeucalo")) == 0) {
                 for (avatar_idx = 0; avatar_idx <= 2; avatar_idx = avatar_idx + 1) {
                     __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[avatar_idx]));
                     if ((cur_avatar)->selected != 0) {
@@ -176,7 +175,7 @@ int32_t _fvcr_startframe(void) {
                     }
                 }
                 __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\ajudapapainoel")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\ajudapapainoel")) == 0) {
                 for (avatar_idx = 0; avatar_idx <= 2; avatar_idx = avatar_idx + 1) {
                     __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[avatar_idx]));
                     if ((cur_avatar)->selected != 0) {
@@ -195,7 +194,7 @@ int32_t _fvcr_startframe(void) {
                     }
                 }
                 __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\pipocosnaomeafetam")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\pipocosnaomeafetam")) == 0) {
                 for (avatar_idx = 0; avatar_idx <= 2; avatar_idx = avatar_idx + 1) {
                     __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[avatar_idx]));
                     if ((cur_avatar)->selected != 0) {
@@ -205,7 +204,7 @@ int32_t _fvcr_startframe(void) {
                     }
                 }
                 __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\querotomarpipocos")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\querotomarpipocos")) == 0) {
                 for (avatar_idx = 0; avatar_idx <= 2; avatar_idx = avatar_idx + 1) {
                     __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[avatar_idx]));
                     if ((cur_avatar)->selected != 0) {
@@ -215,7 +214,7 @@ int32_t _fvcr_startframe(void) {
                     }
                 }
                 __bbStrStore(&(_vg_controls)->cheat_buffer, __bbStrConst(""));
-            } else if (__bbStrCompare(__bbStrLoad(&cheat_code), __bbStrConst("\\jesusmeacuda")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("\\jesusmeacuda")) == 0) {
                 if (_fmenu_showeastermovie() != 0) {
                     (void)_fresumegame();
                 } else {
@@ -230,7 +229,7 @@ int32_t _fvcr_startframe(void) {
     _ret = 1;
     goto L_leave;
 L_leave:;
-    __bbStrRelease(cheat_code);
+    __bbStrRelease(_sel_1);
     __bbObjRelease((BBObj *)cur_avatar);
     return _ret;
 }
@@ -250,7 +249,6 @@ void _fvcr_stop(void) {
         (_vg_vcr)->file = 0;
         (_vg_vcr)->state = 0;
     }
-    return;
 }
 
 /* _fgrabcontrols @ 0x0691b0 (1968 B) */
@@ -312,13 +310,13 @@ int32_t _fgrabcontrols(void) {
     cam_pitch = 0.0f;
     mouse_x = (_vg_controls)->mouse_x;
     mouse_y = (_vg_controls)->mouse_y;
-    if (((float)(_vg_iscrwidth) - 30.0f) < (float)(mouse_x)) {
+    if ((float)(mouse_x) > ((float)(_vg_iscrwidth) - 30.0f)) {
         cam_yaw = (-((((float)(mouse_x) - ((float)(_vg_iscrwidth) - 30.0f)) / 30.0f))) * 150.0f;
     }
     if ((float)(mouse_x) < 30.0f) {
         cam_yaw = ((30.0f - (float)(mouse_x)) / 30.0f) * 150.0f;
     }
-    if (((float)(_vg_iscrheight) - 30.0f) < (float)(mouse_y)) {
+    if ((float)(mouse_y) > ((float)(_vg_iscrheight) - 30.0f)) {
         cam_pitch = (((float)(mouse_y) - ((float)(_vg_iscrheight) - 30.0f)) / 30.0f) * 150.0f;
     }
     if ((float)(mouse_y) < 30.0f) {
@@ -328,8 +326,8 @@ int32_t _fgrabcontrols(void) {
     key_down = _fkeydown(208);
     key_left = _fkeydown(203);
     key_right = _fkeydown(205);
-    cam_yaw = ((float)((key_left - key_right)) * 150.0f) + cam_yaw;
-    cam_pitch = ((float)((key_up - key_down)) * 150.0f) + cam_pitch;
+    cam_yaw = cam_yaw + ((float)((key_left - key_right)) * 150.0f);
+    cam_pitch = cam_pitch + ((float)((key_up - key_down)) * 150.0f);
     (_vg_controls)->cam_yaw = cam_yaw;
     (_vg_controls)->cam_pitch = cam_pitch;
     (_vg_controls)->cam_zoom_in = _fkeydown(30);
@@ -383,7 +381,6 @@ void _floadcontrols(int32_t file_handle, int32_t enabled) {
         (_vg_controls)->cam_yaw = _freadfloat(file_handle);
         (_vg_controls)->cam_pitch = _freadfloat(file_handle);
     }
-    return;
 }
 
 /* _fsavecontrols @ 0x069c80 (736 B) */
@@ -430,7 +427,6 @@ void _fsavecontrols(int32_t file_handle, int32_t enabled) {
         _fwritefloat(file_handle, (_vg_controls)->cam_yaw);
         _fwritefloat(file_handle, (_vg_controls)->cam_pitch);
     }
-    return;
 }
 
 /* _freadpreferences @ 0x069f60 (3296 B) */
@@ -491,9 +487,6 @@ int32_t _freadpreferences(void) {
     _vg_sfxon = __bbStrToInt(_freadinivalue(__bbStrConst("VOG"), __bbStrConst("Audio"), __bbStrConst("Effects"), __bbStrConst("1")));
     _vg_imusicvolume = __bbStrToInt(_freadinivalue(__bbStrConst("VOG"), __bbStrConst("Audio"), __bbStrConst("MusicVolume"), __bbStrConst("100")));
     _vg_isfxvolume = __bbStrToInt(_freadinivalue(__bbStrConst("VOG"), __bbStrConst("Audio"), __bbStrConst("EffectsVolume"), __bbStrConst("100")));
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(ini_value);
     return _ret;
 }
@@ -533,8 +526,6 @@ int32_t _fapplysubprefs(void) {
             __bbObjStore(&world_ent, (BBObj *)((world_ent)->next_entity));
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)world_ent);
     return _ret;
@@ -585,17 +576,15 @@ int32_t _fcdrom_exists(BBStr * volume_label, BBStr * check_file) {
             if (__bbStrCompare(_fdllgetvolumeinfo(__bbStrLoad(&drive_root), 0, 512), __bbStrLoad(&volume_label)) != 0) {
                 _ret = 0;
                 goto L_leave;
-            }
-            if (_ffiletype(__bbStrConcat(__bbStrLoad(&drive_root), __bbStrLoad(&check_file))) == 0) {
+            } else if (_ffiletype(__bbStrConcat(__bbStrLoad(&drive_root), __bbStrLoad(&check_file))) == 0) {
                 _ret = 0;
                 goto L_leave;
+            } else {
+                _ret = 1;
+                goto L_leave;
             }
-            _ret = 1;
-            goto L_leave;
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(volume_label);
     __bbStrRelease(check_file);
@@ -666,8 +655,6 @@ void _fshowimage(BBStr * image_path, int32_t duration_ms) {
         }
     }
     (void)_ffreegsound(sfx_handle);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(image_path);
 }
 
@@ -682,10 +669,9 @@ int32_t _fupdateappnotween(void) {
 int32_t _fupdateapp(int32_t is_tween_tick) {
     (void)is_tween_tick;
     int32_t _ret = 0;
+    BBStr * _sel_1 = NULL;
     BBStr * menu_result = NULL;
     (void)menu_result;
-    BBStr * menu_action = NULL;
-    (void)menu_action;
     if (_fkeyhit(88) != 0) {
         _fsavescreenshot();
     }
@@ -702,20 +688,17 @@ int32_t _fupdateapp(int32_t is_tween_tick) {
         (void)_fmenu_charge(__bbStrConst("ingame_options_menu"));
         __bbStrStore(&menu_result, _fmenu_show(__bbStrConst("ingame_options_menu")));
         (void)_fmenu_finalize();
-        __bbStrStore(&menu_action, __bbStrLoad(&menu_result));
-        if (__bbStrCompare(__bbStrLoad(&menu_action), __bbStrConst("_abandon")) == 0) {
+        __bbStrStore(&_sel_1, __bbStrLoad(&menu_result));
+        if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("_abandon")) == 0) {
             (void)_fendgame();
-        } else if (__bbStrCompare(__bbStrLoad(&menu_action), __bbStrConst("_resume")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("_resume")) == 0) {
             (void)_fapplysubprefs();
             (void)_fresumegame();
         }
         _fflushkeys();
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(menu_result);
-    __bbStrRelease(menu_action);
     return _ret;
 }
 

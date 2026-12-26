@@ -70,7 +70,6 @@ L_leave:;
 void _fglwexitchunk(void) {
     (void)_fseekfile(_vglw_file, ((int32_t *)_aglw_stack.data)[_vglw_tos]);
     _vglw_tos = _vglw_tos - 1;
-    return;
 }
 
 /* _fglwchunksize @ 0x00b7d0 (96 B) */
@@ -82,7 +81,6 @@ int32_t _fglwchunksize(void) {
 void _fglwwritebyte(int32_t byte_val) {
     (void)byte_val;
     _fwritebyte(_vglw_file, byte_val);
-    return;
 }
 
 /* _fglwwriteint @ 0x00b870 (64 B) */
@@ -96,7 +94,6 @@ int32_t _fglwwriteint(int32_t int_val) {
 void _fglwwritefloat(float float_val) {
     (void)float_val;
     _fwritefloat(_vglw_file, float_val);
-    return;
 }
 
 /* _fglwwritestring @ 0x00b8f0 (288 B) */
@@ -116,8 +113,6 @@ int32_t _fglwwritestring(BBStr * str_val) {
         }
     }
     _fglwwritebyte(0);
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(str_val);
     return _ret;
@@ -134,8 +129,6 @@ void _fglwbeginchunk(BBStr * tag) {
     }
     (void)_fglwwriteint(0);
     ((int32_t *)_aglw_stack.data)[_vglw_tos] = _ffilepos(_vglw_file);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(tag);
 }
 
@@ -148,7 +141,6 @@ void _fglwendchunk(void) {
     (void)_fglwwriteint((end_pos - ((int32_t *)_aglw_stack.data)[_vglw_tos]));
     (void)_fseekfile(_vglw_file, end_pos);
     _vglw_tos = _vglw_tos - 1;
-    return;
 }
 
 /* _floadglworld @ 0x00bbd0 (1168 B) */
@@ -167,8 +159,6 @@ struct _tglworld * _floadglworld(BBStr * filename) {
     (void)major_ver;
     int32_t minor_ver = 0;
     (void)minor_ver;
-    int32_t major_sel = 0;
-    (void)major_sel;
     struct _tgmesh * cur_mesh = NULL;
     (void)cur_mesh;
     struct _tgmesh * next_mesh = NULL;
@@ -185,10 +175,10 @@ struct _tglworld * _floadglworld(BBStr * filename) {
         version = _fglwreadint();
         major_ver = version / 100;
         minor_ver = __bbMod(version, 100);
-        major_sel = major_ver;
-        if (major_sel != 1) {
-        } else {
+        switch (major_ver) {
+        case 1:
             _freadglwchunks(minor_ver);
+            break;
         }
         _fglwexitchunk();
         (world)->camera = _fcreatecamera(0);
@@ -227,7 +217,6 @@ void _ffreeglworld(struct _tglworld * world) {
     }
     __bbObjDelete((BBObj *)((world)->env));
     _ffreeentity((world)->camera);
-    return;
 }
 
 /* _ffreeglworldentitites @ 0x00c110 (480 B) */
@@ -251,9 +240,6 @@ int32_t _ffreeglworldentitites(struct _tglworld * world) {
         __bbObjDelete((BBObj *)(cur_ent));
         __bbObjStore(&cur_ent, (BBObj *)(next_ent));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_ent);
     __bbObjRelease((BBObj *)next_ent);
     return _ret;
@@ -287,9 +273,6 @@ int32_t _fglworldfreeentity(struct _tgentity * gent) {
         __bbObjStore(&cur_field, (BBObj *)(next_field));
     }
     __bbObjDelete((BBObj *)((gent)->user_data));
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_frame);
     __bbObjRelease((BBObj *)next_frame);
     __bbObjRelease((BBObj *)cur_field);
@@ -300,14 +283,13 @@ L_leave:;
 /* _freadglwchunks @ 0x00c570 (3472 B) */
 void _freadglwchunks(int32_t minor_ver) {
     (void)minor_ver;
+    BBStr * _sel_1 = NULL;
     BBStr * saved_indent = NULL;
     (void)saved_indent;
     BBStr * indent = NULL;
     (void)indent;
     BBStr * tag = NULL;
     (void)tag;
-    BBStr * tag_sel = NULL;
-    (void)tag_sel;
     struct _tgentframe * keyframe = NULL;
     (void)keyframe;
     struct _tgentframe * tail_frame = NULL;
@@ -320,44 +302,44 @@ void _freadglwchunks(int32_t minor_ver) {
     __bbStrStore(&indent, __bbStrConcat(__bbStrLoad(&indent), __bbStrConst(" ")));
     while (_fglwchunksize() != 0) {
         __bbStrStore(&tag, _fglwreadchunk());
-        __bbStrStore(&tag_sel, __bbStrLoad(&tag));
-        if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("ENVI")) == 0) {
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("AMBL")) == 0) {
+        __bbStrStore(&_sel_1, __bbStrLoad(&tag));
+        if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ENVI")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("AMBL")) == 0) {
             ((_vgcurglworld)->env)->ambient_r = _fglwreadfloat();
             ((_vgcurglworld)->env)->ambient_g = _fglwreadfloat();
             ((_vgcurglworld)->env)->ambient_b = _fglwreadfloat();
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("SKYB")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("SKYB")) == 0) {
             ((_vgcurglworld)->env)->skybox_enabled = _fglwreadbyte();
             __bbStrStore(&((_vgcurglworld)->env)->skybox_path, _fglwreadstring());
             ((_vgcurglworld)->env)->skybox_scale = _fglwreadfloat();
             ((_vgcurglworld)->env)->skybox_offset_y = _fglwreadfloat();
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("CAME")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("CAME")) == 0) {
             ((_vgcurglworld)->env)->cls_r = _fglwreadfloat();
             ((_vgcurglworld)->env)->cls_g = _fglwreadfloat();
             ((_vgcurglworld)->env)->cls_b = _fglwreadfloat();
             ((_vgcurglworld)->env)->cam_near = _fglwreadfloat();
             ((_vgcurglworld)->env)->cam_far = _fglwreadfloat();
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("FOGP")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("FOGP")) == 0) {
             ((_vgcurglworld)->env)->fog_mode = _fglwreadbyte();
             ((_vgcurglworld)->env)->fog_r = _fglwreadfloat();
             ((_vgcurglworld)->env)->fog_g = _fglwreadfloat();
             ((_vgcurglworld)->env)->fog_b = _fglwreadfloat();
             ((_vgcurglworld)->env)->fog_near = _fglwreadfloat();
             ((_vgcurglworld)->env)->fog_far = _fglwreadfloat();
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("MSHS")) == 0) {
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("MESH")) == 0) {
-            _freadglwmesh();
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("ENTS")) == 0) {
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("ENTI")) == 0) {
-            __bbObjStore(&_vgcurgent, (BBObj *)(_freadglwentity()));
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("EFRM")) == 0) {
-            __bbObjStore(&(_vgcurgent)->base_frame, (BBObj *)(_freadglwframe()));
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("MSHS")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("MESH")) == 0) {
+            _freadglwmesh(minor_ver);
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ENTS")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ENTI")) == 0) {
+            __bbObjStore(&_vgcurgent, (BBObj *)(_freadglwentity(minor_ver)));
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("EFRM")) == 0) {
+            __bbObjStore(&(_vgcurgent)->base_frame, (BBObj *)(_freadglwframe(minor_ver)));
             (void)_fgentitysettime(_vgcurgent, 0.0f);
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("EANM")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("EANM")) == 0) {
             (_vgcurgent)->anim_length = _fglwreadfloat();
             (_vgcurgent)->anim_speed = 1.0f;
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("EKFR")) == 0) {
-            __bbObjStore(&keyframe, (BBObj *)(_freadglwframe()));
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("EKFR")) == 0) {
+            __bbObjStore(&keyframe, (BBObj *)(_freadglwframe(minor_ver)));
             __bbObjStore(&tail_frame, (BBObj *)((_vgcurgent)->keyframes));
             if (__bbObjCompare((BBObj *)(tail_frame), NULL) == 0) {
                 __bbObjStore(&(_vgcurgent)->keyframes, (BBObj *)(keyframe));
@@ -367,8 +349,8 @@ void _freadglwchunks(int32_t minor_ver) {
                 }
                 __bbObjStore(&(tail_frame)->next_frame, (BBObj *)(keyframe));
             }
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("EFDS")) == 0) {
-        } else if (__bbStrCompare(__bbStrLoad(&tag_sel), __bbStrConst("EFLD")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("EFDS")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("EFLD")) == 0) {
             __bbObjStore(&fld, (BBObj *)((struct _tgentfield *)__bbObjNew(&_tgentfield_type)));
             __bbStrStore(&(fld)->name, _fglwreadstring());
             __bbStrStore(&(fld)->value, _fglwreadstring());
@@ -385,12 +367,10 @@ void _freadglwchunks(int32_t minor_ver) {
         _freadglwchunks(minor_ver);
         _fglwexitchunk();
     }
-    goto L_leave;
-L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(saved_indent);
     __bbStrRelease(indent);
     __bbStrRelease(tag);
-    __bbStrRelease(tag_sel);
     __bbObjRelease((BBObj *)keyframe);
     __bbObjRelease((BBObj *)tail_frame);
     __bbObjRelease((BBObj *)fld);
@@ -398,7 +378,9 @@ L_leave:;
 }
 
 /* _freadglwmesh @ 0x00d300 (2384 B) */
-void _freadglwmesh(void) {
+void _freadglwmesh(int32_t p_0) {
+    (void)p_0;
+    BBStr * _sel_1 = NULL;
     BBStr * mesh_name = NULL;
     (void)mesh_name;
     BBStr * filename = NULL;
@@ -409,10 +391,6 @@ void _freadglwmesh(void) {
     (void)tex_count;
     int32_t entity = 0;
     (void)entity;
-    int32_t mesh_type_sel = 0;
-    (void)mesh_type_sel;
-    BBStr * light_type_sel = NULL;
-    (void)light_type_sel;
     struct _tgmesh * mesh = NULL;
     (void)mesh;
     int32_t layer_idx = 0;
@@ -437,8 +415,7 @@ void _freadglwmesh(void) {
     tex_count = _fglwreadbyte();
     _fcleartexturefilters();
     entity = 0;
-    mesh_type_sel = mesh_type;
-    switch (mesh_type_sel) {
+    switch (mesh_type) {
     case 0:
         _ftexturefilter(__bbStrConst(""), 9);
         if (_finstr(_fupper(__bbStrLoad(&filename)), __bbStrConst(".GLM"), 1) != 0) {
@@ -457,12 +434,12 @@ void _freadglwmesh(void) {
         entity = _floadsprite(__bbStrLoad(&filename), 9, 0);
         break;
     case 4:
-        __bbStrStore(&light_type_sel, __bbStrLoad(&filename));
-        if (__bbStrCompare(__bbStrLoad(&light_type_sel), __bbStrConst("1")) == 0) {
+        __bbStrStore(&_sel_1, __bbStrLoad(&filename));
+        if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("1")) == 0) {
             entity = _fcreatelight(1, 0);
-        } else if (__bbStrCompare(__bbStrLoad(&light_type_sel), __bbStrConst("2")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("2")) == 0) {
             entity = _fcreatelight(2, 0);
-        } else if (__bbStrCompare(__bbStrLoad(&light_type_sel), __bbStrConst("3")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("3")) == 0) {
             entity = _fcreatelight(3, 0);
         }
         break;
@@ -511,18 +488,17 @@ void _freadglwmesh(void) {
         }
         __bbObjStore(&(tail_mesh)->next_mesh, (BBObj *)(mesh));
     }
-    goto L_leave;
-L_leave:;
+    __bbStrRelease(_sel_1);
     __bbStrRelease(mesh_name);
     __bbStrRelease(filename);
-    __bbStrRelease(light_type_sel);
     __bbStrRelease(tex_file);
     __bbObjRelease((BBObj *)mesh);
     __bbObjRelease((BBObj *)tail_mesh);
 }
 
 /* _freadglwentity @ 0x00dc50 (6688 B) */
-struct _tgentity * _freadglwentity(void) {
+struct _tgentity * _freadglwentity(int32_t p_0) {
+    (void)p_0;
     struct _tgentity * _ret = NULL;
     struct _tgentity * gent = NULL;
     (void)gent;
@@ -536,8 +512,6 @@ struct _tgentity * _freadglwentity(void) {
     (void)param_count;
     int32_t param_idx = 0;
     (void)param_idx;
-    int32_t mesh_type_sel = 0;
-    (void)mesh_type_sel;
     int32_t mirror_ent = 0;
     (void)mirror_ent;
     int32_t cross_sprite = 0;
@@ -588,8 +562,7 @@ struct _tgentity * _freadglwentity(void) {
     for (param_idx = 0; param_idx <= (param_count - 1); param_idx = param_idx + 1) {
         __bbStrStore(&((gent)->params[param_idx]), _fglwreadstring());
     }
-    mesh_type_sel = (mesh)->mesh_type;
-    switch (mesh_type_sel) {
+    switch ((mesh)->mesh_type) {
     case 1:
         _fterraindetail((gent)->entity, __bbStrToInt(__bbStrLoad(&((gent)->params[0]))), __bbStrToInt(__bbStrLoad(&((gent)->params[1]))));
         _fterrainshading((gent)->entity, __bbStrToInt(__bbStrLoad(&((gent)->params[2]))));
@@ -752,7 +725,8 @@ int32_t _fglwcreateface(int32_t parent, int32_t double_sided) {
 }
 
 /* _freadglwframe @ 0x00f880 (1840 B) */
-struct _tgentframe * _freadglwframe(void) {
+struct _tgentframe * _freadglwframe(int32_t p_0) {
+    (void)p_0;
     struct _tgentframe * _ret = NULL;
     struct _tgentframe * frame = NULL;
     (void)frame;
@@ -932,8 +906,7 @@ int32_t _fgentitysettime(struct _tgentity * gent, float anim_time) {
     while (__bbObjCompare((BBObj *)(next_frame), NULL) != 0) {
         if ((next_frame)->frame_time > anim_time) {
             break;
-        }
-        if ((next_frame)->frame_time == anim_time) {
+        } else if ((next_frame)->frame_time == anim_time) {
             __bbObjStore(&prev_frame, (BBObj *)(next_frame));
             __bbObjStore(&next_frame, NULL);
             break;
@@ -976,8 +949,6 @@ int32_t _fgentitysettime(struct _tgentity * gent, float anim_time) {
     _fentityparent((gent)->entity, orig_parent, 1);
     _ffreeentity(temp_pivot);
     (gent)->anim_time = anim_time;
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)prev_frame);
     __bbObjRelease((BBObj *)next_frame);
@@ -1088,9 +1059,6 @@ int32_t _fglworldupdate(struct _tglworld * world, int32_t update_entities) {
             __bbObjStore(&cur_ent, (BBObj *)((cur_ent)->next_entity));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_ent);
     return _ret;
 }
@@ -1100,7 +1068,7 @@ int32_t _fupdategentity(struct _tgentity * gent) {
     (void)gent;
     if ((gent)->anim_playing != 0) {
         if ((gent)->anim_forward != 0) {
-            (gent)->anim_time = (_vg_fdeltatime * (gent)->anim_speed) + (gent)->anim_time;
+            (gent)->anim_time = (gent)->anim_time + (_vg_fdeltatime * (gent)->anim_speed);
         } else {
             (gent)->anim_time = (gent)->anim_time - (_vg_fdeltatime * (gent)->anim_speed);
         }
@@ -1190,21 +1158,21 @@ int32_t _fgentityspheretest(struct _tgentity * gent, float x, float y, float z, 
         min_z = -(max_z);
         dist_sq = 0.0f;
         if (x < min_x) {
-            dist_sq = __bbFPow((x - min_x), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((x - min_x), 2.0f);
         } else if (x > max_x) {
-            dist_sq = __bbFPow((x - max_x), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((x - max_x), 2.0f);
         }
         if (y < min_y) {
-            dist_sq = __bbFPow((y - min_y), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((y - min_y), 2.0f);
         } else if (y > max_y) {
-            dist_sq = __bbFPow((y - max_y), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((y - max_y), 2.0f);
         }
         if (z < min_z) {
-            dist_sq = __bbFPow((z - min_z), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((z - min_z), 2.0f);
         } else if (z > max_z) {
-            dist_sq = __bbFPow((z - max_z), 2.0f) + dist_sq;
+            dist_sq = dist_sq + __bbFPow((z - max_z), 2.0f);
         }
-        if (__bbFPow(radius, 2.0f) > dist_sq) {
+        if (dist_sq < __bbFPow(radius, 2.0f)) {
             return 1;
         }
     } else if ((gent)->mesh_type == 7) {

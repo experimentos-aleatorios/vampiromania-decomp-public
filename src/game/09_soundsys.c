@@ -29,7 +29,6 @@ void _fstartgchannel(struct _tsound * snd, struct _tsoundchannel * chn, int32_t 
         __bbObjStore(&(chn)->sound, (BBObj *)(snd));
         (_vg_sound)->channel_count = (_vg_sound)->channel_count + 1;
     }
-    return;
 }
 
 /* _fhaltgchannel @ 0x014840 (192 B) */
@@ -66,9 +65,10 @@ int32_t _finitializesoundsys(BBStr * test_file) {
         }
         _ret = 1;
         goto L_leave;
+    } else {
+        (_vg_sound)->enabled = 0;
+        (_vg_sound)->available = 0;
     }
-    (_vg_sound)->enabled = 0;
-    (_vg_sound)->available = 0;
     _ret = 0;
     goto L_leave;
 L_leave:;
@@ -110,9 +110,6 @@ BBObj * _fupdatesoundssys(void) {
     if (_fchannelplaying((_vg_sound)->music_channel) == 0) {
         (_vg_sound)->music_channel = 0;
     }
-    _ret = NULL;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
     return _ret;
 }
@@ -133,8 +130,6 @@ void _fsoundsysvolume(float volume) {
     if ((_vg_sound)->music_channel != 0) {
         _fchannelvolume((_vg_sound)->music_channel, ((_vg_sound)->master_volume * (_vg_sound)->music_volume));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 
@@ -149,8 +144,6 @@ void _fsoundsysoff(void) {
         }
     }
     (void)_fstopgmusic();
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 
@@ -181,8 +174,6 @@ void _fgsoundgroupvolume(int32_t group_id, float volume) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)grp);
     __bbObjRelease((BBObj *)chn);
 }
@@ -205,8 +196,6 @@ void _fgsoundgroupoff(int32_t group_id) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)grp);
     __bbObjRelease((BBObj *)chn);
 }
@@ -223,9 +212,6 @@ int32_t _fgsoundgroupon(int32_t group_id) {
             (grp)->enabled = 1;
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)grp);
     return _ret;
 }
@@ -240,6 +226,7 @@ int32_t _floadgsound(BBStr * filename, int32_t is_3d, int32_t group_id) {
     (void)snd_handle;
     struct _tsound * snd = NULL;
     (void)snd;
+    snd_handle = 0;
     if (is_3d != 0) {
         snd_handle = _fload3dsound(__bbStrLoad(&filename));
     } else {
@@ -327,9 +314,6 @@ int32_t _floopgsound(int32_t sound_handle) {
             _floopsound((snd)->sound_handle);
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)snd);
     return _ret;
 }
@@ -354,9 +338,6 @@ int32_t _ffreegsound(int32_t sound_handle) {
             __bbObjDelete((BBObj *)(snd));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)snd);
     __bbObjRelease((BBObj *)chn);
     return _ret;
@@ -375,9 +356,6 @@ int32_t _fplaygmusic(BBStr * filename, float volume) {
             _fchannelvolume((_vg_sound)->music_channel, ((_vg_sound)->master_volume * (_vg_sound)->music_volume));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(filename);
     return _ret;
 }
@@ -398,7 +376,6 @@ void _fgmusicvolume(float volume) {
         (_vg_sound)->music_volume = volume;
         _fchannelvolume((_vg_sound)->music_channel, ((_vg_sound)->master_volume * (_vg_sound)->music_volume));
     }
-    return;
 }
 
 /* _fstopgchannel @ 0x015da0 (192 B) */
@@ -411,9 +388,6 @@ int32_t _fstopgchannel(int32_t channel_handle) {
     if (__bbObjCompare((BBObj *)(chn), NULL) != 0) {
         (void)_fhaltgchannel(chn);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
     return _ret;
 }
@@ -429,8 +403,6 @@ void _fpausegchannel(int32_t channel_handle) {
             _fpausechannel((chn)->channel_handle);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 
@@ -448,9 +420,6 @@ int32_t _fgchannelvolume(int32_t channel_handle, float volume) {
             _fchannelvolume((chn)->channel_handle, (((_vg_sound)->master_volume * (((chn)->sound)->group)->volume) * (chn)->volume));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
     return _ret;
 }
@@ -468,8 +437,6 @@ void _fgchannelpitch(int32_t channel_handle, int32_t pitch) {
             _fchannelpitch((chn)->channel_handle, pitch);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 
@@ -488,9 +455,6 @@ int32_t _fgchannelrelpitch(int32_t channel_handle, float pitch_scale) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
     return _ret;
 }
@@ -507,8 +471,6 @@ void _fgchannelpan(int32_t channel_handle, float pan) {
             _fchannelpan((chn)->channel_handle, pan);
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 
@@ -522,8 +484,6 @@ void _fgchannelpriority(int32_t channel_handle, float priority) {
     if (__bbObjCompare((BBObj *)(chn), NULL) != 0) {
         (chn)->priority = priority;
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)chn);
 }
 

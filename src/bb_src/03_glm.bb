@@ -33,15 +33,14 @@ Function flexupdate(mesh)
         vz = TFormedZ()
         VertexCoords(surf, vert_idx, vx, vy, vz)
     Next
-    Return
 End Function
 
 ; === _fcreateflexface @ 0x001c50 (736 B) ===
 Function createflexface(segments, double_sided, parent)
     Local mesh
     Local surf
-    Local start_x
-    Local start_z
+    Local start_x#
+    Local start_z#
     Local cell_size#
     Local pos_z#
     Local row
@@ -55,7 +54,7 @@ Function createflexface(segments, double_sided, parent)
     Local v3
     mesh = CreateMesh(parent)
     surf = CreateSurface(mesh, 0)
-    start_x = -1090519040
+    start_x = -0.5
     start_z = start_x
     cell_size = 1.0 / Float(segments)
     pos_z = start_z
@@ -94,13 +93,13 @@ Function loadglm(filename$, tex_dir$, max_layers)
     Local magic$
     Local num_textures
     Local num_surfaces
-    Local textures[31]
+    Local textures[30]
     Local i
     Local tex_name$
     Local flags
-    Local layer_tex_idx[5]
-    Local layer_blend[5]
-    Local layer_uv_set[5]
+    Local layer_tex_idx[4]
+    Local layer_blend[4]
+    Local layer_uv_set[4]
     Local mesh
     Local num_layers
     Local j
@@ -110,8 +109,8 @@ Function loadglm(filename$, tex_dir$, max_layers)
     Local num_tris
     Local brush
     Local surf
-    Local tex_u#[3]
-    Local tex_v#[3]
+    Local tex_u#[2]
+    Local tex_v#[2]
     Local vert_idx
     Local vx#
     Local vy#
@@ -138,9 +137,7 @@ Function loadglm(filename$, tex_dir$, max_layers)
         Forever
         tex_dir = Mid(filename, 1, last_slash)
     EndIf
-    t_7 = Chr(ReadByte(file_handle))
-    t_10 = t_7 + Chr(ReadByte(file_handle))
-    magic = t_10 + Chr(ReadByte(file_handle))
+    magic = (Chr(ReadByte(file_handle)) + Chr(ReadByte(file_handle))) + Chr(ReadByte(file_handle))
     If magic <> "GLM"
         CloseFile(file_handle)
         Return 0
@@ -156,10 +153,10 @@ Function loadglm(filename$, tex_dir$, max_layers)
     For i = 0 To num_textures - 1
         tex_name = ReadString(file_handle)
         flags = 9
-        If Instr(Upper(tex_name), "TGA", 1) <> 0
+        If Instr(Upper(tex_name), "TGA", 1)
             flags = 11
         EndIf
-        textures(i) = LoadTexture((tex_dir + tex_name), flags)
+        textures[i] = LoadTexture((tex_dir + tex_name), flags)
     Next
     mesh = CreateMesh(0)
     For i = 0 To num_surfaces - 1
@@ -167,17 +164,17 @@ Function loadglm(filename$, tex_dir$, max_layers)
         If num_layers > max_layers
             num_layers = max_layers
         EndIf
-        If ((i = 9) Or (i = 10)) <> 0
+        If (i = 9) Or (i = 10)
             num_layers = 1
         EndIf
         For j = 0 To 3
-            layer_tex_idx(j) = ReadInt(file_handle)
+            layer_tex_idx[j] = ReadInt(file_handle)
         Next
         For j = 0 To 3
-            layer_blend(j) = ReadInt(file_handle)
+            layer_blend[j] = ReadInt(file_handle)
         Next
         For j = 0 To 3
-            layer_uv_set(j) = ReadInt(file_handle)
+            layer_uv_set[j] = ReadInt(file_handle)
         Next
         flags = ReadInt(file_handle)
         shininess = ReadFloat(file_handle)
@@ -186,13 +183,13 @@ Function loadglm(filename$, tex_dir$, max_layers)
         num_tris = ReadInt(file_handle)
         brush = CreateBrush(255.0, 255.0, 255.0)
         For j = 0 To num_layers - 1
-            If layer_blend(j) = 4
-                ScaleTexture(textures(layer_tex_idx(j)), 0.02, 0.02)
-                layer_blend(j) = 2
+            If layer_blend[j] = 4
+                ScaleTexture(textures[layer_tex_idx[j]], 0.02, 0.02)
+                layer_blend[j] = 2
             EndIf
-            TextureCoords(textures(layer_tex_idx(j)), layer_uv_set(j))
-            TextureBlend(textures(layer_tex_idx(j)), layer_blend(j))
-            BrushTexture(brush, textures(layer_tex_idx(j)), 0, j)
+            TextureCoords(textures[layer_tex_idx[j]], layer_uv_set[j])
+            TextureBlend(textures[layer_tex_idx[j]], layer_blend[j])
+            BrushTexture(brush, textures[layer_tex_idx[j]], 0, j)
         Next
         BrushAlpha(brush, 1.0 - transparency)
         BrushShininess(brush, shininess)
@@ -203,13 +200,13 @@ Function loadglm(filename$, tex_dir$, max_layers)
             vz = ReadFloat(file_handle)
             vert = AddVertex(surf, vx, vy, vz, 0.0, 0.0, 1.0)
             For j = 0 To 1
-                tex_u(j) = ReadFloat(file_handle)
+                tex_u[j] = ReadFloat(file_handle)
             Next
             For j = 0 To 1
-                tex_v(j) = ReadFloat(file_handle)
+                tex_v[j] = ReadFloat(file_handle)
             Next
             For j = 0 To 1
-                VertexTexCoords(surf, vert, tex_u(j), tex_v(j), 0.0, j)
+                VertexTexCoords(surf, vert, tex_u[j], tex_v[j], 0.0, j)
             Next
         Next
         For tri_idx = 0 To num_tris - 1
@@ -221,7 +218,7 @@ Function loadglm(filename$, tex_dir$, max_layers)
         FreeBrush(brush)
     Next
     For i = 0 To num_textures - 1
-        FreeTexture(textures(i))
+        FreeTexture(textures[i])
     Next
     CloseFile(file_handle)
     UpdateNormals(mesh)

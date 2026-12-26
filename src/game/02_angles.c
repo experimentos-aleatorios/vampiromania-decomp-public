@@ -18,7 +18,6 @@ L_leave:;
 void _ffreeangles(struct _ttangles * angles) {
     (void)angles;
     __bbObjDelete((BBObj *)(angles));
-    return;
 }
 
 /* _fanglescontrolpoints @ 0x001280 (112 B) */
@@ -31,7 +30,6 @@ void _fanglescontrolpoints(struct _ttangles * angles, int32_t point_idx, float x
     (angles)->x[point_idx] = x;
     (angles)->y[point_idx] = y;
     (angles)->z[point_idx] = z;
-    return;
 }
 
 /* _fcurveangle @ 0x0012f0 (784 B) */
@@ -53,14 +51,14 @@ float _fcurveangle(float start_angle, float end_angle, float factor) {
                 start_angle = start_angle + 360.0f;
             }
         } else {
-            start_angle = (delta * factor) + start_angle;
+            start_angle = start_angle + (delta * factor);
             if (start_angle > 180.0f) {
                 start_angle = start_angle - 360.0f;
             }
         }
     } else if (delta > 180.0f) {
         delta = 360.0f - delta;
-        start_angle = (delta * factor) + start_angle;
+        start_angle = start_angle + (delta * factor);
         if (start_angle > 180.0f) {
             start_angle = start_angle - 360.0f;
         }
@@ -108,7 +106,6 @@ void _fanglesinterpolate(struct _ttangles * angles, float factor) {
     _vanglesix = _fcurveangle((angles)->x[0], (angles)->x[1], factor);
     _vanglesiy = _fcurveangle((angles)->y[0], (angles)->y[1], factor);
     _vanglesiz = _fcurveangle((angles)->z[0], (angles)->z[1], factor);
-    return;
 }
 
 /* _fanglesx @ 0x001900 (48 B) */

@@ -11,6 +11,7 @@ int32_t _fscrolltext_initialize(float step_delay_sec, int32_t loop_scroll, int32
     (void)line_text;
     int32_t line_index = 0;
     (void)line_index;
+    line_index = 0;
     __bbObjStore(&_vg_scrolltimer, (BBObj *)((struct _ttscrollsets *)__bbObjNew(&_ttscrollsets_type)));
     __bbRestore(BB_DATA_SCROLLTEXT_INITIALIZE);
     while (1) {
@@ -37,14 +38,14 @@ L_leave:;
 int32_t _fscrolltext_update(void) {
     int32_t line_index = 0;
     (void)line_index;
-    if ((((_vg_scrolltimer)->step_delay_sec * 1000.0f) + (float)((_vg_scrolltimer)->last_tick_ms)) < (float)(_fmillisecs())) {
+    if ((float)(_fmillisecs()) > (((_vg_scrolltimer)->step_delay_sec * 1000.0f) + (float)((_vg_scrolltimer)->last_tick_ms))) {
         (_vg_scrolltimer)->last_tick_ms = _fmillisecs();
         for (int32_t _each_1 = __bbObjEachFirst(&_vg_scrolltext, &_ttscrolltext_type); _each_1; _each_1 = __bbObjEachNext(&_vg_scrolltext)) {
             (_vg_scrolltext)->y = (_vg_scrolltext)->y - 1;
         }
         __bbObjStore(&_vg_scrolltext, (BBObj *)((struct _ttscrolltext *)__bbObjLast(&_ttscrolltext_type)));
         if ((_vg_scrolltimer)->loop_scroll != 0) {
-            if (((float)(_ffontheight()) * 0.1f) > (float)((_vg_scrolltext)->y)) {
+            if ((float)((_vg_scrolltext)->y) < ((float)(_ffontheight()) * 0.1f)) {
                 line_index = 0;
                 for (int32_t _each_2 = __bbObjEachFirst(&_vg_scrolltext, &_ttscrolltext_type); _each_2; _each_2 = __bbObjEachNext(&_vg_scrolltext)) {
                     (_vg_scrolltext)->y = (_fgraphicsheight() + (_ffontheight() * line_index)) + 1;
@@ -113,8 +114,6 @@ int32_t _fmenu_fontsetup(void) {
         _ret = 1;
         goto L_leave;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(prev_dir);
     __bbObjRelease((BBObj *)menu_info);
@@ -380,8 +379,6 @@ int32_t _fmenu_charge(BBStr * target_menu) {
         (void)_fstopgmusic();
         (void)_fplaygmusic(__bbStrLoad(&music_path), 1.0f);
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(target_menu);
     __bbStrRelease(asset_dir);
@@ -422,6 +419,9 @@ L_leave:;
 BBStr * _fmenu_show(BBStr * current_menu) {
     (void)current_menu;
     BBStr * _ret = NULL;
+    BBStr * _sel_1 = NULL;
+    BBStr * _sel_2 = NULL;
+    BBStr * _sel_3 = NULL;
     int32_t main_img_timer_ms = 0;
     (void)main_img_timer_ms;
     struct _ttmenuimage * menu_image = NULL;
@@ -458,20 +458,14 @@ BBStr * _fmenu_show(BBStr * current_menu) {
     (void)bar_half_width;
     int32_t bar_height = 0;
     (void)bar_height;
-    BBStr * progressbar_name = NULL;
-    (void)progressbar_name;
     struct _ttmenuitembox * menu_itembox = NULL;
     (void)menu_itembox;
-    BBStr * itembox_name = NULL;
-    (void)itembox_name;
     struct _ttvideocardlist * video_card = NULL;
     (void)video_card;
     int32_t driver_changed = 0;
     (void)driver_changed;
     struct _ttvideomodelist * video_mode = NULL;
     (void)video_mode;
-    BBStr * action_name = NULL;
-    (void)action_name;
     BBStr * t_78;
     BBStr * t_154;
     BBStr * t_156;
@@ -669,12 +663,12 @@ BBStr * _fmenu_show(BBStr * current_menu) {
                         _ftext(((menu_progressbar)->dec_x + bar_half_width), (menu_progressbar)->dec_y, __bbStrFromInt((menu_progressbar)->value), 0, 0);
                     }
                 }
-                __bbStrStore(&progressbar_name, __bbStrLoad(&(menu_progressbar)->name));
-                if (__bbStrCompare(__bbStrLoad(&progressbar_name), __bbStrConst("musicvolume")) == 0) {
+                __bbStrStore(&_sel_1, __bbStrLoad(&(menu_progressbar)->name));
+                if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("musicvolume")) == 0) {
                     if (__bbStrCompare(__bbStrLoad(&(menu_progressbar)->parent_menu), __bbStrLoad(&current_menu)) == 0) {
                         _fgmusicvolume(((float)((menu_progressbar)->value) / 100.0f));
                     }
-                } else if (__bbStrCompare(__bbStrLoad(&progressbar_name), __bbStrConst("effectvolume")) == 0) {
+                } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("effectvolume")) == 0) {
                     if (__bbStrCompare(__bbStrLoad(&(menu_progressbar)->parent_menu), __bbStrLoad(&current_menu)) == 0) {
                         _fgsoundgroupvolume(1, ((float)((menu_progressbar)->value) / 100.0f));
                     }
@@ -717,8 +711,8 @@ BBStr * _fmenu_show(BBStr * current_menu) {
                 }
             }
             if (((__bbStrCompare(__bbStrLoad(&current_menu), __bbStrConst("options_menu")) == 0) | (__bbStrCompare(__bbStrLoad(&current_menu), __bbStrConst("ingame_options_menu")) == 0)) != 0) {
-                __bbStrStore(&itembox_name, __bbStrLoad(&(menu_itembox)->name));
-                if (__bbStrCompare(__bbStrLoad(&itembox_name), __bbStrConst("videocard")) == 0) {
+                __bbStrStore(&_sel_2, __bbStrLoad(&(menu_itembox)->name));
+                if (__bbStrCompare(__bbStrLoad(&_sel_2), __bbStrConst("videocard")) == 0) {
                     for (int32_t _each_10 = __bbObjEachFirst(&video_card, &_ttvideocardlist_type); _each_10; _each_10 = __bbObjEachNext(&video_card)) {
                         if ((((video_card)->driver_index == (menu_itembox)->selected_index) & (__bbStrCompare(__bbStrLoad(&(menu_itembox)->parent_menu), __bbStrLoad(&current_menu)) == 0)) != 0) {
                             _fcolor((menu_info)->text_r, (menu_info)->text_g, (menu_info)->text_b);
@@ -733,7 +727,7 @@ BBStr * _fmenu_show(BBStr * current_menu) {
                             break;
                         }
                     }
-                } else if (__bbStrCompare(__bbStrLoad(&itembox_name), __bbStrConst("graphics")) == 0) {
+                } else if (__bbStrCompare(__bbStrLoad(&_sel_2), __bbStrConst("graphics")) == 0) {
                     if (driver_changed != 0) {
                         (menu_itembox)->selected_index = 1;
                     }
@@ -748,13 +742,13 @@ BBStr * _fmenu_show(BBStr * current_menu) {
             }
         }
         if (__bbStrCompare(__bbStrLoad(&clicked_action), __bbStrConst("")) != 0) {
-            __bbStrStore(&action_name, __bbStrLoad(&clicked_action));
-            if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("quit")) == 0) {
+            __bbStrStore(&_sel_3, __bbStrLoad(&clicked_action));
+            if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("quit")) == 0) {
                 if (_fpopup_message(_fmsg(__bbStrConst("exitgame")), __bbStrConst("question")) != 0) {
                     _ret = __bbStrConst("_quit");
                     goto L_leave;
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("save_option")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("save_option")) == 0) {
                 (void)_fmenu_saveconfig(__bbStrLoad(&current_menu));
                 if (__bbStrCompare(__bbStrLoad(&current_menu), __bbStrConst("options_menu")) == 0) {
                     t_154 = _fmsg(__bbStrConst("saveconfig"));
@@ -765,29 +759,29 @@ BBStr * _fmenu_show(BBStr * current_menu) {
                     (void)t_156;
                     (void)_fpopup_message(t_156, __bbStrConst("ok"));
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("restore_option")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("restore_option")) == 0) {
                 (void)_fmenu_loadconfig();
                 t_159 = _fmsg(__bbStrConst("restoreconfig"));
                 (void)t_159;
                 (void)_fpopup_message(t_159, __bbStrConst("ok"));
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("del_game")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("del_game")) == 0) {
                 if (_fpopup_message(_fmsg(__bbStrConst("removegame")), __bbStrConst("question")) != 0) {
                     (void)_fsavegame_putslot(_vg_savegamecurrentslot, 0, 0);
                     t_164 = _fmsg(__bbStrConst("removegameok"));
                     (void)t_164;
                     (void)_fpopup_message(t_164, __bbStrConst("ok"));
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("play_game")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("play_game")) == 0) {
                 (void)_fstopgmusic();
                 _ret = __bbStrConst("_play");
                 goto L_leave;
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("credits_exit")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("credits_exit")) == 0) {
                 (void)_fscrolltext_finalize();
                 credits_scrolling = 0;
                 __bbStrStore(&current_menu, __bbStrConst("main_menu"));
                 (void)_fstopgmusic();
                 (void)_fplaygmusic(__bbStrConst("sfx\\bgm\\intro.ogg"), 1.0f);
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("read_all")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("read_all")) == 0) {
                 for (int32_t _each_12 = __bbObjEachFirst(&menu_button, &_ttmenubutton_type); _each_12; _each_12 = __bbObjEachNext(&menu_button)) {
                     if (__bbStrCompare(_fleft(__bbStrLoad(&(menu_button)->name), 6), __bbStrConst("story.")) == 0) {
                         if ((menu_button)->visible != 0) {
@@ -804,12 +798,12 @@ BBStr * _fmenu_show(BBStr * current_menu) {
                         (void)_fplaygmusic(__bbStrConst("sfx\\bgm\\intro.ogg"), 1.0f);
                     }
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("abandon_game")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("abandon_game")) == 0) {
                 if (_fpopup_message(_fmsg(__bbStrConst("abandongame")), __bbStrConst("question")) != 0) {
                     _ret = __bbStrConst("_abandon");
                     goto L_leave;
                 }
-            } else if (__bbStrCompare(__bbStrLoad(&action_name), __bbStrConst("resume_game")) == 0) {
+            } else if (__bbStrCompare(__bbStrLoad(&_sel_3), __bbStrConst("resume_game")) == 0) {
                 _ret = __bbStrConst("_resume");
                 goto L_leave;
             }
@@ -836,12 +830,12 @@ BBStr * _fmenu_show(BBStr * current_menu) {
         _fflip(1);
     }
 L_leave:;
+    __bbStrRelease(_sel_1);
+    __bbStrRelease(_sel_2);
+    __bbStrRelease(_sel_3);
     __bbStrRelease(current_menu);
     __bbStrRelease(prev_menu);
     __bbStrRelease(clicked_action);
-    __bbStrRelease(progressbar_name);
-    __bbStrRelease(itembox_name);
-    __bbStrRelease(action_name);
     __bbObjRelease((BBObj *)menu_image);
     __bbObjRelease((BBObj *)credits_image);
     __bbObjRelease((BBObj *)menu_info);
@@ -913,9 +907,6 @@ int32_t _fmenu_saveconfig(BBStr * menu_name) {
             (void)_fwriteinivalue(__bbStrConst("VOG"), __bbStrConst("Audio"), __bbStrConst("EffectsVolume"), __bbStrFromInt((menu_progressbar)->value));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(menu_name);
     __bbObjRelease((BBObj *)menu_itembox);
     __bbObjRelease((BBObj *)video_mode);
@@ -1012,8 +1003,6 @@ int32_t _fmenu_loadconfig(void) {
             }
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(mode_str);
     __bbObjRelease((BBObj *)menu_info);
@@ -1029,6 +1018,8 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
     (void)message_text;
     (void)popup_type;
     int32_t _ret = 0;
+    BBStr * _sel_1 = NULL;
+    BBStr * _sel_2 = NULL;
     BBStr * popup_dir = NULL;
     (void)popup_dir;
     int32_t bg_img = 0;
@@ -1039,8 +1030,6 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
     (void)popup_x;
     int32_t popup_y = 0;
     (void)popup_y;
-    BBStr * load_popup_type = NULL;
-    (void)load_popup_type;
     int32_t yes_btn_off_img = 0;
     (void)yes_btn_off_img;
     int32_t yes_btn_on_img = 0;
@@ -1057,8 +1046,6 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
     (void)screen_capture_img;
     int32_t mouse_clicked = 0;
     (void)mouse_clicked;
-    BBStr * loop_popup_type = NULL;
-    (void)loop_popup_type;
     int32_t line_idx = 0;
     (void)line_idx;
     int32_t text_x = 0;
@@ -1068,13 +1055,13 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
     __bbObjStore(&menu_info, (BBObj *)((struct _ttmenuinfo *)__bbObjFirst(&_ttmenuinfo_type)));
     popup_x = ((_fgraphicswidth() - _fimagewidth(bg_img)) >> 1) - (menu_info)->origin_x;
     popup_y = ((_fgraphicsheight() - _fimageheight(bg_img)) >> 1) - (menu_info)->origin_y;
-    __bbStrStore(&load_popup_type, __bbStrLoad(&popup_type));
-    if (__bbStrCompare(__bbStrLoad(&load_popup_type), __bbStrConst("question")) == 0) {
+    __bbStrStore(&_sel_1, __bbStrLoad(&popup_type));
+    if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("question")) == 0) {
         yes_btn_off_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_02_off.jpg")));
         yes_btn_on_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_02_on.jpg")));
         no_btn_off_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_03_off.jpg")));
         no_btn_on_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_03_on.jpg")));
-    } else if (__bbStrCompare(__bbStrLoad(&load_popup_type), __bbStrConst("ok")) == 0) {
+    } else if (__bbStrCompare(__bbStrLoad(&_sel_1), __bbStrConst("ok")) == 0) {
         ok_btn_off_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_01_off.jpg")));
         ok_btn_on_img = _fmenu_load_image(__bbStrConcat(__bbStrLoad(&popup_dir), __bbStrConst("button_01_on.jpg")));
     }
@@ -1085,8 +1072,8 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
         _fdrawblock(screen_capture_img, 0, 0, 0);
         _fdrawblock(bg_img, popup_x, popup_y, 0);
         mouse_clicked = _fmousehit(1);
-        __bbStrStore(&loop_popup_type, __bbStrLoad(&popup_type));
-        if (__bbStrCompare(__bbStrLoad(&loop_popup_type), __bbStrConst("question")) == 0) {
+        __bbStrStore(&_sel_2, __bbStrLoad(&popup_type));
+        if (__bbStrCompare(__bbStrLoad(&_sel_2), __bbStrConst("question")) == 0) {
             _fdrawblock(yes_btn_off_img, (popup_x + 51), (popup_y + 119), 0);
             if (_fimagescollide((menu_info)->pointer_hit_img, _fmousex(), _fmousey(), 0, yes_btn_off_img, (popup_x + 51), (popup_y + 119), 0) != 0) {
                 _fdrawblock(yes_btn_on_img, (popup_x + 51), (popup_y + 119), 0);
@@ -1115,7 +1102,7 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
                     goto L_leave;
                 }
             }
-        } else if (__bbStrCompare(__bbStrLoad(&loop_popup_type), __bbStrConst("ok")) == 0) {
+        } else if (__bbStrCompare(__bbStrLoad(&_sel_2), __bbStrConst("ok")) == 0) {
             _fdrawblock(ok_btn_off_img, (popup_x + 122), (popup_y + 119), 0);
             if (_fimagescollide((menu_info)->pointer_hit_img, _fmousex(), _fmousey(), 0, ok_btn_off_img, (popup_x + 122), (popup_y + 119), 0) != 0) {
                 _fdrawblock(ok_btn_on_img, (popup_x + 122), (popup_y + 119), 0);
@@ -1142,11 +1129,11 @@ int32_t _fpopup_message(BBStr * message_text, BBStr * popup_type) {
         _fflip(1);
     }
 L_leave:;
+    __bbStrRelease(_sel_1);
+    __bbStrRelease(_sel_2);
     __bbStrRelease(message_text);
     __bbStrRelease(popup_type);
     __bbStrRelease(popup_dir);
-    __bbStrRelease(load_popup_type);
-    __bbStrRelease(loop_popup_type);
     __bbObjRelease((BBObj *)menu_info);
     return _ret;
 }
@@ -1165,8 +1152,6 @@ int32_t _fmenu_changebuttonvisible(BBStr * button_name, int32_t visible) {
             goto L_leave;
         }
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(button_name);
     __bbObjRelease((BBObj *)menu_button);
@@ -1247,9 +1232,6 @@ int32_t _fmenu_finalize(void) {
         __bbObjDelete((BBObj *)(credits_image));
     }
     _forigin(0, 0);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)video_card);
     __bbObjRelease((BBObj *)video_mode);
     __bbObjRelease((BBObj *)menu_info);
@@ -1274,8 +1256,6 @@ void _fmenu_videocard_charge(void) {
         (video_card)->driver_index = driver_index;
         __bbStrStore(&(video_card)->driver_name, _fgfxdrivername(driver_index));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)video_card);
 }
 
@@ -1307,9 +1287,6 @@ int32_t _fmenu_videomode_charge(void) {
     }
     __bbObjStore(&menu_info, (BBObj *)((struct _ttmenuinfo *)__bbObjFirst(&_ttmenuinfo_type)));
     (menu_info)->video_mode_count = mode_count;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)video_mode);
     __bbObjRelease((BBObj *)menu_info);
     return _ret;
@@ -1336,9 +1313,6 @@ int32_t _fmenu_showmovie(BBStr * movie_path) {
         _fflip(1);
     }
     _fclosemovie(movie_handle);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(movie_path);
     return _ret;
 }
@@ -1385,8 +1359,6 @@ void _fsavescreenshot(void) {
     t_2 = _ffrontbuffer();
     (void)t_2;
     (void)_fsavebuffer(t_2, __bbStrLoad(&filename));
-    goto L_leave;
-L_leave:;
     __bbStrRelease(filename);
 }
 
@@ -1415,8 +1387,6 @@ void _fchargecreditsimage(void) {
         (credits_image)->bottom_x = __bbReadInt();
         (credits_image)->bottom_y = __bbReadInt();
     }
-    goto L_leave;
-L_leave:;
     __bbStrRelease(image_file);
     __bbObjRelease((BBObj *)credits_image);
 }

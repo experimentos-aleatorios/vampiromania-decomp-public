@@ -82,7 +82,6 @@ void _frungame(int32_t target_fps, int32_t use_tween, int32_t use_update_world, 
             _fflip(1);
         }
     }
-    return;
 }
 
 /* _fgetavgfps @ 0x000fd0 (64 B) */
@@ -123,5 +122,4 @@ int32_t _fendgame(void) {
 void _fsetgamespeed(float game_speed) {
     (void)game_speed;
     (_vg_gameskeleton)->game_speed = game_speed;
-    return;
 }

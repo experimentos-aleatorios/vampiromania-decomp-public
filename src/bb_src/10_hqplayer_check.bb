@@ -5,14 +5,13 @@ Function pleasewait(seconds)
     Local start_ms
     start_ms = MilliSecs()
     While MilliSecs() < ((seconds * 1000) + start_ms)
-        If KeyHit(1) <> 0
+        If KeyHit(1)
             Return 1
         EndIf
-        If KeyHit(57) <> 0
+        If KeyHit(57)
             Return 0
         EndIf
     Wend
-    Return 0
 End Function
 
 ; === _fhqplayer_play @ 0x016590 (6912 B) ===
@@ -27,15 +26,6 @@ Function hqplayer_play(script_file$)
     Local root_dir$
     Local line_str$
     Local cmd$
-    Local cmd_sel$
-    Local origin_x
-    Local origin_y
-    Local bgm_channel
-    Local case_sel
-    Local saved_dir$
-    Local cur_img.hqimage*
-    Local cur_snd.hqsound*
-    Local cur_txt.hqtext*
     file_handle = ReadFile(script_file)
     If file_handle = 0
         glruntimeerror(("Script Not Found: " + script_file))
@@ -49,7 +39,7 @@ Function hqplayer_play(script_file$)
     text_str = ""
     g_hq_exitnow = 0
     root_dir = ""
-    While (((Eof(file_handle) = 0) And (KeyHit(1) = 0)) And (g_hq_exitnow = 0)) <> 0
+    While ((Eof(file_handle) = 0) And (KeyHit(1) = 0)) And (g_hq_exitnow = 0)
         line_str = ReadLine(file_handle)
         If Left(line_str, 1) <> "!"
             If Instr(line_str, "|", 1) = 0
@@ -59,9 +49,11 @@ Function hqplayer_play(script_file$)
             EndIf
             parsestring(line_str, "|")
             cmd = Upper(gparsedstr(0))
-            cmd_sel = cmd
-            Select cmd_sel
+            Select cmd
                 Case "ROOT"
+                    Local origin_x
+                    Local origin_y
+                    Local bgm_channel
                     root_dir = gparsedstr(1)
                 Case "PGFX"
                     gfx_dir = gparsedstr(1)
@@ -85,7 +77,7 @@ Function hqplayer_play(script_file$)
                 Case "WAIT"
                     g_hq_exitnow = pleasewait(Int(gparsedstr(1)))
                 Case "PLAY"
-                    If g_hq_sound <> 0
+                    If g_hq_sound
                         If hqplayer_sound(root_dir, Int(gparsedstr(1)), sound_dir, gparsedstr(2), Int(gparsedstr(3)), Float(gparsedstr(4)), Int(gparsedstr(5))) = 0
                             g_hq_exitnow = pleasewait(Int(gparsedstr(6)))
                         EndIf
@@ -97,10 +89,13 @@ Function hqplayer_play(script_file$)
                 Case "CASE"
                     text_case = Int(gparsedstr(1))
                 Case "TEXT"
-                    If g_hq_subtitle <> 0
-                        case_sel = text_case
-                        Select case_sel
+                    If g_hq_subtitle
+                        Select text_case
                             Case 0
+                                Local saved_dir$
+                                Local cur_img.hqimage
+                                Local cur_snd.hqsound
+                                Local cur_txt.hqtext
                                 text_str = gparsedstr(4)
                             Case 1
                                 text_str = Lower(gparsedstr(4))
@@ -137,10 +132,10 @@ Function hqplayer_play(script_file$)
     For cur_txt = Each hqtext
         Delete cur_txt
     Next
-    If font_handle <> 0
+    If font_handle
         FreeFont(font_handle)
     EndIf
-    If bgm_channel <> 0
+    If bgm_channel
         StopChannel(bgm_channel)
         FreeSound(bgm_channel)
     EndIf
@@ -150,8 +145,8 @@ End Function
 
 ; === _fhqupdate @ 0x018090 (448 B) ===
 Function hqupdate()
-    Local cur_img.hqimage*
-    Local cur_txt.hqtext*
+    Local cur_img.hqimage
+    Local cur_txt.hqtext
     Cls()
     For cur_img = Each hqimage
         DrawBlock(cur_img\image_handle, cur_img\x, cur_img\y, 0)
@@ -160,15 +155,15 @@ Function hqupdate()
         Text(cur_txt\x, cur_txt\y, cur_txt\content, cur_txt\center_x, 0)
     Next
     Flip(1)
-    Return 0
 End Function
 
 ; === _fisspecialcommand @ 0x018250 (320 B) ===
 Function isspecialcommand(cmd_str$)
-    If ((cmd_str = "#") Or (cmd_str = "=")) <> 0
+    If (cmd_str = "#") Or (cmd_str = "=")
         Return 1
+    Else
+        Return 0
     EndIf
-    Return 0
 End Function
 
 ; === _fhqplayer_sound @ 0x018390 (1696 B) ===
@@ -176,10 +171,10 @@ Function hqplayer_sound(root_dir$, sound_id, sound_dir$, filename$, loop_flag, v
     Local handled
     Local full_path$
     Local snd_handle
-    Local cur_snd.hqsound*
+    Local cur_snd.hqsound
     handled = isspecialcommand(filename)
     If handled = 0
-        If Instr(filename, "\", 1) <> 0
+        If Instr(filename, "\", 1)
             full_path = root_dir + filename
         Else
             full_path = (root_dir + sound_dir) + filename
@@ -200,15 +195,15 @@ Function hqplayer_sound(root_dir$, sound_id, sound_dir$, filename$, loop_flag, v
             If filename <> "="
                 FreeSound(cur_snd\sound_handle)
                 cur_snd\sound_handle = snd_handle
-                If loop_flag <> 0
+                If loop_flag
                     LoopSound(cur_snd\sound_handle)
                 EndIf
             EndIf
             cur_snd\channel_handle = PlaySound(cur_snd\sound_handle)
             ChannelVolume(cur_snd\channel_handle, cur_snd\volume)
-            If wait_done <> 0
-                While ChannelPlaying(cur_snd\channel_handle) <> 0
-                    If KeyHit(1) <> 0
+            If wait_done
+                While ChannelPlaying(cur_snd\channel_handle)
+                    If KeyHit(1)
                         g_hq_exitnow = 1
                         Return 1
                     EndIf
@@ -221,15 +216,15 @@ Function hqplayer_sound(root_dir$, sound_id, sound_dir$, filename$, loop_flag, v
         cur_snd = New hqsound
         cur_snd\id = sound_id
         cur_snd\sound_handle = snd_handle
-        If loop_flag <> 0
+        If loop_flag
             LoopSound(cur_snd\sound_handle)
         EndIf
         cur_snd\channel_handle = PlaySound(cur_snd\sound_handle)
         cur_snd\volume = volume
         ChannelVolume(cur_snd\channel_handle, cur_snd\volume)
-        If wait_done <> 0
-            While ChannelPlaying(cur_snd\channel_handle) <> 0
-                If KeyHit(1) <> 0
+        If wait_done
+            While ChannelPlaying(cur_snd\channel_handle)
+                If KeyHit(1)
                     g_hq_exitnow = 1
                     Return 1
                 EndIf
@@ -243,7 +238,7 @@ End Function
 Function hqplayer_image(root_dir$, image_id, x, y, gfx_dir$, filename$)
     Local handled
     Local img_handle
-    Local cur_img.hqimage*
+    Local cur_img.hqimage
     handled = isspecialcommand(filename)
     If handled = 0
         img_handle = LoadImage(((root_dir + gfx_dir) + filename))
@@ -276,13 +271,12 @@ Function hqplayer_image(root_dir$, image_id, x, y, gfx_dir$, filename$)
         cur_img\x = x
         cur_img\y = y
     EndIf
-    Return 0
 End Function
 
 ; === _fhqplayer_text @ 0x018ee0 (912 B) ===
 Function hqplayer_text(text_id, x, y, content$, center_x)
     Local handled
-    Local cur_txt.hqtext*
+    Local cur_txt.hqtext
     handled = isspecialcommand(content)
     For cur_txt = Each hqtext
         If cur_txt\id = text_id
@@ -295,7 +289,7 @@ Function hqplayer_text(text_id, x, y, content$, center_x)
                 cur_txt\content = content
             EndIf
             cur_txt\center_x = center_x
-            If center_x <> 0
+            If center_x
                 cur_txt\x = (GraphicsWidth() Sar 1) - ((GraphicsWidth() - g_hq_width) Sar 1)
             Else
                 cur_txt\x = x
@@ -309,14 +303,13 @@ Function hqplayer_text(text_id, x, y, content$, center_x)
         cur_txt\id = text_id
         cur_txt\content = content
         cur_txt\center_x = center_x
-        If center_x <> 0
+        If center_x
             cur_txt\x = (GraphicsWidth() Sar 1) - ((GraphicsWidth() - g_hq_width) Sar 1)
         Else
             cur_txt\x = x
         EndIf
         cur_txt\y = y
     EndIf
-    Return 0
 End Function
 
 ; === _ffilesize_checklist @ 0x019270 (848 B) ===
@@ -328,13 +321,13 @@ Function filesize_checklist(base_dir$)
             base_dir = base_dir + "\"
         EndIf
     EndIf
-    Restore BB_DATA_FILESIZE_CHECKLIST
+    Restore stored_filesize_list
     Repeat
-        rel_path = ReadStrData$()
+        Read rel_path
         If Lower(rel_path) = "#end#"
             Return 1
         EndIf
-        expected_hex = ReadStrData$()
+        Read expected_hex
         If expected_hex <> Hex(FileSize((base_dir + rel_path)))
             Return 0
         EndIf

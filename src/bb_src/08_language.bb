@@ -5,7 +5,8 @@ Function loadlanguagefile(filename$)
     Local line_str$
     Local eq_pos#
     Local phrase_count#
-    Local cur_phrase.phrase*
+    Local cur_phrase.phrase
+    phrase_count = 0.0
     glangfile = 0
     glangfile = ReadFile(filename)
     For cur_phrase = Each phrase
@@ -16,7 +17,7 @@ Function loadlanguagefile(filename$)
         line_str = ""
         eq_pos = 0.0
         line_str = ReadLine(glangfile)
-        If ((line_str <> "") And (Left(line_str, 1) <> ";")) <> 0
+        If (line_str <> "") And (Left(line_str, 1) <> ";")
             eq_pos = Float(Instr(line_str, "=", 1))
             If eq_pos <> 0.0
                 cur_phrase = New phrase
@@ -28,7 +29,6 @@ Function loadlanguagefile(filename$)
         EndIf
     Wend
     CloseFile(glangfile)
-    Return 0
 End Function
 
 ; === _floadlanguagedescription @ 0x014020 (288 B) ===
@@ -50,7 +50,8 @@ Function msg$(key$)
     Local target_idx#
     Local found_flag
     Local unset_false
-    Local cur_phrase.phrase*
+    Local cur_phrase.phrase
+    match_pos = 0.0
     Repeat
         found_flag = unset_false
         match_pos = Float(Instr(glangindex, Lower(key), Int((match_pos + 1.0))))

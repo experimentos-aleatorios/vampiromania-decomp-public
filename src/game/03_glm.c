@@ -44,7 +44,6 @@ void _fflexupdate(int32_t mesh) {
         vz = _ftformedz();
         _fvertexcoords(surf, vert_idx, vx, vy, vz);
     }
-    return;
 }
 
 /* _fcreateflexface @ 0x001c50 (736 B) */
@@ -56,9 +55,9 @@ int32_t _fcreateflexface(int32_t segments, int32_t double_sided, int32_t parent)
     (void)mesh;
     int32_t surf = 0;
     (void)surf;
-    int32_t start_x = 0;
+    float start_x = 0.0f;
     (void)start_x;
-    int32_t start_z = 0;
+    float start_z = 0.0f;
     (void)start_z;
     float cell_size = 0.0f;
     (void)cell_size;
@@ -84,12 +83,12 @@ int32_t _fcreateflexface(int32_t segments, int32_t double_sided, int32_t parent)
     (void)v3;
     mesh = _fcreatemesh(parent);
     surf = _fcreatesurface(mesh, 0);
-    start_x = -1090519040;
+    start_x = -0.5f;
     start_z = start_x;
     cell_size = 1.0f / (float)(segments);
-    pos_z = bb_i2f_bits(start_z);
+    pos_z = start_z;
     for (row = 0; row <= segments; row = row + 1) {
-        pos_x = bb_i2f_bits(start_x);
+        pos_x = start_x;
         tex_v = (float)(row) / (float)(segments);
         for (col = 0; col <= segments; col = col + 1) {
             tex_u = (float)(col) / (float)(segments);

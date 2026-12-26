@@ -19,7 +19,6 @@ void _fsetupbbox(int32_t parent, float x, float y, float z, float width, float h
     _vg_bboxsy = height;
     _vg_bboxsz = depth;
     _ffitmesh(_vg_bboxent, _vg_bboxx, _vg_bboxy, _vg_bboxz, _vg_bboxsx, _vg_bboxsy, _vg_bboxsz, 0);
-    return;
 }
 
 /* _fupdatebbox @ 0x01ea10 (1216 B) */
@@ -27,38 +26,38 @@ void _fupdatebbox(void) {
     if (_vg_bboxent != 0) {
         if (_fkeydown(54) != 0) {
             if (_fkeydown(38) != 0) {
-                _vg_bboxsx = (0.1f * _vg_fdeltatime) + _vg_bboxsx;
+                _vg_bboxsx = _vg_bboxsx + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(36) != 0) {
                 _vg_bboxsx = _vg_bboxsx - (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(23) != 0) {
-                _vg_bboxsy = (0.1f * _vg_fdeltatime) + _vg_bboxsy;
+                _vg_bboxsy = _vg_bboxsy + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(37) != 0) {
                 _vg_bboxsy = _vg_bboxsy - (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(24) != 0) {
-                _vg_bboxsz = (0.1f * _vg_fdeltatime) + _vg_bboxsz;
+                _vg_bboxsz = _vg_bboxsz + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(22) != 0) {
                 _vg_bboxsz = _vg_bboxsz - (0.1f * _vg_fdeltatime);
             }
         } else {
             if (_fkeydown(38) != 0) {
-                _vg_bboxx = (0.1f * _vg_fdeltatime) + _vg_bboxx;
+                _vg_bboxx = _vg_bboxx + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(36) != 0) {
                 _vg_bboxx = _vg_bboxx - (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(23) != 0) {
-                _vg_bboxy = (0.1f * _vg_fdeltatime) + _vg_bboxy;
+                _vg_bboxy = _vg_bboxy + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(37) != 0) {
                 _vg_bboxy = _vg_bboxy - (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(24) != 0) {
-                _vg_bboxz = (0.1f * _vg_fdeltatime) + _vg_bboxz;
+                _vg_bboxz = _vg_bboxz + (0.1f * _vg_fdeltatime);
             }
             if (_fkeydown(22) != 0) {
                 _vg_bboxz = _vg_bboxz - (0.1f * _vg_fdeltatime);
@@ -67,7 +66,6 @@ void _fupdatebbox(void) {
         _ffitmesh(_vg_bboxent, _vg_bboxx, _vg_bboxy, _vg_bboxz, _vg_bboxsx, _vg_bboxsy, _vg_bboxsz, 0);
         _fentitybox(_fgetparent(_vg_bboxent), _vg_bboxx, _vg_bboxy, _vg_bboxz, _vg_bboxsx, _vg_bboxsy, _vg_bboxsz);
     }
-    return;
 }
 
 /* _fdisplaybbox @ 0x01eed0 (864 B) */
@@ -81,8 +79,6 @@ void _fdisplaybbox(void) {
             _fdebuglog(__bbStrLoad(&bbox_str));
         }
     }
-    goto L_leave;
-L_leave:;
     __bbStrRelease(bbox_str);
 }
 
@@ -108,10 +104,11 @@ struct _tmapsound * _faddmapsound(BBStr * filename, int32_t is_3d) {
         (msnd)->ref_count = 1;
         _ret = msnd;
         goto L_leave;
+    } else {
+        (msnd)->ref_count = ref_count + 1;
+        _ret = msnd;
+        goto L_leave;
     }
-    (msnd)->ref_count = ref_count + 1;
-    _ret = msnd;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(filename);
     __bbObjRelease((BBObj *)msnd);
@@ -126,8 +123,9 @@ int32_t _fplaymapsound(struct _tmapsound * msnd, int32_t entity, float volume) {
     if (__bbObjCompare((BBObj *)(msnd), NULL) != 0) {
         if (((entity != 0) & (msnd)->is_3d) != 0) {
             return _fplaygsound((msnd)->sound_handle, entity, 0.0f, volume, 0.0f, 0);
+        } else {
+            return _fplaygsound((msnd)->sound_handle, 0, 0.0f, volume, 0.0f, 0);
         }
-        return _fplaygsound((msnd)->sound_handle, 0, 0.0f, volume, 0.0f, 0);
     }
     return 0;
 }
@@ -162,9 +160,6 @@ int32_t _fclearmapssounds(void) {
         (void)_ffreegsound((msnd)->sound_handle);
         __bbObjDelete((BBObj *)(msnd));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)msnd);
     return _ret;
 }

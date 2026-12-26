@@ -1,5 +1,8 @@
 # Build outputs & extracted game data (never commit original game files)
+/build/*.1111
+/build/*.asm
 /build/out/
+/blitzcc_2002/blitzcc_2002
 /game/
 /sdk/
 *.iso

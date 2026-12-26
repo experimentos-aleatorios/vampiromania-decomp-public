@@ -14,25 +14,22 @@ Function savegame_initialize(save_path$, filename$)
     g_savegamepath = save_path
     g_savegamefilename = filename
     savegame_read()
-    Return 0
 End Function
 
 ; === _fsavegame_finalize @ 0x0542b0 (272 B) ===
 Function savegame_finalize()
-    Local slot.tsavegame*
+    Local slot.tsavegame
     For slot = Each tsavegame
         Delete slot
     Next
     g_savegamepath = ""
     g_savegamefilename = ""
-    Return 0
 End Function
 
 ; === _fsavegame_create @ 0x0543c0 (448 B) ===
 Function savegame_create()
     Local start_time
     Local path_type
-    Local select_path_type
     start_time = MilliSecs()
     path_type = -1
     Repeat
@@ -40,8 +37,7 @@ Function savegame_create()
             Return 0
         EndIf
         path_type = FileType(g_savegamepath)
-        select_path_type = path_type
-        Select select_path_type
+        Select path_type
             Case 0
                 CreateDir(g_savegamepath)
             Case 1
@@ -66,7 +62,6 @@ Function savegame_flush()
         WriteString(file_handle, inv_str(checksum))
     Next
     CloseFile(file_handle)
-    Return
 End Function
 
 ; === _fsavegame_write @ 0x0547e0 (64 B) ===
@@ -75,7 +70,6 @@ Function savegame_write()
         Return 0
     EndIf
     savegame_flush()
-    Return 0
 End Function
 
 ; === _fsavegame_read @ 0x054820 (752 B) ===
@@ -96,9 +90,10 @@ Function savegame_read()
             CloseFile(file_handle)
             savegame_write()
             Return 0
+        Else
+            g_savegame\level = level
+            g_savegame\game_time_ms = game_time_ms
         EndIf
-        g_savegame\level = level
-        g_savegame\game_time_ms = game_time_ms
     Next
     CloseFile(file_handle)
     Return 1
@@ -115,7 +110,6 @@ Function savegame_getslot(slot_num)
         EndIf
         cur_slot = cur_slot + 1
     Next
-    Return 0
 End Function
 
 ; === _fsavegame_putslot @ 0x054bb0 (192 B) ===
@@ -131,7 +125,6 @@ Function savegame_putslot(slot_num, level, game_time_ms)
         EndIf
         cur_slot = cur_slot + 1
     Next
-    Return 0
 End Function
 
 ; === _fsavegame_getmemoryslot @ 0x054c70 (144 B) ===
@@ -144,7 +137,6 @@ Function savegame_getmemoryslot(slot_num)
         EndIf
         cur_slot = cur_slot + 1
     Next
-    Return 0
 End Function
 
 ; === _fsavegame_getlevelname @ 0x054d00 (288 B) ===
@@ -192,9 +184,7 @@ Function md5$(message$)
     Local cc
     Local dd
     block_count = ((Len(message) + 8) Shr 6) + 1
-    ; __bbUndimArray(md5_x)
-    ; Dim md5_x(((block_count Shl 4) - 1))
-    ; __bbDimArray(md5_x)
+    Dim md5_x((block_count Shl 4) - 1)
     For i = 0 To (block_count Shl 4) - 1
         md5_x(i) = 0
     Next
@@ -281,10 +271,7 @@ Function md5$(message$)
         c = c + cc
         d = d + dd
     Next
-    t_72 = wordtohex(a)
-    t_74 = t_72 + wordtohex(b)
-    t_76 = t_74 + wordtohex(c)
-    Return Lower((t_76 + wordtohex(d)))
+    Return Lower(((wordtohex(a) + wordtohex(b)) + wordtohex(c) + wordtohex(d)))
 End Function
 
 ; === _fmd5_f @ 0x056f10 (64 B) ===
@@ -345,10 +332,9 @@ Function wordtohex$(word_val)
     Local byte_idx
     Local byte_val
     Local hex_str$
-    While byte_idx <= 3
+    For byte_idx = 0 To 3
         byte_val = (word_val Shr (byte_idx Shl 3)) And 255
         hex_str = hex_str + Right(("0" + Hex(byte_val)), 2)
-        byte_idx = byte_idx + 1
-    Wend
+    Next
     Return hex_str
 End Function

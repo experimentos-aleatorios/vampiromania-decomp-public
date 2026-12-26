@@ -10,7 +10,6 @@ void _fsetupcamera(void) {
     _vg_fcamdist = 2.0f;
     _vg_bdirtyangle = 0;
     _vg_bcancenter = 0;
-    return;
 }
 
 /* _ffreecamera @ 0x061be0 (80 B) */
@@ -19,7 +18,6 @@ void _ffreecamera(void) {
         _ffreeentity(_vg_camtarget);
         _vg_camtarget = 0;
     }
-    return;
 }
 
 /* _fsetupcollisions @ 0x061c30 (688 B) */
@@ -230,8 +228,6 @@ int32_t _floadresources(void) {
     (_vg_res)->end_level_sound = _floadgsound(__bbStrConst("sfx\\shared\\endlevel.wav"), 0, 1);
     (_vg_res)->walk_run_sound = _floadgsound(__bbStrConst("sfx\\shared\\walk_run.wav"), 1, 1);
     (void)_floopgsound((_vg_res)->walk_run_sound);
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(prev_dir);
     return _ret;
@@ -307,7 +303,6 @@ void _ffreeresources(void) {
         __bbObjDelete((BBObj *)(_vg_res));
         __bbObjStore(&_vg_res, NULL);
     }
-    return;
 }
 
 /* _ffreemapresources @ 0x064c10 (1952 B) */
@@ -395,7 +390,6 @@ void _ffreemapresources(void) {
         _ffreetexture((_vg_res)->homing_bat_texture);
         (_vg_res)->homing_bat_texture = 0;
     }
-    return;
 }
 
 /* _fgetspitplantmesh @ 0x0653b0 (1152 B) */
@@ -642,9 +636,6 @@ int32_t _fspawneffect(float x, float y, float z) {
     (void)_femittersetglobalspeed(emitter, 0.0f, 3.5f, 0.0f);
     (void)_femittersetvelocity(emitter, 0.0f, 0.0f, 0.0f);
     (void)_femitterplay(emitter, 0.5f, 0);
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)emitter);
     __bbObjRelease((BBObj *)particle_def);
     return _ret;

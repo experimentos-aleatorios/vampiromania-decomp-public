@@ -10,6 +10,7 @@ int32_t _fmakeguid8(void) {
     (void)candidate_id;
     struct _tguid8 * cur_guid = NULL;
     (void)cur_guid;
+    wrapped = 0;
     while (1) {
         _vcurguid8 = _vcurguid8 + 1;
         if (_vcurguid8 > 255) {
@@ -50,8 +51,6 @@ void _freleaseguid8(int32_t guid_id) {
             break;
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_guid);
 }
 
@@ -74,9 +73,6 @@ int32_t _fpositionentityut(int32_t entity, float x, float y, float z, int32_t is
     (ut_cmd)->param_2 = y;
     (ut_cmd)->param_3 = z;
     (ut_cmd)->is_global = is_global;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
     return _ret;
 }
@@ -99,8 +95,6 @@ void _ftranslateentityut(int32_t entity, float dx, float dy, float dz, int32_t i
     (ut_cmd)->param_2 = dy;
     (ut_cmd)->param_3 = dz;
     (ut_cmd)->is_global = is_global;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
 }
 
@@ -125,9 +119,6 @@ int32_t _frotateentityut(int32_t entity, float pitch, float yaw, float roll, int
     (ut_cmd)->param_2 = yaw;
     (ut_cmd)->param_3 = roll;
     (ut_cmd)->is_global = is_global;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
     return _ret;
 }
@@ -150,8 +141,6 @@ void _fscaleentityut(int32_t entity, float sx, float sy, float sz, int32_t is_gl
     (ut_cmd)->param_2 = sy;
     (ut_cmd)->param_3 = sz;
     (ut_cmd)->is_global = is_global;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
 }
 
@@ -168,9 +157,6 @@ int32_t _fentityalphaut(int32_t entity, float alpha, int32_t delay_frames) {
     (ut_cmd)->delay_frames = delay_frames;
     (ut_cmd)->entity = entity;
     (ut_cmd)->param_1 = alpha;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
     return _ret;
 }
@@ -185,8 +171,6 @@ void _fshowentityut(int32_t entity, int32_t delay_frames) {
     (ut_cmd)->command = 6;
     (ut_cmd)->delay_frames = delay_frames;
     (ut_cmd)->entity = entity;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
 }
 
@@ -201,9 +185,6 @@ int32_t _fhideentityut(int32_t entity, int32_t delay_frames) {
     (ut_cmd)->command = 7;
     (ut_cmd)->delay_frames = delay_frames;
     (ut_cmd)->entity = entity;
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
     return _ret;
 }
@@ -213,35 +194,29 @@ int32_t _fprocessuntweened(void) {
     int32_t _ret = 0;
     struct _tuntweenparams * ut_cmd = NULL;
     (void)ut_cmd;
-    int32_t cmd_sel = 0;
-    (void)cmd_sel;
     int32_t cmd_rotate = 0;
     (void)cmd_rotate;
     for (int32_t _each_1 = __bbObjEachFirst(&ut_cmd, &_tuntweenparams_type); _each_1; _each_1 = __bbObjEachNext(&ut_cmd)) {
         (ut_cmd)->delay_frames = (ut_cmd)->delay_frames - 1;
         if ((ut_cmd)->delay_frames == 0) {
-            cmd_sel = (ut_cmd)->command;
-            if (cmd_sel == 1) {
+            if ((ut_cmd)->command == 1) {
                 _fpositionentity((ut_cmd)->entity, (ut_cmd)->param_1, (ut_cmd)->param_2, (ut_cmd)->param_3, (ut_cmd)->is_global);
-            } else if (cmd_sel == 2) {
+            } else if ((ut_cmd)->command == 2) {
                 _ftranslateentity((ut_cmd)->entity, (ut_cmd)->param_1, (ut_cmd)->param_2, (ut_cmd)->param_3, (ut_cmd)->is_global);
-            } else if (cmd_sel == cmd_rotate) {
+            } else if ((ut_cmd)->command == cmd_rotate) {
                 _frotateentity((ut_cmd)->entity, (ut_cmd)->param_1, (ut_cmd)->param_2, (ut_cmd)->param_3, (ut_cmd)->is_global);
-            } else if (cmd_sel == 4) {
+            } else if ((ut_cmd)->command == 4) {
                 _frotateentity((ut_cmd)->entity, (ut_cmd)->param_1, (ut_cmd)->param_2, (ut_cmd)->param_3, (ut_cmd)->is_global);
-            } else if (cmd_sel == 5) {
+            } else if ((ut_cmd)->command == 5) {
                 _fentityalpha((ut_cmd)->entity, (ut_cmd)->param_1);
-            } else if (cmd_sel == 6) {
+            } else if ((ut_cmd)->command == 6) {
                 _fshowentity((ut_cmd)->entity);
-            } else if (cmd_sel == 7) {
+            } else if ((ut_cmd)->command == 7) {
                 _fhideentity((ut_cmd)->entity);
             }
             __bbObjDelete((BBObj *)(ut_cmd));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
     return _ret;
 }
@@ -275,8 +250,6 @@ void _fremoveentuntween(int32_t entity) {
             __bbObjDelete((BBObj *)(ut_cmd));
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
 }
 
@@ -287,8 +260,6 @@ void _fclearuntweened(void) {
     for (int32_t _each_1 = __bbObjEachFirst(&ut_cmd, &_tuntweenparams_type); _each_1; _each_1 = __bbObjEachNext(&ut_cmd)) {
         __bbObjDelete((BBObj *)(ut_cmd));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)ut_cmd);
 }
 
@@ -308,9 +279,6 @@ int32_t _fchildname(int32_t entity, BBStr * prefix, int32_t node_idx) {
     for (child_idx = 1; child_idx <= child_count; child_idx = child_idx + 1) {
         (void)_fchildname(_fgetchild(entity, child_idx), __bbStrConcat(__bbStrLoad(&prefix), __bbStrConst("\\")), child_idx);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(prefix);
     return _ret;
 }

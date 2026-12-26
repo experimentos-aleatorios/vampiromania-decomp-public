@@ -9,16 +9,14 @@ Function setupcamera()
     g_fcamdist = 2.0
     g_bdirtyangle = 0
     g_bcancenter = 0
-    Return
 End Function
 
 ; === _ffreecamera @ 0x061be0 (80 B) ===
 Function freecamera()
-    If g_camtarget <> 0
+    If g_camtarget
         FreeEntity(g_camtarget)
         g_camtarget = 0
     EndIf
-    Return
 End Function
 
 ; === _fsetupcollisions @ 0x061c30 (688 B) ===
@@ -42,7 +40,6 @@ Function setupcollisions()
     Collisions(9, 8, 3, 1)
     Collisions(9, 9, 1, 2)
     Collisions(11, 4, 2, 1)
-    Return 0
 End Function
 
 ; === _floadresources @ 0x061ee0 (9712 B) ===
@@ -70,20 +67,20 @@ Function loadresources()
     EntityRadius(g_res\petru_mesh, 0.5)
     EntityBox(g_res\petru_mesh, -0.15666699, -0.39333299, -0.123333, 0.2, 0.91666597, 0.2)
     HideEntity(g_res\petru_mesh)
-    g_res\petru_pain_sounds(0) = loadgsound("sfx\petru\pain1.wav", 1, 1)
-    g_res\petru_pain_sounds(1) = loadgsound("sfx\petru\pain2.wav", 1, 1)
-    g_res\petru_pain_sounds(2) = loadgsound("sfx\petru\pain3.wav", 1, 1)
+    g_res\petru_pain_sounds[0] = loadgsound("sfx\petru\pain1.wav", 1, 1)
+    g_res\petru_pain_sounds[1] = loadgsound("sfx\petru\pain2.wav", 1, 1)
+    g_res\petru_pain_sounds[2] = loadgsound("sfx\petru\pain3.wav", 1, 1)
     g_res\petru_dead_sound = loadgsound("sfx\petru\dead.wav", 1, 1)
     g_res\petru_breath_sound = loadgsound("sfx\petru\breath.wav", 1, 1)
-    g_res\petru_jump_up_sounds(0) = loadgsound("sfx\petru\jumpshortup.wav", 1, 1)
-    g_res\petru_jump_up_sounds(1) = loadgsound("sfx\petru\jumpnormalup.wav", 1, 1)
-    g_res\petru_jump_up_sounds(2) = loadgsound("sfx\petru\jumplongup.wav", 1, 1)
-    g_res\petru_jump_down_sounds(0) = loadgsound("sfx\petru\jumpnormaldown.wav", 1, 1)
-    g_res\petru_jump_down_sounds(1) = loadgsound("sfx\petru\jumpshortdown.wav", 1, 1)
-    g_res\petru_jump_down_sounds(2) = loadgsound("sfx\petru\jumplongdown.wav", 1, 1)
-    g_res\petru_respawn_sounds(0) = loadgsound("sfx\petru\respawn1.wav", 1, 1)
-    g_res\petru_respawn_sounds(1) = loadgsound("sfx\petru\respawn2.wav", 1, 1)
-    g_res\petru_respawn_sounds(2) = loadgsound("sfx\petru\respawn3.wav", 1, 1)
+    g_res\petru_jump_up_sounds[0] = loadgsound("sfx\petru\jumpshortup.wav", 1, 1)
+    g_res\petru_jump_up_sounds[1] = loadgsound("sfx\petru\jumpnormalup.wav", 1, 1)
+    g_res\petru_jump_up_sounds[2] = loadgsound("sfx\petru\jumplongup.wav", 1, 1)
+    g_res\petru_jump_down_sounds[0] = loadgsound("sfx\petru\jumpnormaldown.wav", 1, 1)
+    g_res\petru_jump_down_sounds[1] = loadgsound("sfx\petru\jumpshortdown.wav", 1, 1)
+    g_res\petru_jump_down_sounds[2] = loadgsound("sfx\petru\jumplongdown.wav", 1, 1)
+    g_res\petru_respawn_sounds[0] = loadgsound("sfx\petru\respawn1.wav", 1, 1)
+    g_res\petru_respawn_sounds[1] = loadgsound("sfx\petru\respawn2.wav", 1, 1)
+    g_res\petru_respawn_sounds[2] = loadgsound("sfx\petru\respawn3.wav", 1, 1)
     g_res\petru_crossbow_mesh = LoadMesh("gfx\avatars\crossbow.b3d", 0)
     EntityShininess(g_res\petru_crossbow_mesh, 0.60000002)
     NameEntity(g_res\petru_crossbow_mesh, "weapon")
@@ -114,20 +111,20 @@ Function loadresources()
     EntityBox(g_res\ecaterina_mesh, -0.16, -0.64999998, -0.2, 0.30000001, 1.42, 0.30000001)
     UpdateNormals(g_res\ecaterina_mesh)
     HideEntity(g_res\ecaterina_mesh)
-    g_res\ecaterina_pain_sounds(0) = loadgsound("sfx\ecaterina\pain1.wav", 1, 1)
-    g_res\ecaterina_pain_sounds(1) = loadgsound("sfx\ecaterina\pain2.wav", 1, 1)
-    g_res\ecaterina_pain_sounds(2) = loadgsound("sfx\ecaterina\pain3.wav", 1, 1)
+    g_res\ecaterina_pain_sounds[0] = loadgsound("sfx\ecaterina\pain1.wav", 1, 1)
+    g_res\ecaterina_pain_sounds[1] = loadgsound("sfx\ecaterina\pain2.wav", 1, 1)
+    g_res\ecaterina_pain_sounds[2] = loadgsound("sfx\ecaterina\pain3.wav", 1, 1)
     g_res\ecaterina_dead_sound = loadgsound("sfx\ecaterina\dead.wav", 1, 1)
     g_res\ecaterina_breath_sound = loadgsound("sfx\ecaterina\breath.wav", 1, 1)
-    g_res\ecaterina_jump_up_sounds(0) = loadgsound("sfx\ecaterina\jumpshortup.wav", 1, 1)
-    g_res\ecaterina_jump_up_sounds(1) = loadgsound("sfx\ecaterina\jumpnormalup.wav", 1, 1)
-    g_res\ecaterina_jump_up_sounds(2) = loadgsound("sfx\ecaterina\jumplongup.wav", 1, 1)
-    g_res\ecaterina_jump_down_sounds(0) = loadgsound("sfx\ecaterina\jumpshortdown.wav", 1, 1)
-    g_res\ecaterina_jump_down_sounds(1) = loadgsound("sfx\ecaterina\jumpnormaldown.wav", 1, 1)
-    g_res\ecaterina_jump_down_sounds(2) = loadgsound("sfx\ecaterina\jumplongdown.wav", 1, 1)
-    g_res\ecaterina_respawn_sounds(0) = loadgsound("sfx\ecaterina\respawn1.wav", 1, 1)
-    g_res\ecaterina_respawn_sounds(1) = loadgsound("sfx\ecaterina\respawn2.wav", 1, 1)
-    g_res\ecaterina_respawn_sounds(2) = loadgsound("sfx\ecaterina\respawn3.wav", 1, 1)
+    g_res\ecaterina_jump_up_sounds[0] = loadgsound("sfx\ecaterina\jumpshortup.wav", 1, 1)
+    g_res\ecaterina_jump_up_sounds[1] = loadgsound("sfx\ecaterina\jumpnormalup.wav", 1, 1)
+    g_res\ecaterina_jump_up_sounds[2] = loadgsound("sfx\ecaterina\jumplongup.wav", 1, 1)
+    g_res\ecaterina_jump_down_sounds[0] = loadgsound("sfx\ecaterina\jumpshortdown.wav", 1, 1)
+    g_res\ecaterina_jump_down_sounds[1] = loadgsound("sfx\ecaterina\jumpnormaldown.wav", 1, 1)
+    g_res\ecaterina_jump_down_sounds[2] = loadgsound("sfx\ecaterina\jumplongdown.wav", 1, 1)
+    g_res\ecaterina_respawn_sounds[0] = loadgsound("sfx\ecaterina\respawn1.wav", 1, 1)
+    g_res\ecaterina_respawn_sounds[1] = loadgsound("sfx\ecaterina\respawn2.wav", 1, 1)
+    g_res\ecaterina_respawn_sounds[2] = loadgsound("sfx\ecaterina\respawn3.wav", 1, 1)
     g_res\mana_sprite = LoadSprite("gfx\mana.png", 1, 0)
     EntityFX(g_res\mana_sprite, 9)
     EntityBlend(g_res\mana_sprite, 3)
@@ -164,20 +161,20 @@ Function loadresources()
     EntityRadius(g_res\teodor_mesh, 0.85000002)
     EntityBox(g_res\teodor_mesh, -0.338833, -0.64999998, -0.44999999, 0.44549999, 1.1833301, 0.55000001)
     HideEntity(g_res\teodor_mesh)
-    g_res\teodor_pain_sounds(0) = loadgsound("sfx\teodor\pain1.wav", 1, 1)
-    g_res\teodor_pain_sounds(1) = loadgsound("sfx\teodor\pain2.wav", 1, 1)
-    g_res\teodor_pain_sounds(2) = loadgsound("sfx\teodor\pain3.wav", 1, 1)
+    g_res\teodor_pain_sounds[0] = loadgsound("sfx\teodor\pain1.wav", 1, 1)
+    g_res\teodor_pain_sounds[1] = loadgsound("sfx\teodor\pain2.wav", 1, 1)
+    g_res\teodor_pain_sounds[2] = loadgsound("sfx\teodor\pain3.wav", 1, 1)
     g_res\teodor_dead_sound = loadgsound("sfx\teodor\dead.wav", 1, 1)
     g_res\teodor_breath_sound = loadgsound("sfx\teodor\breath.wav", 1, 1)
-    g_res\teodor_jump_up_sounds(0) = loadgsound("sfx\teodor\jumpshortup.wav", 1, 1)
-    g_res\teodor_jump_up_sounds(1) = loadgsound("sfx\teodor\jumpnormalup.wav", 1, 1)
-    g_res\teodor_jump_up_sounds(2) = loadgsound("sfx\teodor\jumplongup.wav", 1, 1)
-    g_res\teodor_jump_down_sounds(0) = loadgsound("sfx\teodor\jumpshortdown.wav", 1, 1)
-    g_res\teodor_jump_down_sounds(1) = loadgsound("sfx\teodor\jumpnormaldown.wav", 1, 1)
-    g_res\teodor_jump_down_sounds(2) = loadgsound("sfx\teodor\jumplongdown.wav", 1, 1)
-    g_res\teodor_respawn_sounds(0) = loadgsound("sfx\teodor\respawn1.wav", 1, 1)
-    g_res\teodor_respawn_sounds(1) = loadgsound("sfx\teodor\respawn2.wav", 1, 1)
-    g_res\teodor_respawn_sounds(2) = loadgsound("sfx\teodor\respawn3.wav", 1, 1)
+    g_res\teodor_jump_up_sounds[0] = loadgsound("sfx\teodor\jumpshortup.wav", 1, 1)
+    g_res\teodor_jump_up_sounds[1] = loadgsound("sfx\teodor\jumpnormalup.wav", 1, 1)
+    g_res\teodor_jump_up_sounds[2] = loadgsound("sfx\teodor\jumplongup.wav", 1, 1)
+    g_res\teodor_jump_down_sounds[0] = loadgsound("sfx\teodor\jumpshortdown.wav", 1, 1)
+    g_res\teodor_jump_down_sounds[1] = loadgsound("sfx\teodor\jumpnormaldown.wav", 1, 1)
+    g_res\teodor_jump_down_sounds[2] = loadgsound("sfx\teodor\jumplongdown.wav", 1, 1)
+    g_res\teodor_respawn_sounds[0] = loadgsound("sfx\teodor\respawn1.wav", 1, 1)
+    g_res\teodor_respawn_sounds[1] = loadgsound("sfx\teodor\respawn2.wav", 1, 1)
+    g_res\teodor_respawn_sounds[2] = loadgsound("sfx\teodor\respawn3.wav", 1, 1)
     g_res\teodor_shield_up_sound = loadgsound("sfx\teodor\ShieldUp.wav", 1, 1)
     g_res\teodor_shield_mesh = LoadMesh("gfx\avatars\shield.b3d", 0)
     EntityShininess(g_res\teodor_shield_mesh, 0.60000002)
@@ -223,45 +220,44 @@ Function loadresources()
     g_res\end_level_sound = loadgsound("sfx\shared\endlevel.wav", 0, 1)
     g_res\walk_run_sound = loadgsound("sfx\shared\walk_run.wav", 1, 1)
     loopgsound(g_res\walk_run_sound)
-    Return 0
 End Function
 
 ; === _ffreeresources @ 0x0644d0 (1856 B) ===
 Function freeresources()
     If g_res <> Null
         FreeEntity(g_res\petru_mesh)
-        freegsound(g_res\petru_pain_sounds(0))
-        freegsound(g_res\petru_pain_sounds(1))
-        freegsound(g_res\petru_pain_sounds(2))
+        freegsound(g_res\petru_pain_sounds[0])
+        freegsound(g_res\petru_pain_sounds[1])
+        freegsound(g_res\petru_pain_sounds[2])
         freegsound(g_res\petru_dead_sound)
         freegsound(g_res\petru_breath_sound)
-        freegsound(g_res\petru_jump_up_sounds(0))
-        freegsound(g_res\petru_jump_up_sounds(1))
-        freegsound(g_res\petru_jump_up_sounds(2))
-        freegsound(g_res\petru_jump_down_sounds(0))
-        freegsound(g_res\petru_jump_down_sounds(1))
-        freegsound(g_res\petru_jump_down_sounds(2))
-        freegsound(g_res\petru_respawn_sounds(0))
-        freegsound(g_res\petru_respawn_sounds(1))
-        freegsound(g_res\petru_respawn_sounds(2))
+        freegsound(g_res\petru_jump_up_sounds[0])
+        freegsound(g_res\petru_jump_up_sounds[1])
+        freegsound(g_res\petru_jump_up_sounds[2])
+        freegsound(g_res\petru_jump_down_sounds[0])
+        freegsound(g_res\petru_jump_down_sounds[1])
+        freegsound(g_res\petru_jump_down_sounds[2])
+        freegsound(g_res\petru_respawn_sounds[0])
+        freegsound(g_res\petru_respawn_sounds[1])
+        freegsound(g_res\petru_respawn_sounds[2])
         FreeEntity(g_res\petru_crossbow_mesh)
         FreeEntity(g_res\firebolt_mesh)
         freegsound(g_res\petru_fire_sound)
         FreeEntity(g_res\ecaterina_mesh)
-        freegsound(g_res\ecaterina_pain_sounds(0))
-        freegsound(g_res\ecaterina_pain_sounds(1))
-        freegsound(g_res\ecaterina_pain_sounds(2))
+        freegsound(g_res\ecaterina_pain_sounds[0])
+        freegsound(g_res\ecaterina_pain_sounds[1])
+        freegsound(g_res\ecaterina_pain_sounds[2])
         freegsound(g_res\ecaterina_dead_sound)
         freegsound(g_res\ecaterina_breath_sound)
-        freegsound(g_res\ecaterina_jump_up_sounds(0))
-        freegsound(g_res\ecaterina_jump_up_sounds(1))
-        freegsound(g_res\ecaterina_jump_up_sounds(2))
-        freegsound(g_res\ecaterina_jump_down_sounds(0))
-        freegsound(g_res\ecaterina_jump_down_sounds(1))
-        freegsound(g_res\ecaterina_jump_down_sounds(2))
-        freegsound(g_res\ecaterina_respawn_sounds(0))
-        freegsound(g_res\ecaterina_respawn_sounds(1))
-        freegsound(g_res\ecaterina_respawn_sounds(2))
+        freegsound(g_res\ecaterina_jump_up_sounds[0])
+        freegsound(g_res\ecaterina_jump_up_sounds[1])
+        freegsound(g_res\ecaterina_jump_up_sounds[2])
+        freegsound(g_res\ecaterina_jump_down_sounds[0])
+        freegsound(g_res\ecaterina_jump_down_sounds[1])
+        freegsound(g_res\ecaterina_jump_down_sounds[2])
+        freegsound(g_res\ecaterina_respawn_sounds[0])
+        freegsound(g_res\ecaterina_respawn_sounds[1])
+        freegsound(g_res\ecaterina_respawn_sounds[2])
         FreeEntity(g_res\mana_sprite)
         FreeEntity(g_res\manabolt_mesh)
         freegsound(g_res\ecaterina_fire_sound)
@@ -269,20 +265,20 @@ Function freeresources()
         freegsound(g_res\ecaterina_charge_life_sound)
         freegsound(g_res\ecaterina_mana_charge_sound)
         FreeEntity(g_res\teodor_mesh)
-        freegsound(g_res\teodor_pain_sounds(0))
-        freegsound(g_res\teodor_pain_sounds(1))
-        freegsound(g_res\teodor_pain_sounds(2))
+        freegsound(g_res\teodor_pain_sounds[0])
+        freegsound(g_res\teodor_pain_sounds[1])
+        freegsound(g_res\teodor_pain_sounds[2])
         freegsound(g_res\teodor_dead_sound)
         freegsound(g_res\teodor_breath_sound)
-        freegsound(g_res\teodor_jump_up_sounds(0))
-        freegsound(g_res\teodor_jump_up_sounds(1))
-        freegsound(g_res\teodor_jump_up_sounds(2))
-        freegsound(g_res\teodor_jump_down_sounds(0))
-        freegsound(g_res\teodor_jump_down_sounds(1))
-        freegsound(g_res\teodor_jump_down_sounds(2))
-        freegsound(g_res\teodor_respawn_sounds(0))
-        freegsound(g_res\teodor_respawn_sounds(1))
-        freegsound(g_res\teodor_respawn_sounds(2))
+        freegsound(g_res\teodor_jump_up_sounds[0])
+        freegsound(g_res\teodor_jump_up_sounds[1])
+        freegsound(g_res\teodor_jump_up_sounds[2])
+        freegsound(g_res\teodor_jump_down_sounds[0])
+        freegsound(g_res\teodor_jump_down_sounds[1])
+        freegsound(g_res\teodor_jump_down_sounds[2])
+        freegsound(g_res\teodor_respawn_sounds[0])
+        freegsound(g_res\teodor_respawn_sounds[1])
+        freegsound(g_res\teodor_respawn_sounds[2])
         freegsound(g_res\teodor_shield_up_sound)
         FreeEntity(g_res\teodor_shield_mesh)
         FreeFont(g_res\font_regular)
@@ -296,40 +292,39 @@ Function freeresources()
         Delete g_res
         g_res = Null
     EndIf
-    Return
 End Function
 
 ; === _ffreemapresources @ 0x064c10 (1952 B) ===
 Function freemapresources()
-    If g_res\spitplant_mesh <> 0
+    If g_res\spitplant_mesh
         FreeEntity(g_res\spitplant_mesh)
         g_res\spitplant_mesh = 0
         FreeEntity(g_res\spitslime_mesh)
         FreeEntity(g_res\spitslime_sprite)
-        freegsound(g_res\spitplant_shot_sounds(0))
-        freegsound(g_res\spitplant_shot_sounds(1))
-        freegsound(g_res\spitplant_fire_sounds(0))
-        freegsound(g_res\spitplant_fire_sounds(1))
+        freegsound(g_res\spitplant_shot_sounds[0])
+        freegsound(g_res\spitplant_shot_sounds[1])
+        freegsound(g_res\spitplant_fire_sounds[0])
+        freegsound(g_res\spitplant_fire_sounds[1])
         freegsound(g_res\spitplant_laugh_sound)
     EndIf
-    If g_res\magic_tree_mesh <> 0
+    If g_res\magic_tree_mesh
         FreeEntity(g_res\magic_tree_mesh)
         g_res\magic_tree_mesh = 0
         freegsound(g_res\magic_tree_hit_sound)
     EndIf
-    If g_res\falling_rock_mesh <> 0
+    If g_res\falling_rock_mesh
         FreeEntity(g_res\falling_rock_mesh)
         freegsound(g_res\falling_rock_hit_sound)
         g_res\falling_rock_mesh = 0
     EndIf
-    If g_res\ghost_mesh <> 0
+    If g_res\ghost_mesh
         freegsound(g_res\ghost_spawn_sound)
         freegsound(g_res\ghost_die_sound)
         freegsound(g_res\ghost_hurt_sound)
         freegsound(g_res\ghost_attack_sound)
         g_res\ghost_mesh = 0
     EndIf
-    If g_res\zombie_mesh <> 0
+    If g_res\zombie_mesh
         FreeEntity(g_res\zombie_mesh)
         freegsound(g_res\zombie_spawn_sound)
         freegsound(g_res\zombie_die_sound)
@@ -337,54 +332,53 @@ Function freemapresources()
         freegsound(g_res\zombie_attack_sound)
         g_res\zombie_mesh = 0
     EndIf
-    If g_res\glass_piece_sprite <> 0
+    If g_res\glass_piece_sprite
         FreeEntity(g_res\glass_piece_sprite)
         freegsound(g_res\glass_break_sound)
         g_res\glass_piece_sprite = 0
     EndIf
-    If g_res\batdemon_mesh <> 0
+    If g_res\batdemon_mesh
         FreeEntity(g_res\batdemon_mesh)
-        freegsound(g_res\batdemon_idle_sounds(0))
-        freegsound(g_res\batdemon_idle_sounds(0))
+        freegsound(g_res\batdemon_idle_sounds[0])
+        freegsound(g_res\batdemon_idle_sounds[0])
         freegsound(g_res\batdemon_die_sound)
-        freegsound(g_res\batdemon_hurt_sounds(0))
-        freegsound(g_res\batdemon_hurt_sounds(1))
-        freegsound(g_res\batdemon_hurt_sounds(2))
-        freegsound(g_res\batdemon_attack_sounds(0))
-        freegsound(g_res\batdemon_attack_sounds(1))
+        freegsound(g_res\batdemon_hurt_sounds[0])
+        freegsound(g_res\batdemon_hurt_sounds[1])
+        freegsound(g_res\batdemon_hurt_sounds[2])
+        freegsound(g_res\batdemon_attack_sounds[0])
+        freegsound(g_res\batdemon_attack_sounds[1])
         g_res\batdemon_mesh = 0
     EndIf
-    If g_res\vlad_mesh <> 0
+    If g_res\vlad_mesh
         FreeEntity(g_res\vlad_mesh)
-        freegsound(g_res\vlad_idle_sounds(0))
-        freegsound(g_res\vlad_idle_sounds(0))
+        freegsound(g_res\vlad_idle_sounds[0])
+        freegsound(g_res\vlad_idle_sounds[0])
         freegsound(g_res\vlad_die_sound)
-        freegsound(g_res\vlad_hurt_sounds(0))
-        freegsound(g_res\vlad_hurt_sounds(1))
-        freegsound(g_res\vlad_hurt_sounds(2))
-        freegsound(g_res\vlad_fire_sounds(0))
-        freegsound(g_res\vlad_fire_sounds(1))
+        freegsound(g_res\vlad_hurt_sounds[0])
+        freegsound(g_res\vlad_hurt_sounds[1])
+        freegsound(g_res\vlad_hurt_sounds[2])
+        freegsound(g_res\vlad_fire_sounds[0])
+        freegsound(g_res\vlad_fire_sounds[1])
         g_res\vlad_mesh = 0
     EndIf
-    If g_res\fireball_mesh <> 0
+    If g_res\fireball_mesh
         FreeEntity(g_res\fireball_mesh)
         freegsound(g_res\fireball_hit_sound)
         freegsound(g_res\fireball_shot_sound)
         g_res\fireball_mesh = 0
     EndIf
-    If g_res\smoke_sprite <> 0
+    If g_res\smoke_sprite
         FreeEntity(g_res\smoke_sprite)
         g_res\smoke_sprite = 0
     EndIf
-    If g_res\fire_sprite <> 0
+    If g_res\fire_sprite
         FreeEntity(g_res\fire_sprite)
         g_res\fire_sprite = 0
     EndIf
-    If g_res\homing_bat_texture <> 0
+    If g_res\homing_bat_texture
         FreeTexture(g_res\homing_bat_texture)
         g_res\homing_bat_texture = 0
     EndIf
-    Return
 End Function
 
 ; === _fgetspitplantmesh @ 0x0653b0 (1152 B) ===
@@ -405,10 +399,10 @@ Function getspitplantmesh()
         SpriteViewMode(g_res\spitslime_sprite, 4)
         EntityFX(g_res\spitslime_sprite, 1)
         HideEntity(g_res\spitslime_sprite)
-        g_res\spitplant_shot_sounds(0) = loadgsound("sfx\spitplant\shot_1.wav", 1, 1)
-        g_res\spitplant_shot_sounds(1) = loadgsound("sfx\spitplant\shot_2.wav", 1, 1)
-        g_res\spitplant_fire_sounds(0) = loadgsound("sfx\spitplant\fire_1.wav", 1, 1)
-        g_res\spitplant_fire_sounds(1) = loadgsound("sfx\spitplant\fire_2.wav", 1, 1)
+        g_res\spitplant_shot_sounds[0] = loadgsound("sfx\spitplant\shot_1.wav", 1, 1)
+        g_res\spitplant_shot_sounds[1] = loadgsound("sfx\spitplant\shot_2.wav", 1, 1)
+        g_res\spitplant_fire_sounds[0] = loadgsound("sfx\spitplant\fire_1.wav", 1, 1)
+        g_res\spitplant_fire_sounds[1] = loadgsound("sfx\spitplant\fire_2.wav", 1, 1)
         g_res\spitplant_laugh_sound = loadgsound("sfx\spitplant\laugh.wav", 1, 1)
     EndIf
     Return g_res\spitplant_mesh
@@ -502,14 +496,14 @@ Function getbatdemonmesh()
         EntityRadius(g_res\batdemon_mesh, 1.2)
         EntityPickMode(g_res\batdemon_mesh, 1, 0)
         HideEntity(g_res\batdemon_mesh)
-        g_res\batdemon_idle_sounds(0) = loadgsound("sfx\batdemon\attack_1.wav", 1, 1)
-        g_res\batdemon_idle_sounds(1) = loadgsound("sfx\batdemon\attack_2.wav", 1, 1)
+        g_res\batdemon_idle_sounds[0] = loadgsound("sfx\batdemon\attack_1.wav", 1, 1)
+        g_res\batdemon_idle_sounds[1] = loadgsound("sfx\batdemon\attack_2.wav", 1, 1)
         g_res\batdemon_die_sound = loadgsound("sfx\batdemon\die.wav", 1, 1)
-        g_res\batdemon_hurt_sounds(0) = loadgsound("sfx\batdemon\hurt_1.wav", 1, 1)
-        g_res\batdemon_hurt_sounds(1) = loadgsound("sfx\batdemon\hurt_2.wav", 1, 1)
-        g_res\batdemon_hurt_sounds(2) = loadgsound("sfx\batdemon\hurt_3.wav", 1, 1)
-        g_res\batdemon_attack_sounds(0) = loadgsound("sfx\batdemon\attack_1.wav", 1, 1)
-        g_res\batdemon_attack_sounds(1) = loadgsound("sfx\batdemon\attack_2.wav", 1, 1)
+        g_res\batdemon_hurt_sounds[0] = loadgsound("sfx\batdemon\hurt_1.wav", 1, 1)
+        g_res\batdemon_hurt_sounds[1] = loadgsound("sfx\batdemon\hurt_2.wav", 1, 1)
+        g_res\batdemon_hurt_sounds[2] = loadgsound("sfx\batdemon\hurt_3.wav", 1, 1)
+        g_res\batdemon_attack_sounds[0] = loadgsound("sfx\batdemon\attack_1.wav", 1, 1)
+        g_res\batdemon_attack_sounds[1] = loadgsound("sfx\batdemon\attack_2.wav", 1, 1)
     EndIf
     Return g_res\batdemon_mesh
 End Function
@@ -527,14 +521,14 @@ Function getvladmesh()
         EntityRadius(g_res\vlad_mesh, 1.2)
         EntityPickMode(g_res\vlad_mesh, 1, 0)
         HideEntity(g_res\vlad_mesh)
-        g_res\vlad_idle_sounds(0) = loadgsound("sfx\vlad\idle_1.wav", 1, 1)
-        g_res\vlad_idle_sounds(1) = loadgsound("sfx\vlad\idle_2.wav", 1, 1)
+        g_res\vlad_idle_sounds[0] = loadgsound("sfx\vlad\idle_1.wav", 1, 1)
+        g_res\vlad_idle_sounds[1] = loadgsound("sfx\vlad\idle_2.wav", 1, 1)
         g_res\vlad_die_sound = loadgsound("sfx\vlad\die.wav", 1, 1)
-        g_res\vlad_hurt_sounds(0) = loadgsound("sfx\vlad\hurt_1.wav", 1, 1)
-        g_res\vlad_hurt_sounds(1) = loadgsound("sfx\vlad\hurt_2.wav", 1, 1)
-        g_res\vlad_hurt_sounds(2) = loadgsound("sfx\vlad\hurt_3.wav", 1, 1)
-        g_res\vlad_fire_sounds(0) = loadgsound("sfx\vlad\fire_1.wav", 1, 1)
-        g_res\vlad_fire_sounds(1) = loadgsound("sfx\vlad\fire_2.wav", 1, 1)
+        g_res\vlad_hurt_sounds[0] = loadgsound("sfx\vlad\hurt_1.wav", 1, 1)
+        g_res\vlad_hurt_sounds[1] = loadgsound("sfx\vlad\hurt_2.wav", 1, 1)
+        g_res\vlad_hurt_sounds[2] = loadgsound("sfx\vlad\hurt_3.wav", 1, 1)
+        g_res\vlad_fire_sounds[0] = loadgsound("sfx\vlad\fire_1.wav", 1, 1)
+        g_res\vlad_fire_sounds[1] = loadgsound("sfx\vlad\fire_2.wav", 1, 1)
     EndIf
     Return g_res\vlad_mesh
 End Function
@@ -600,13 +594,12 @@ End Function
 ; === _fspawneffectent @ 0x0672b0 (192 B) ===
 Function spawneffectent(entity)
     spawneffect(EntityX(entity, 1), EntityY(entity, 1), EntityZ(entity, 1))
-    Return 0
 End Function
 
 ; === _fspawneffect @ 0x067370 (784 B) ===
 Function spawneffect(x#, y#, z#)
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(0, 0)
     PositionEntity(emitter\parent, x, y, z, 0)
     particle_def = emittergetparticledef(emitter)
@@ -623,5 +616,4 @@ Function spawneffect(x#, y#, z#)
     emittersetglobalspeed(emitter, 0.0, 3.5, 0.0)
     emittersetvelocity(emitter, 0.0, 0.0, 0.0)
     emitterplay(emitter, 0.5, 0)
-    Return 0
 End Function

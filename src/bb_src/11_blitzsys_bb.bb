@@ -281,7 +281,7 @@ Function dllchoosecolor(color_bank, flags)
     out_bank = CreateBank(4)
     PokeInt(color_bank, 68, flags)
     result = CallDLL(sblitzsysdllnamea101b6, "ChooseColorWrapper", color_bank, out_bank)
-    If result <> 0
+    If result
         selected_color = PeekInt(out_bank, 0)
     EndIf
     bchoosecolorfailedflaga101b6 = result
@@ -309,10 +309,9 @@ End Function
 
 ; === _fdllfreecolorbank @ 0x01b720 (64 B) ===
 Function dllfreecolorbank(color_bank)
-    If color_bank <> 0
+    If color_bank
         FreeBank(color_bank)
     EndIf
-    Return
 End Function
 
 ; === _fdllsetbankcolor @ 0x01b760 (144 B) ===
@@ -325,7 +324,6 @@ Function dllsetbankcolor(color_bank, slot_index, red, green, blue)
         slot_index = 16
     EndIf
     PokeInt(color_bank, slot_index Shl 2, dllpackcolor(red, green, blue))
-    Return 0
 End Function
 
 ; === _fdllgetbankcolor @ 0x01b7f0 (112 B) ===
@@ -386,7 +384,7 @@ Function dllgetclipboardtext$(buffer_size)
     clip_text = ""
     out_bank = CreateBank(buffer_size)
     result = CallDLL(sblitzsysdllnamea101b6, "GetClipboardDataWrapper", 0, out_bank)
-    If result <> 0
+    If result
         clip_text = peekstring(out_bank, 0)
     EndIf
     FreeBank(out_bank)
@@ -423,10 +421,8 @@ End Function
 
 ; === _fdllgetfontattribute @ 0x01bec0 (992 B) ===
 Function dllgetfontattribute$(font_bank, attr_id)
-    Local select_attr
     If font_bank <> 0
-        select_attr = attr_id
-        Select select_attr
+        Select attr_id
             Case 2
                 Return Str(PeekInt(font_bank, 0))
             Case 1
@@ -457,15 +453,12 @@ Function dllgetfontattribute$(font_bank, attr_id)
                 Return "0"
         End Select
     EndIf
-    Return ""
 End Function
 
 ; === _fdllsetfontattribute @ 0x01c2a0 (1280 B) ===
 Function dllsetfontattribute(font_bank, attr_id, attr_value$)
-    Local select_attr
     If font_bank <> 0
-        select_attr = attr_id
-        Select select_attr
+        Select attr_id
             Case 2
                 PokeInt(font_bank, 0, Int((Float(attr_value) * 1.3333334)))
             Case 1
@@ -494,7 +487,6 @@ Function dllsetfontattribute(font_bank, attr_id, attr_value$)
                 pokestring(font_bank, Left(attr_value, 32), 28)
         End Select
     EndIf
-    Return
 End Function
 
 ; === _fdllcreatefontbank @ 0x01c7a0 (64 B) ===
@@ -546,7 +538,6 @@ Function dllgetvolumeinfo$(root_path$, info_mode, buffer_size)
     Local out_bank
     Local result
     Local info_str$
-    Local select_mode
     in_bank = CreateBank(buffer_size)
     out_bank = CreateBank(buffer_size)
     PokeInt(in_bank, 0, info_mode)
@@ -555,8 +546,7 @@ Function dllgetvolumeinfo$(root_path$, info_mode, buffer_size)
     info_str = peekstring(out_bank, 0)
     FreeBank(in_bank)
     FreeBank(out_bank)
-    select_mode = info_mode
-    Select select_mode
+    Select info_mode
         Case 0, 1
             Return info_str
         Default
@@ -777,13 +767,11 @@ Function dllsetpolygonvertexpoint(vertex_bank, vertex_index, x, y)
     offset = (vertex_index Shl 2) Shl 1
     PokeInt(vertex_bank, offset, x)
     PokeInt(vertex_bank, offset + 4, y)
-    Return
 End Function
 
 ; === _fdllfreepolygonvertexarray @ 0x01dfa0 (48 B) ===
 Function dllfreepolygonvertexarray(vertex_bank)
     FreeBank(vertex_bank)
-    Return
 End Function
 
 ; === _fdllsetwindowrgn @ 0x01dfd0 (304 B) ===
@@ -864,7 +852,6 @@ Function pokestring(bank, str_val$, offset)
         offset = offset + 1
     Next
     PokeByte(bank, offset, 0)
-    Return 0
 End Function
 
 ; === _fpeekstring @ 0x01e6d0 (400 B) ===
@@ -891,5 +878,4 @@ Function outbank(filename$, bank)
     file_handle = WriteFile(filename)
     WriteBytes(bank, file_handle, 0, BankSize(bank))
     CloseFile(file_handle)
-    Return
 End Function

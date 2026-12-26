@@ -113,7 +113,5 @@ void __MAIN(void) {
     _ffreeimage(loading_img);
     _fsoundsysoff();
     _fend();
-    goto L_leave;
-L_leave:;
     __bbStrRelease(menu_action);
 }

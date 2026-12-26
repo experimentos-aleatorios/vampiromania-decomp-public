@@ -26,8 +26,6 @@ void _fcreategame(int32_t start_level, int32_t game_time_ms, int32_t rng_seed) {
     __bbObjStore(&(_vg_game)->local_player, (BBObj *)(local_player));
     (_vg_game)->game_time_ms = game_time_ms;
     (void)_fgamechangelevel(start_level, 1);
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)local_player);
 }
 
@@ -46,7 +44,6 @@ void _ffreegame(void) {
         __bbObjDelete((BBObj *)(_vg_game));
         __bbObjStore(&_vg_game, NULL);
     }
-    return;
 }
 
 /* _fgamequeuelevelchange @ 0x049e10 (928 B) */
@@ -79,8 +76,6 @@ int32_t _fgamechangelevel(int32_t level, int32_t save_progress) {
     (void)level;
     (void)save_progress;
     int32_t _ret = 0;
-    int32_t sel_level = 0;
-    (void)sel_level;
     BBStr * demo_path = NULL;
     (void)demo_path;
     BBStr * cur_time = NULL;
@@ -96,8 +91,7 @@ int32_t _fgamechangelevel(int32_t level, int32_t save_progress) {
         goto L_leave;
     }
     (void)_fgamefreeworld();
-    sel_level = level;
-    switch (sel_level) {
+    switch (level) {
     case 1:
         (void)_fhqplayer_play(__bbStrConst("gfx\\hqs\\story.s01"));
         _fgamechangemap(__bbStrConst("gfx\\levels\\city\\city.glw"), level);
@@ -151,8 +145,6 @@ int32_t _fgamechangelevel(int32_t level, int32_t save_progress) {
     __bbStrStore(&demo_path, __bbStrConcat(__bbStrConcat(__bbStrLoad(&demo_path), _fmid(__bbStrLoad(&cur_time), 4, 2)), __bbStrConst("m")));
     __bbStrStore(&demo_path, __bbStrConcat(__bbStrConcat(__bbStrLoad(&demo_path), _fmid(__bbStrLoad(&cur_time), 7, 2)), __bbStrConst("s")));
     __bbStrStore(&demo_path, __bbStrConcat(_flower(__bbStrLoad(&demo_path)), __bbStrConst(".vcr")));
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(demo_path);
     __bbStrRelease(cur_time);
@@ -178,7 +170,6 @@ void _fdestroyfullhud(void) {
         _ffreeentity((_vg_game)->fullhud_sprite);
         (_vg_game)->fullhud_sprite = 0;
     }
-    return;
 }
 
 /* _ffullhudalpha @ 0x04ac50 (96 B) */
@@ -199,7 +190,6 @@ int32_t _flockfullhud(void) {
 /* _funlockfullhud @ 0x04ace0 (48 B) */
 void _funlockfullhud(void) {
     (_vg_game)->fullhud_locked = 0;
-    return;
 }
 
 /* _ffullhudcolor @ 0x04ad10 (112 B) */
@@ -210,7 +200,6 @@ void _ffullhudcolor(float r, float g, float b) {
     if ((_vg_game)->fullhud_locked == 0) {
         _fentitycolor((_vg_game)->fullhud_sprite, r, g, b);
     }
-    return;
 }
 
 /* _ffullhudflash @ 0x04ad80 (192 B) */
@@ -274,8 +263,6 @@ void _fgamechangemap(BBStr * map_path, int32_t level) {
         (void)_fapplysubprefs();
     }
     (void)_fresumegame();
-    goto L_leave;
-L_leave:;
     __bbStrRelease(map_path);
 }
 
@@ -339,8 +326,6 @@ void _fgameassignavatars(struct _tplayer * plr, int32_t level) {
         }
     }
     _vg_numselavatars = 1;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)spawn_entity);
     __bbObjRelease((BBObj *)new_avatar);
 }
@@ -433,8 +418,6 @@ int32_t _fupdategame(void) {
         (void)_fvcr_endframe();
         _fupdateparticlestween(_vg_fdeltatime);
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbStrRelease(unused_str);
     __bbObjRelease((BBObj *)cur_avatar);
@@ -476,6 +459,7 @@ void _fgameupdatescreen(void) {
     (void)cursor_x;
     int32_t cursor_y = 0;
     (void)cursor_y;
+    unused_int = 0;
     if (_vg_bscrinfo != 0) {
         info_y = _vg_iscrheight - 72;
         _ftext(0, info_y, __bbStrConcat(__bbStrConst("FPS Avg: "), __bbStrFromFloat(_fgetavgfps())), 0, 0);
@@ -532,13 +516,11 @@ void _fgameupdatescreen(void) {
         }
     }
     (void)_fpaint_if((float)(_vg_iscrwidth), (float)(_vg_iscrheight), bb_f2i(ecaterina_health), bb_f2i(ecaterina_mana), bb_f2i(teodor_health), bb_f2i(petru_health));
-    cursor_x = bb_f2i((((float)(((_vg_controls)->mouse_x - _vg_mousex)) * (_vg_gameskeleton)->tween) + (float)(_vg_mousex)));
-    cursor_y = bb_f2i((((float)(((_vg_controls)->mouse_y - _vg_mousey)) * (_vg_gameskeleton)->tween) + (float)(_vg_mousey)));
+    cursor_x = bb_f2i(((float)(_vg_mousex) + ((float)(((_vg_controls)->mouse_x - _vg_mousex)) * (_vg_gameskeleton)->tween)));
+    cursor_y = bb_f2i(((float)(_vg_mousey) + ((float)(((_vg_controls)->mouse_y - _vg_mousey)) * (_vg_gameskeleton)->tween)));
     _fcolor(255, 255, 255);
     _fline((cursor_x - 3), cursor_y, (cursor_x + 3), cursor_y);
     _fline(cursor_x, (cursor_y - 3), cursor_x, (cursor_y + 3));
-    goto L_leave;
-L_leave:;
     __bbStrRelease(hours_str);
     __bbStrRelease(mins_str);
     __bbStrRelease(secs_str);
@@ -637,8 +619,8 @@ void _fgameselavatars(void) {
         cam_yaw = 0.0f;
         for (i = 0; i <= 2; i = i + 1) {
             if ((((_vg_game)->local_player)->avatars[i])->selected != 0) {
-                cam_pitch = (((_vg_game)->local_player)->avatars[i])->cam_pitch + cam_pitch;
-                cam_yaw = (((_vg_game)->local_player)->avatars[i])->cam_yaw + cam_yaw;
+                cam_pitch = cam_pitch + (((_vg_game)->local_player)->avatars[i])->cam_pitch;
+                cam_yaw = cam_yaw + (((_vg_game)->local_player)->avatars[i])->cam_yaw;
                 sel_count = sel_count + 1.0f;
                 _vg_numselavatars = _vg_numselavatars + 1;
             }
@@ -650,7 +632,6 @@ void _fgameselavatars(void) {
         _vg_fcamyaw = cam_yaw;
         (void)_fplaygsound((_vg_res)->select_avatar_sound, 0, 0.0f, 1.0f, sound_pan, 0);
     }
-    return;
 }
 
 /* _fplayercontrol @ 0x04e270 (4352 B) */
@@ -803,9 +784,9 @@ int32_t _fplayercontrol(void) {
             for (i = 0; i <= 2; i = i + 1) {
                 __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[i]));
                 if ((cur_avatar)->selected != 0) {
-                    dest_x = (_fentityx((cur_avatar)->entity, 1) - _vg_selcenterx) + pick_x;
-                    dest_y = (_fentityy((cur_avatar)->entity, 1) - _vg_selcentery) + pick_y;
-                    dest_z = (_fentityz((cur_avatar)->entity, 1) - _vg_selcenterz) + pick_z;
+                    dest_x = pick_x + (_fentityx((cur_avatar)->entity, 1) - _vg_selcenterx);
+                    dest_y = pick_y + (_fentityy((cur_avatar)->entity, 1) - _vg_selcentery);
+                    dest_z = pick_z + (_fentityz((cur_avatar)->entity, 1) - _vg_selcenterz);
                     (void)_favataractionjump(cur_avatar, dest_x, dest_y, dest_z);
                     action_issued = 1;
                 }
@@ -843,8 +824,6 @@ int32_t _fplayercontrol(void) {
     if ((_vg_res)->anchor_alpha < 0.0f) {
         (_vg_res)->anchor_alpha = 0.0f;
     }
-    _ret = 0;
-    goto L_leave;
 L_leave:;
     __bbObjRelease((BBObj *)cur_entity);
     __bbObjRelease((BBObj *)picked_entity);
@@ -880,7 +859,7 @@ int32_t _fupdatecamera(void) {
     _fturnentity(_vg_camtarget, ((_vg_controls)->cam_pitch * _vg_fdeltatime), 0.0f, 0.0f, 0);
     _fturnentity(_vg_camtarget, 0.0f, ((_vg_controls)->cam_yaw * _vg_fdeltatime), 0.0f, 1);
     if ((_vg_controls)->cam_height_up != 0) {
-        _vg_fcamheight = (3.0f * _vg_fdeltatime) + _vg_fcamheight;
+        _vg_fcamheight = _vg_fcamheight + (3.0f * _vg_fdeltatime);
         if (_vg_fcamheight > 2.0f) {
             _vg_fcamheight = 2.0f;
         }
@@ -898,7 +877,7 @@ int32_t _fupdatecamera(void) {
         }
     }
     if ((_vg_controls)->cam_zoom_out != 0) {
-        _vg_fcamdist = (3.0f * _vg_fdeltatime) + _vg_fcamdist;
+        _vg_fcamdist = _vg_fcamdist + (3.0f * _vg_fdeltatime);
         if (_vg_fcamdist > 4.0f) {
             _vg_fcamdist = 4.0f;
         }
@@ -974,18 +953,21 @@ void _fgetselcenter(void) {
     (void)i;
     struct _tavatar * cur_avatar = NULL;
     (void)cur_avatar;
-    while (i <= 2) {
+    center_x = 0.0f;
+    center_y = 0.0f;
+    center_z = 0.0f;
+    sel_count = 0.0f;
+    for (i = 0; i <= 2; i = i + 1) {
         __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[i]));
         if ((cur_avatar)->selected != 0) {
-            center_x = _fentityx((cur_avatar)->entity, 1) + center_x;
-            center_y = _fentityy((cur_avatar)->entity, 1) + center_y;
-            center_z = _fentityz((cur_avatar)->entity, 1) + center_z;
+            center_x = center_x + _fentityx((cur_avatar)->entity, 1);
+            center_y = center_y + _fentityy((cur_avatar)->entity, 1);
+            center_z = center_z + _fentityz((cur_avatar)->entity, 1);
             sel_count = sel_count + 1.0f;
             if (_vg_bcancenter == 0) {
                 break;
             }
         }
-        i = i + 1;
     }
     center_x = center_x / sel_count;
     center_y = center_y / sel_count;
@@ -993,8 +975,6 @@ void _fgetselcenter(void) {
     _vg_selcenterx = center_x;
     _vg_selcentery = center_y;
     _vg_selcenterz = center_z;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_avatar);
 }
 
@@ -1018,9 +998,6 @@ int32_t _faddscrmessage(BBStr * message, float duration, int32_t clear_existing)
     if (__bbObjCompare((BBObj *)(new_msg), (BBObj *)((struct _tscrmessage *)__bbObjFirst(&_tscrmessage_type))) == 0) {
         (void)_fplaygsound((_vg_res)->screen_message_sound, 0, 0.0f, 1.0f, 0.0f, 0);
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbStrRelease(message);
     __bbObjRelease((BBObj *)new_msg);
     return _ret;
@@ -1034,9 +1011,6 @@ int32_t _fclearscrmessages(void) {
     for (int32_t _each_1 = __bbObjEachFirst(&cur_msg, &_tscrmessage_type); _each_1; _each_1 = __bbObjEachNext(&cur_msg)) {
         __bbObjDelete((BBObj *)(cur_msg));
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_msg);
     return _ret;
 }
@@ -1055,8 +1029,6 @@ void _fupdatescrmessages(void) {
             }
         }
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_msg);
 }
 
@@ -1068,8 +1040,6 @@ void _fdrawscrmessages(void) {
     if (__bbObjCompare((BBObj *)(cur_msg), NULL) != 0) {
         _fdrawscrmsg(__bbStrLoad(&(cur_msg)->message));
     }
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_msg);
 }
 
@@ -1121,8 +1091,6 @@ void _fdrawscrmsg(BBStr * message) {
         __bbStrStore(&remaining, _fmid(__bbStrLoad(&remaining), (split_pos + 1), (-1)));
     }
     _fsetfont((_vg_res)->font_regular);
-    goto L_leave;
-L_leave:;
     __bbStrRelease(message);
     __bbStrRelease(remaining);
     __bbStrRelease(cur_line);
@@ -1185,7 +1153,6 @@ void _fstart_if(float screen_width, float screen_height) {
     _fscaleimage((_vg_interface)->item_icons[5], 0.5f, 0.5f);
     (_vg_interface)->item_icons[6] = _floadimage(__bbStrConst("gfx\\game_interface\\blue_crystal.png"));
     _fscaleimage((_vg_interface)->item_icons[6], 0.5f, 0.5f);
-    return;
 }
 
 /* _ffree_if @ 0x0516e0 (608 B) */
@@ -1236,23 +1203,19 @@ int32_t _finteract_if(float mouse_x, float mouse_y, float screen_width, float sc
     } else {
         teodor_x = (((((float)(_vg_iscrwidth) - (30.0f * (_vg_interface)->scale_x)) - ((float)(_fimagewidth((_vg_interface)->teodor_portrait)) * (_vg_interface)->scale_x)) - (10.0f * (_vg_interface)->scale_x)) - ((float)(_fimagewidth((_vg_interface)->teodor_life_icon)) * (_vg_interface)->scale_x)) - ((float)(_fimagewidth((_vg_interface)->teodor_life_bar)) * (_vg_interface)->scale_x);
     }
-    if (((((38.0f * (_vg_interface)->scale_x) < mouse_x) & ((81.0f * (_vg_interface)->scale_x) > mouse_x)) & (((38.0f * (_vg_interface)->scale_y) < mouse_y) & ((88.0f * (_vg_interface)->scale_y) > mouse_y))) != 0) {
+    if ((((mouse_x > (38.0f * (_vg_interface)->scale_x)) & (mouse_x < (81.0f * (_vg_interface)->scale_x))) & ((mouse_y > (38.0f * (_vg_interface)->scale_y)) & (mouse_y < (88.0f * (_vg_interface)->scale_y)))) != 0) {
         (_vg_controls)->select_avatar_1 = 1;
         return 1;
-    }
-    if (((((ecaterina_x * (_vg_interface)->scale_x) < mouse_x) & (((ecaterina_x + 43.0f) * (_vg_interface)->scale_x) > mouse_x)) & (((38.0f * (_vg_interface)->scale_y) < mouse_y) & ((88.0f * (_vg_interface)->scale_y) > mouse_y))) != 0) {
+    } else if ((((mouse_x > (ecaterina_x * (_vg_interface)->scale_x)) & (mouse_x < ((ecaterina_x + 43.0f) * (_vg_interface)->scale_x))) & ((mouse_y > (38.0f * (_vg_interface)->scale_y)) & (mouse_y < (88.0f * (_vg_interface)->scale_y)))) != 0) {
         (_vg_controls)->select_avatar_2 = 1;
         return 1;
-    }
-    if (((((teodor_x * (_vg_interface)->scale_x) < mouse_x) & (((teodor_x + 43.0f) * (_vg_interface)->scale_x) > mouse_x)) & (((38.0f * (_vg_interface)->scale_y) < mouse_y) & ((88.0f * (_vg_interface)->scale_y) > mouse_y))) != 0) {
+    } else if ((((mouse_x > (teodor_x * (_vg_interface)->scale_x)) & (mouse_x < ((teodor_x + 43.0f) * (_vg_interface)->scale_x))) & ((mouse_y > (38.0f * (_vg_interface)->scale_y)) & (mouse_y < (88.0f * (_vg_interface)->scale_y)))) != 0) {
         (_vg_controls)->select_avatar_3 = 1;
         return 1;
-    }
-    if ((((((55.0f + (_vg_interface)->button_spacing) * (_vg_interface)->scale_x) < mouse_x) & ((((55.0f + (_vg_interface)->button_spacing) * (_vg_interface)->scale_x) + (float)(_fimagewidth((_vg_interface)->btn_walk_off))) > mouse_x)) & (((((screen_height - 35.0f) - (float)(_fimageheight((_vg_interface)->btn_walk_off))) - 32.0f) < mouse_y) & ((screen_height - 35.0f) > mouse_y))) != 0) {
+    } else if ((((mouse_x > ((55.0f + (_vg_interface)->button_spacing) * (_vg_interface)->scale_x)) & (mouse_x < (((55.0f + (_vg_interface)->button_spacing) * (_vg_interface)->scale_x) + (float)(_fimagewidth((_vg_interface)->btn_walk_off))))) & ((mouse_y > (((screen_height - 35.0f) - (float)(_fimageheight((_vg_interface)->btn_walk_off))) - 32.0f)) & (mouse_y < (screen_height - 35.0f)))) != 0) {
         (_vg_controls)->always_run = 0;
         return 1;
-    }
-    if ((((((((_vg_interface)->button_spacing * 2.0f) + 89.0f) * (_vg_interface)->scale_x) < mouse_x) & ((((((_vg_interface)->button_spacing * 2.0f) + 89.0f) * (_vg_interface)->scale_x) + (float)(_fimagewidth((_vg_interface)->btn_run_off))) > mouse_x)) & ((((screen_height - 67.0f) - (float)(_fimageheight((_vg_interface)->btn_run_off))) < mouse_y) & ((screen_height - 35.0f) > mouse_y))) != 0) {
+    } else if ((((mouse_x > ((89.0f + ((_vg_interface)->button_spacing * 2.0f)) * (_vg_interface)->scale_x)) & (mouse_x < (((89.0f + ((_vg_interface)->button_spacing * 2.0f)) * (_vg_interface)->scale_x) + (float)(_fimagewidth((_vg_interface)->btn_run_off))))) & ((mouse_y > ((screen_height - 67.0f) - (float)(_fimageheight((_vg_interface)->btn_run_off)))) & (mouse_y < (screen_height - 35.0f)))) != 0) {
         (_vg_controls)->always_run = 1;
         return 1;
     }
@@ -1328,15 +1291,15 @@ int32_t _fpaint_if(float screen_width, float screen_height, int32_t ecaterina_he
     if ((_vg_controls)->walk_mode == 1) {
         _fdrawimage((_vg_interface)->btn_sneak_on, bb_f2i((35.0f * (_vg_interface)->scale_x)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
         _fdrawimage((_vg_interface)->btn_walk_off, bb_f2i((((35.0f + (_vg_interface)->button_spacing) + 20.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
-        _fdrawimage((_vg_interface)->btn_run_off, bb_f2i((((((_vg_interface)->button_spacing * 2.0f) + 35.0f) + 54.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
+        _fdrawimage((_vg_interface)->btn_run_off, bb_f2i((((35.0f + ((_vg_interface)->button_spacing * 2.0f)) + 54.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
     } else if ((_vg_controls)->walk_mode == 2) {
         _fdrawimage((_vg_interface)->btn_sneak_off, bb_f2i((35.0f * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
         _fdrawimage((_vg_interface)->btn_walk_on, bb_f2i((((35.0f + (_vg_interface)->button_spacing) + 20.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
-        _fdrawimage((_vg_interface)->btn_run_off, bb_f2i((((((_vg_interface)->button_spacing * 2.0f) + 35.0f) + 54.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
+        _fdrawimage((_vg_interface)->btn_run_off, bb_f2i((((35.0f + ((_vg_interface)->button_spacing * 2.0f)) + 54.0f) * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
     } else if ((_vg_controls)->walk_mode == 3) {
         _fdrawimage((_vg_interface)->btn_sneak_off, bb_f2i((35.0f * (_vg_interface)->scale_y)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
         _fdrawimage((_vg_interface)->btn_walk_off, bb_f2i((((35.0f + (_vg_interface)->button_spacing) + 20.0f) * (_vg_interface)->scale_x)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
-        _fdrawimage((_vg_interface)->btn_run_on, bb_f2i((((((_vg_interface)->button_spacing * 2.0f) + 35.0f) + 54.0f) * (_vg_interface)->scale_x)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
+        _fdrawimage((_vg_interface)->btn_run_on, bb_f2i((((35.0f + ((_vg_interface)->button_spacing * 2.0f)) + 54.0f) * (_vg_interface)->scale_x)), bb_f2i(((screen_height - 35.0f) - 32.0f)), 0);
     }
     for (i = 0; i <= 2; i = i + 1) {
         __bbObjStore(&cur_avatar, (BBObj *)(((_vg_game)->local_player)->avatars[i]));
@@ -1377,9 +1340,6 @@ int32_t _fpaint_if(float screen_width, float screen_height, int32_t ecaterina_he
             _fline(bb_f2i(((box_x1 - 2.0f) * (_vg_interface)->scale_x)), bb_f2i((box_y1 * (_vg_interface)->scale_y)), bb_f2i(((box_x1 - 2.0f) * (_vg_interface)->scale_y)), bb_f2i(((box_y2 + 1.0f) * (_vg_interface)->scale_y)));
         }
     }
-    _ret = 0;
-    goto L_leave;
-L_leave:;
     __bbObjRelease((BBObj *)cur_avatar);
     return _ret;
 }
@@ -1391,12 +1351,10 @@ void _fdrawavataritems(struct _tavatar * cur_avatar, int32_t x, int32_t y) {
     (void)y;
     int32_t i = 0;
     (void)i;
-    while (i <= 2) {
+    for (i = 0; i <= 2; i = i + 1) {
         if ((cur_avatar)->items[i] != 0) {
             _fdrawimage((_vg_interface)->item_icons[(cur_avatar)->items[i]], x, y, 0);
             x = x + 16;
         }
-        i = i + 1;
     }
-    return;
 }

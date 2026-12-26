@@ -4,7 +4,6 @@
 Function glruntimeerror(message$)
     Graphics(640, 480, 16, 2)
     RuntimeError(message)
-    Return 0
 End Function
 
 ; === _fcopyxform @ 0x006250 (432 B) ===
@@ -17,12 +16,11 @@ Function copyxform(src_entity, dst_entity, tween)
     If tween = 0
         ShowEntity(dst_entity)
     EndIf
-    Return
 End Function
 
 ; === _fcurvevalue @ 0x006400 (96 B) ===
 Function curvevalue#(cur_val#, dest_val#, smooth)
-    cur_val = ((dest_val - cur_val) / Float(smooth)) + cur_val
+    cur_val = cur_val + ((dest_val - cur_val) / Float(smooth))
     Return cur_val
 End Function
 
@@ -116,7 +114,7 @@ Function createface(parent, double_sided)
     AddVertex(surf, -1.0, -1.0, 0.0, 0.0, 1.0, 1.0)
     AddTriangle(surf, 0, 1, 2)
     AddTriangle(surf, 0, 2, 3)
-    If double_sided <> 0
+    If double_sided
         AddTriangle(surf, 2, 1, 0)
         AddTriangle(surf, 3, 2, 0)
     EndIf
@@ -127,6 +125,7 @@ End Function
 Function getseqfilename$(prefix$, ext$)
     Local seq_num
     Local filename$
+    seq_num = 0
     Repeat
         seq_num = seq_num + 1
         filename = ((prefix + String("0", (3 - Len(Str(seq_num))))) + Str(seq_num)) + ext
@@ -168,8 +167,9 @@ Function readinivalue$(filename$, section$, key$, default_val$)
     EndIf
     If result <> ""
         Return result
+    Else
+        Return default_val
     EndIf
-    Return default_val
 End Function
 
 ; === _fwriteinivalue @ 0x007c90 (3264 B) ===
@@ -206,8 +206,8 @@ Function writeinivalue(filename$, section$, key$, value$)
     While line_end <> 0
         cur_line = Trim(Mid(contents, line_start, (line_end - line_start)))
         If cur_line <> ""
-            If ((Left(cur_line, 1) = "[") And (Right(cur_line, 1) = "]")) <> 0
-                If ((cur_section = upper_section) And (key_written = 0)) <> 0
+            If (Left(cur_line, 1) = "[") And (Right(cur_line, 1) = "]")
+                If (cur_section = upper_section) And (key_written = 0)
                     key_written = ini_createkey(file_handle, key, value)
                 EndIf
                 cur_section = Upper(ini_createsection(file_handle, cur_line))
@@ -217,7 +217,7 @@ Function writeinivalue(filename$, section$, key$, value$)
             Else
                 eq_pos = Instr(cur_line, "=", 1)
                 If eq_pos <> 0
-                    If ((cur_section = upper_section) And (Upper(Trim(Left(cur_line, (eq_pos - 1)))) = Upper(key))) <> 0
+                    If (cur_section = upper_section) And (Upper(Trim(Left(cur_line, (eq_pos - 1)))) = Upper(key))
                         If value <> ""
                             ini_createkey(file_handle, key, value)
                         EndIf
@@ -233,7 +233,7 @@ Function writeinivalue(filename$, section$, key$, value$)
     Wend
     If key_written = 0
         If sec_found = 0
-            __bbStrRelease(ini_createsection(file_handle, section))
+            ini_createsection(file_handle, section)
         EndIf
         ini_createkey(file_handle, key, value)
     EndIf
@@ -301,7 +301,7 @@ End Function
 Function floatstring$(value#, decimals)
     Local digits$
     Local digits_len
-    digits = Str(Int(((10.0 ^ Float(decimals)) * value)))
+    digits = Str(Int((value * (10.0 ^ Float(decimals)))))
     digits_len = Len(digits)
     If digits_len <= decimals
         digits = Right("000000", ((decimals + 1) - digits_len)) + digits
@@ -325,7 +325,7 @@ Function format$(value#, int_width, decimals)
     If frac_part > 0
         int_part = Int(Floor(abs_val))
     Else
-        int_part = Int((abs_val + 1e-06))
+        int_part = Int((abs_val + 0.000001))
     EndIf
     If value < 0.0
         sign_str = "-"
@@ -349,18 +349,17 @@ Function val#(input_str$)
     Local pos
     Local ch_code
     Local base
-    Local base_ch$
-    Local sel_code
+    result = 0.0
+    frac_div = 0
     sign = 1
     base = 10
     start_pos = Instr(input_str, "-", 1)
-    If start_pos <> 0
+    If start_pos
         sign = -1
     EndIf
     pos = Instr(input_str, "&", (start_pos + 1))
-    If pos <> 0
-        base_ch = Mid(input_str, (start_pos + 1), 1)
-        Select base_ch
+    If pos
+        Select Mid(input_str, (start_pos + 1), 1)
             Case "B", "b"
                 base = 2
                 start_pos = pos + 1
@@ -377,42 +376,43 @@ Function val#(input_str$)
     frac_div = 0
     For pos = start_pos + 1 To Len(input_str)
         ch_code = Asc(Mid(input_str, pos, 1))
-        sel_code = ch_code
-        Select sel_code
+        Select ch_code
             Case 44
+                Goto skip
             Case 45
                 sign = -sign
             Case 46
                 frac_div = 1
             Case 48, 49, 50, 51, 52, 53, 54, 55, 56, 57
                 result = ((result * Float(base)) + Float(ch_code)) - 48.0
-                If frac_div <> 0
+                If frac_div
                     frac_div = frac_div * base
                 EndIf
             Case 65, 66, 67, 68, 69, 60
                 If base = 16
                     result = ((result * Float(base)) + Float(ch_code)) - 55.0
-                    If frac_div <> 0
+                    If frac_div
                         frac_div = frac_div * base
                     EndIf
                 Else
-                    Goto L_7393
+                    Goto fini
                 EndIf
             Case 97, 98, 99, 100, 101, 102
                 If base = 16
                     result = ((result * Float(base)) + Float(ch_code)) - 87.0
-                    If frac_div <> 0
+                    If frac_div
                         frac_div = frac_div * base
                     EndIf
                 Else
-                    Goto L_7393
+                    Goto fini
                 EndIf
             Default
-                Goto L_7393
+                Goto fini
         End Select
+.skip
     Next
-.L_7393
-    If frac_div <> 0
+.fini
+    If frac_div
         result = result / Float(frac_div)
     EndIf
     Return result * Float(sign)
@@ -430,24 +430,23 @@ Function new_trim$(input_str$)
         Repeat
             start_pos = start_pos + 1
             ch = Mid(input_str, start_pos, 1)
-        Until ((ch <> " ") Or (start_pos = Len(input_str))) <> 0
+        Until (ch <> " ") Or (start_pos = Len(input_str))
         end_pos = Len(input_str) + 1
         Repeat
             end_pos = end_pos - 1
             ch = Mid(input_str, end_pos, 1)
-        Until ((ch <> " ") Or (end_pos = 1)) <> 0
+        Until (ch <> " ") Or (end_pos = 1)
         Return Mid(input_str, start_pos, (end_pos - (start_pos - 1)))
+    Else
+        Return ""
     EndIf
-    Return ""
 End Function
 
 ; === _fparsestring @ 0x00a310 (688 B) ===
 Function parsestring(input_str$, delim$)
     Local delim_pos
     gnumparsed = 0
-    ; __bbUndimArray(gparsedstr)
-    ; Dim gparsedstr(20)
-    ; __bbDimArray(gparsedstr)
+    Dim gparsedstr$(20)
     While Len(input_str) > 0
         delim_pos = Instr(input_str, delim, 1)
         If delim_pos = 0
@@ -458,7 +457,6 @@ Function parsestring(input_str$, delim$)
         input_str = Mid(input_str, (delim_pos + 1), -1)
         gnumparsed = gnumparsed + 1
     Wend
-    Return 0
 End Function
 
 ; === _fgetparsedstringcount @ 0x00a5c0 (48 B) ===
@@ -478,7 +476,7 @@ Function getrelativepath$(base_path$, target_path$)
     Local up_count
     Local i
     Local rel_path$
-    slash_pos = Int(instrrev(base_path, "\"))
+    slash_pos = Int(instrrev(base_path, "\", 0))
     If slash_pos > 0
         base_path = Left(base_path, (slash_pos - 1))
     EndIf
@@ -495,7 +493,7 @@ Function getrelativepath$(base_path$, target_path$)
             rel_path = target_path
             Exit
         EndIf
-        slash_pos = Int(instrrev(base_path, "\"))
+        slash_pos = Int(instrrev(base_path, "\", 0))
         If slash_pos = 0
             If Right(base_path, 1) <> ":"
                 Exit
@@ -509,7 +507,7 @@ Function getrelativepath$(base_path$, target_path$)
 End Function
 
 ; === _finstrrev @ 0x00abe0 (976 B) ===
-Function instrrev$(haystack$, needle$)
+Function instrrev$(haystack$, needle$, p_2)
     Local remaining$
     Local prefix$
     remaining = haystack

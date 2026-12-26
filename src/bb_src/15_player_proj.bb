@@ -1,9 +1,9 @@
 ; Auto-lifted from vog.exe RT_RCDATA/1111 — module 15_player_proj (functions 494..527)
 
 ; === _fcreateplayer @ 0x043dc0 (496 B) ===
-Function createplayer.player*(player_list.player*, name$, id)
-    Local new_player.player*
-    Local cur_player.player*
+Function createplayer.player(player_list.player, name$, id)
+    Local new_player.player
+    Local cur_player.player
     new_player = New player
     new_player\name = name
     If id = 0
@@ -21,8 +21,8 @@ Function createplayer.player*(player_list.player*, name$, id)
 End Function
 
 ; === _fdeleteplayer @ 0x043fb0 (448 B) ===
-Function deleteplayer.player*(player_list.player*, target_player.player*)
-    Local cur_player.player*
+Function deleteplayer.player(player_list.player, target_player.player)
+    Local cur_player.player
     cur_player = player_list
     If cur_player <> Null
         If target_player = cur_player
@@ -43,8 +43,8 @@ Function deleteplayer.player*(player_list.player*, target_player.player*)
 End Function
 
 ; === _fgetuniqueplayername @ 0x044170 (1152 B) ===
-Function getuniqueplayername$(player_list.player*, name$)
-    Local existing_player.player*
+Function getuniqueplayername$(player_list.player, name$)
+    Local existing_player.player
     Local suffix$
     Local zero_pos
     Local suffix_num
@@ -53,7 +53,7 @@ Function getuniqueplayername$(player_list.player*, name$)
     While existing_player <> Null
         suffix = "001"
         zero_pos = Instr(name, "0", 1)
-        If zero_pos <> 0
+        If zero_pos
             suffix_num = Int(Mid(name, zero_pos, -1))
             suffix_num = suffix_num + 1
             suffix_str = Str(suffix_num)
@@ -67,20 +67,19 @@ Function getuniqueplayername$(player_list.player*, name$)
 End Function
 
 ; === _fgetplayeravatarbyclass @ 0x0445f0 (176 B) ===
-Function getplayeravatarbyclass.avatar*(plr.player*, avatar_class)
+Function getplayeravatarbyclass.avatar(plr.player, avatar_class)
     Local i
-    While i <= (plr\avatar_count - 1)
-        If plr\avatars(i)\avatar_class = avatar_class
-            Return plr\avatars(i)
+    For i = 0 To plr\avatar_count - 1
+        If plr\avatars[i]\avatar_class = avatar_class
+            Return plr\avatars[i]
         EndIf
-        i = i + 1
-    Wend
+    Next
     Return Null
 End Function
 
 ; === _fgetplayerbyname @ 0x0446a0 (336 B) ===
-Function getplayerbyname.player*(player_list.player*, name$)
-    Local cur_player.player*
+Function getplayerbyname.player(player_list.player, name$)
+    Local cur_player.player
     cur_player = player_list
     While cur_player <> Null
         If cur_player\name = name
@@ -92,8 +91,8 @@ Function getplayerbyname.player*(player_list.player*, name$)
 End Function
 
 ; === _fgetplayerbyid @ 0x0447f0 (240 B) ===
-Function getplayerbyid.player*(player_list.player*, id)
-    Local cur_player.player*
+Function getplayerbyid.player(player_list.player, id)
+    Local cur_player.player
     cur_player = player_list
     While cur_player <> Null
         If cur_player\id = id
@@ -105,55 +104,53 @@ Function getplayerbyid.player*(player_list.player*, id)
 End Function
 
 ; === _fcreatemanabolt @ 0x0448e0 (416 B) ===
-Function createmanabolt.manabolt*(supercharged)
-    Local bolt.manabolt*
+Function createmanabolt.manabolt(supercharged)
+    Local bolt.manabolt
     bolt = New manabolt
     bolt\entity = CopyEntity(g_res\manabolt_mesh, 0)
     bolt\trail_emitter = createmanaboltemitter(bolt\entity)
     emitterplay(bolt\trail_emitter, 9999999.0, 0)
     bolt\supercharged = supercharged
-    If bolt\supercharged <> 0
+    If bolt\supercharged
         ScaleEntity(bolt\entity, 2.5, 2.5, 2.5, 0)
     EndIf
     Return bolt
 End Function
 
 ; === _fshotmanabolt @ 0x044a80 (240 B) ===
-Function shotmanabolt(bolt.manabolt*, x#, y#, z#, dir_x#, dir_y#, dir_z#)
+Function shotmanabolt(bolt.manabolt, x#, y#, z#, dir_x#, dir_y#, dir_z#)
     HideEntity(bolt\entity)
     PositionEntity(bolt\entity, x, y, z, 0)
     AlignToVector(bolt\entity, dir_x, dir_y, dir_z, 3, 1.0)
     ShowEntity(bolt\entity)
     bolt\launched = 1
     bolt\life = 2.0
-    Return 0
 End Function
 
 ; === _fdestroymanabolt @ 0x044b70 (192 B) ===
-Function destroymanabolt(bolt.manabolt*)
+Function destroymanabolt(bolt.manabolt)
     If bolt\seek_emitter <> Null
         emittersetseek(bolt\seek_emitter, 0, 0.0)
     EndIf
     emitterstop(bolt\trail_emitter)
     FreeEntity(bolt\entity)
     Delete bolt
-    Return 0
 End Function
 
 ; === _fupdatemanabolts @ 0x044c30 (1744 B) ===
 Function updatemanabolts(check_collisions)
-    Local bolt.manabolt*
-    Local hit_emitter.temitter*
-    Local hit_entity.gentity*
-    Local hit_avatar.avatar*
+    Local bolt.manabolt
+    Local hit_emitter.temitter
+    Local hit_entity.gentity
+    Local hit_avatar.avatar
     For bolt = Each manabolt
-        If bolt\launched <> 0
-            If check_collisions <> 0
+        If bolt\launched
+            If check_collisions
                 If CountCollisions(bolt\entity) > 0
                     hit_emitter = Null
                     hit_entity = findgentitybyent(g_game\world, CollisionEntity(bolt\entity, 1))
                     If hit_entity <> Null
-                        If bolt\supercharged <> 0
+                        If bolt\supercharged
                             entityhurt(hit_entity, 100.0, 2)
                         Else
                             entityhurt(hit_entity, 20.0, 1)
@@ -194,12 +191,11 @@ Function updatemanabolts(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearmanabolts @ 0x045300 (304 B) ===
 Function clearmanabolts()
-    Local bolt.manabolt*
+    Local bolt.manabolt
     For bolt = Each manabolt
         If bolt\seek_emitter <> Null
             emittersetseek(bolt\seek_emitter, 0, 0.0)
@@ -208,13 +204,12 @@ Function clearmanabolts()
         FreeEntity(bolt\entity)
         Delete bolt
     Next
-    Return
 End Function
 
 ; === _fcreatemanaboltemitter @ 0x045430 (688 B) ===
-Function createmanaboltemitter.temitter*(parent_entity)
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createmanaboltemitter.temitter(parent_entity)
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(parent_entity, 0)
     particle_def = emittergetparticledef(emitter)
     particledefentity(particle_def, g_res\mana_sprite)
@@ -233,9 +228,9 @@ Function createmanaboltemitter.temitter*(parent_entity)
 End Function
 
 ; === _fcreatemanabolthitemitter @ 0x0456e0 (688 B) ===
-Function createmanabolthitemitter.temitter*()
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createmanabolthitemitter.temitter()
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(0, 0)
     particle_def = emittergetparticledef(emitter)
     particledefentity(particle_def, g_res\mana_sprite)
@@ -254,9 +249,9 @@ Function createmanabolthitemitter.temitter*()
 End Function
 
 ; === _fcreatemanabolthealemitter @ 0x045990 (688 B) ===
-Function createmanabolthealemitter.temitter*()
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createmanabolthealemitter.temitter()
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(0, 0)
     particle_def = emittergetparticledef(emitter)
     particledefentity(particle_def, g_res\mana_sprite)
@@ -276,7 +271,7 @@ End Function
 
 ; === _fshotfirebolt @ 0x045c40 (384 B) ===
 Function shotfirebolt(x#, y#, z#, dir_x#, dir_y#, dir_z#)
-    Local bolt.firebolt*
+    Local bolt.firebolt
     bolt = New firebolt
     bolt\entity = CopyEntity(g_res\firebolt_mesh, 0)
     HideEntity(bolt\entity)
@@ -284,16 +279,15 @@ Function shotfirebolt(x#, y#, z#, dir_x#, dir_y#, dir_z#)
     AlignToVector(bolt\entity, dir_x, dir_y, dir_z, 3, 1.0)
     ShowEntity(bolt\entity)
     bolt\life = 4.0
-    Return
 End Function
 
 ; === _fupdatefirebolts @ 0x045dc0 (976 B) ===
 Function updatefirebolts(check_collisions)
-    Local bolt.firebolt*
-    Local hit_entity.gentity*
-    Local hit_avatar.avatar*
+    Local bolt.firebolt
+    Local hit_entity.gentity
+    Local hit_avatar.avatar
     For bolt = Each firebolt
-        If check_collisions <> 0
+        If check_collisions
             If CountCollisions(bolt\entity) > 0
                 bolt\life = 0.0
                 hit_entity = findgentitybyent(g_game\world, CollisionEntity(bolt\entity, 1))
@@ -321,22 +315,20 @@ Function updatefirebolts(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearfirebolts @ 0x046190 (176 B) ===
 Function clearfirebolts()
-    Local bolt.firebolt*
+    Local bolt.firebolt
     For bolt = Each firebolt
         FreeEntity(bolt\entity)
         Delete bolt
     Next
-    Return
 End Function
 
 ; === _fshotspitslime @ 0x046240 (384 B) ===
 Function shotspitslime(x#, y#, z#, dir_x#, dir_y#, dir_z#)
-    Local slime.spitslime*
+    Local slime.spitslime
     slime = New spitslime
     slime\entity = CopyEntity(g_res\spitslime_mesh, 0)
     HideEntity(slime\entity)
@@ -344,17 +336,16 @@ Function shotspitslime(x#, y#, z#, dir_x#, dir_y#, dir_z#)
     AlignToVector(slime\entity, dir_x, dir_y, dir_z, 3, 1.0)
     ShowEntity(slime\entity)
     slime\life = 4.0
-    Return 0
 End Function
 
 ; === _fupdatespitslimes @ 0x0463c0 (1680 B) ===
 Function updatespitslimes(check_collisions)
-    Local slime.spitslime*
-    Local hit_entity.gentity*
-    Local hit_avatar.avatar*
-    Local hit_emitter.temitter*
+    Local slime.spitslime
+    Local hit_entity.gentity
+    Local hit_avatar.avatar
+    Local hit_emitter.temitter
     For slime = Each spitslime
-        If check_collisions <> 0
+        If check_collisions
             If CountCollisions(slime\entity) > 0
                 slime\life = 0.0
                 hit_entity = findgentitybyent(g_game\world, CollisionEntity(slime\entity, 1))
@@ -369,8 +360,7 @@ Function updatespitslimes(check_collisions)
                 PositionEntity(hit_emitter\parent, EntityX(slime\entity, 0), EntityY(slime\entity, 0), EntityZ(slime\entity, 0), 0)
                 AlignToVector(hit_emitter\parent, CollisionNX(slime\entity, 1), CollisionNY(slime\entity, 1), CollisionNZ(slime\entity, 1), 2, 1.0)
                 emitterplay(hit_emitter, 0.15000001, 0)
-                t_18 = Rand(0, 1)
-                playgsound(g_res\spitplant_fire_sounds(t_18), slime\entity, 0.0, 1.0, 0.0, 0)
+                playgsound(g_res\spitplant_fire_sounds[(Rand(0, 1))], slime\entity, 0.0, 1.0, 0.0, 0)
             EndIf
         Else
             TurnEntity(slime\entity, 0.0, 0.0, 360.0 * g_fdeltatime, 0)
@@ -389,23 +379,21 @@ Function updatespitslimes(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearspitslimes @ 0x046a50 (176 B) ===
 Function clearspitslimes()
-    Local slime.spitslime*
+    Local slime.spitslime
     For slime = Each spitslime
         FreeEntity(slime\entity)
         Delete slime
     Next
-    Return
 End Function
 
 ; === _fcreatespitslimehitemitter @ 0x046b00 (688 B) ===
-Function createspitslimehitemitter.temitter*()
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createspitslimehitemitter.temitter()
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(0, 0)
     particle_def = emittergetparticledef(emitter)
     particledefentity(particle_def, g_res\spitslime_sprite)
@@ -425,7 +413,7 @@ End Function
 
 ; === _fshotfallingrock @ 0x046db0 (320 B) ===
 Function shotfallingrock(x#, y#, z#)
-    Local rock.fallingrock*
+    Local rock.fallingrock
     rock = New fallingrock
     rock\entity = CopyEntity(getfallingrockmesh(), 0)
     HideEntity(rock\entity)
@@ -433,17 +421,16 @@ Function shotfallingrock(x#, y#, z#)
     ShowEntity(rock\entity)
     rock\vel_y = 0.0
     rock\life = 5.0
-    Return 0
 End Function
 
 ; === _fupdatefallingrocks @ 0x046ef0 (1776 B) ===
 Function updatefallingrocks(check_collisions)
-    Local rock.fallingrock*
-    Local hit_entity.gentity*
-    Local hit_avatar.avatar*
-    Local hit_emitter.temitter*
+    Local rock.fallingrock
+    Local hit_entity.gentity
+    Local hit_avatar.avatar
+    Local hit_emitter.temitter
     For rock = Each fallingrock
-        If check_collisions <> 0
+        If check_collisions
             If CountCollisions(rock\entity) > 0
                 rock\life = 0.0
                 hit_entity = findgentitybyent(g_game\world, CollisionEntity(rock\entity, 1))
@@ -478,23 +465,21 @@ Function updatefallingrocks(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearfallingrocks @ 0x0475e0 (176 B) ===
 Function clearfallingrocks()
-    Local rock.fallingrock*
+    Local rock.fallingrock
     For rock = Each fallingrock
         FreeEntity(rock\entity)
         Delete rock
     Next
-    Return
 End Function
 
 ; === _fcreatefallingrockhitemitter @ 0x047690 (688 B) ===
-Function createfallingrockhitemitter.temitter*()
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createfallingrockhitemitter.temitter()
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(0, 0)
     particle_def = emittergetparticledef(emitter)
     particledefentity(particle_def, g_res\rock_fragment_sprite)
@@ -514,7 +499,7 @@ End Function
 
 ; === _fshotfireball @ 0x047940 (672 B) ===
 Function shotfireball(x#, y#, z#, vel_x#, vel_y#, vel_z#)
-    Local ball.fireball*
+    Local ball.fireball
     ball = New fireball
     ball\entity = CopyEntity(getfireballmesh(), 0)
     HideEntity(ball\entity)
@@ -530,12 +515,11 @@ Function shotfireball(x#, y#, z#, vel_x#, vel_y#, vel_z#)
     ball\life = 4.0
     ball\bounce_count = 0
     playgsound(g_res\fireball_shot_sound, ball\entity, 0.0, 1.0, 0.0, 0)
-    Return 0
 End Function
 
 ; === _fupdatefireballs @ 0x047be0 (3072 B) ===
 Function updatefireballs(check_collisions)
-    Local ball.fireball*
+    Local ball.fireball
     Local col_count
     Local ent
     Local vel_dot#
@@ -546,11 +530,11 @@ Function updatefireballs(check_collisions)
     Local damping#
     Local speed_sq#
     Local i
-    Local cur_avatar.avatar*
+    Local cur_avatar.avatar
     Local dist
-    Local explosion_emitter.temitter*
+    Local explosion_emitter.temitter
     For ball = Each fireball
-        If check_collisions <> 0
+        If check_collisions
             col_count = CountCollisions(ball\entity)
             If col_count > 0
                 ent = CollisionEntity(ball\entity, 1)
@@ -560,7 +544,7 @@ Function updatefireballs(check_collisions)
                 norm_vel_z = CollisionNZ(ball\entity, 1) * vel_dot
                 bounce_factor = 1.2
                 ball\vel_x = ball\vel_x - (norm_vel_x * bounce_factor)
-                ball\vel_y = ball\vel_y - ((bounce_factor + 0.2) * norm_vel_y)
+                ball\vel_y = ball\vel_y - (norm_vel_y * (bounce_factor + 0.2))
                 ball\vel_z = ball\vel_z - (norm_vel_z * bounce_factor)
                 damping = 28.0 * g_fdeltatime
                 If damping > 1.0
@@ -570,9 +554,9 @@ Function updatefireballs(check_collisions)
                 ball\vel_y = ball\vel_y * damping
                 ball\vel_z = ball\vel_z * damping
                 speed_sq = ((ball\vel_x ^ 2.0) + (ball\vel_y ^ 2.0)) + (ball\vel_z ^ 2.0)
-                If (((EntityName(ent) <> "shieldenergy") And (EntityName(ent) <> "shieldcol")) And (ball\bounce_count = 0)) <> 0
+                If ((EntityName(ent) <> "shieldenergy") And (EntityName(ent) <> "shieldcol")) And (ball\bounce_count = 0)
                     For i = 0 To g_game\local_player\avatar_count - 1
-                        cur_avatar = g_game\local_player\avatars(i)
+                        cur_avatar = g_game\local_player\avatars[i]
                         If cur_avatar\is_dead = 0
                             dist = Int(EntityDistance(cur_avatar\entity, ball\entity))
                             If Float(dist) < 2.0
@@ -582,7 +566,7 @@ Function updatefireballs(check_collisions)
                     Next
                     ball\life = ball\life / 2.0
                 EndIf
-                If ((speed_sq > 5.0) And (ball\bounce_count = 0)) <> 0
+                If (speed_sq > 5.0) And (ball\bounce_count = 0)
                     explosion_emitter = createfireballexplosion(0)
                     ent = emittergetparent(explosion_emitter)
                     PositionEntity(ent, EntityX(ball\entity, 0), EntityY(ball\entity, 0), EntityZ(ball\entity, 0), 0)
@@ -609,29 +593,26 @@ Function updatefireballs(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearfireballs @ 0x0487e0 (224 B) ===
 Function clearfireballs()
-    Local ball.fireball*
+    Local ball.fireball
     For ball = Each fireball
         freeemitter(ball\fire_emitter)
         freeemitter(ball\smoke_emitter)
         FreeEntity(ball\entity)
         Delete ball
     Next
-    Return
 End Function
 
 ; === _fcreatefireballsmoke @ 0x0488c0 (688 B) ===
-Function createfireballsmoke.temitter*(parent_entity)
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createfireballsmoke.temitter(parent_entity)
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(parent_entity, 0)
     particle_def = emittergetparticledef(emitter)
-    t_3 = getsmokesprite()
-    particledefentity(particle_def, t_3)
+    particledefentity(particle_def, getsmokesprite())
     particledefsizes(particle_def, 0.30000001, 0.5, 2.0, 2.2)
     particledefcolors(particle_def, 255.0, 255.0, 255.0, 255.0, 255.0, 255.0)
     particledeflifes(particle_def, 1.0, 1.5)
@@ -647,13 +628,12 @@ Function createfireballsmoke.temitter*(parent_entity)
 End Function
 
 ; === _fcreatefireballfire @ 0x048b70 (688 B) ===
-Function createfireballfire.temitter*(parent_entity)
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createfireballfire.temitter(parent_entity)
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(parent_entity, 0)
     particle_def = emittergetparticledef(emitter)
-    t_3 = getfiresprite1()
-    particledefentity(particle_def, t_3)
+    particledefentity(particle_def, getfiresprite1())
     particledefsizes(particle_def, 0.5, 0.60000002, 0.2, 0.30000001)
     particledefcolors(particle_def, 255.0, 255.0, 255.0, 0.0, 0.0, 0.0)
     particledeflifes(particle_def, 0.60000002, 0.69999999)
@@ -669,13 +649,12 @@ Function createfireballfire.temitter*(parent_entity)
 End Function
 
 ; === _fcreatefireballexplosion @ 0x048e20 (656 B) ===
-Function createfireballexplosion.temitter*(parent_entity)
-    Local emitter.temitter*
-    Local particle_def.tparticle_def*
+Function createfireballexplosion.temitter(parent_entity)
+    Local emitter.temitter
+    Local particle_def.tparticle_def
     emitter = createemitter(parent_entity, 0)
     particle_def = emittergetparticledef(emitter)
-    t_3 = getfiresprite1()
-    particledefentity(particle_def, t_3)
+    particledefentity(particle_def, getfiresprite1())
     particledefsizes(particle_def, 0.80000001, 1.0, 0.2, 0.30000001)
     particledefcolors(particle_def, 255.0, 255.0, 255.0, 0.0, 0.0, 0.0)
     particledeflifes(particle_def, 0.89999998, 1.0)
@@ -691,7 +670,7 @@ End Function
 
 ; === _fshothomingbat @ 0x0490b0 (592 B) ===
 Function shothomingbat(x#, y#, z#, pitch#, yaw#, roll#, target_entity)
-    Local bat.homingbat*
+    Local bat.homingbat
     bat = New homingbat
     bat\entity = CreateSprite(0)
     ScaleSprite(bat\entity, 0.30000001, 0.30000001)
@@ -707,18 +686,17 @@ Function shothomingbat(x#, y#, z#, pitch#, yaw#, roll#, target_entity)
     bat\anim_timer = 0.0
     bat\anim_frame = 0
     EntityTexture(bat\entity, gethomingbattexture(), bat\anim_frame, 0)
-    Return
 End Function
 
 ; === _fupdatehomingbats @ 0x049300 (1872 B) ===
 Function updatehomingbats(check_collisions)
-    Local bat.homingbat*
-    Local hit_avatar.avatar*
+    Local bat.homingbat
+    Local hit_avatar.avatar
     Local dx#
     Local dy#
     Local dz#
     For bat = Each homingbat
-        If check_collisions <> 0
+        If check_collisions
             If bat\homing_timer < 0.0
                 If CountCollisions(bat\entity) > 0
                     bat\life = 0.0
@@ -734,7 +712,7 @@ Function updatehomingbats(check_collisions)
                 bat\life = 0.0
             EndIf
             If bat\life > 0.0
-                bat\anim_timer = (g_fdeltatime * 8.0) + bat\anim_timer
+                bat\anim_timer = bat\anim_timer + (g_fdeltatime * 8.0)
                 While bat\anim_timer >= 1.0
                     bat\anim_frame = bat\anim_frame + 1
                     If bat\anim_frame > 3
@@ -750,7 +728,7 @@ Function updatehomingbats(check_collisions)
                     dz = EntityZ(bat\target_entity, 0) - EntityZ(bat\entity, 0)
                     AlignToVector(bat\entity, dx, dy, dz, 3, 3.0 * g_fdeltatime)
                     EntityType(bat\entity, 11, 0)
-                    bat\speed = (3.0 * g_fdeltatime) + bat\speed
+                    bat\speed = bat\speed + (3.0 * g_fdeltatime)
                     If bat\speed > 8.0
                         bat\speed = 8.0
                     EndIf
@@ -767,15 +745,13 @@ Function updatehomingbats(check_collisions)
             EndIf
         EndIf
     Next
-    Return
 End Function
 
 ; === _fclearhomingbats @ 0x049a50 (176 B) ===
 Function clearhomingbats()
-    Local bat.homingbat*
+    Local bat.homingbat
     For bat = Each homingbat
         FreeEntity(bat\entity)
         Delete bat
     Next
-    Return
 End Function

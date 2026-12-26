@@ -1,6 +1,6 @@
-# Vampiromania - O Game (Decompilation)
+# Vampiromania - O Game (Semantic Decompilation)
 
-Clean-room decompilation of ***Vampiromania - O Game*** (PC, 2002, Green Land Studios / Brasoft Studios).
+Clean-room **semantic decompilation** (complete source lift, **not** a byte-matching recompile of `vog.exe`) of ***Vampiromania - O Game*** (PC, 2002, Green Land Studios / Brasoft Studios).
 
 ## Copyright Notice
 
@@ -11,6 +11,14 @@ This repository contains **only** recovered source code, type/runtime headers, a
 - **Game logic (`src/game/` & `src/bb_src/`):** All **639 functions** (`442,096` bytes of compiled Blitz3D `RT_RCDATA/1111` x86 code) recovered across all **21 source modules** (`00_main` through `20_vcr_controls_app`), provided as both portable 64-bit ISO C11 (`src/game/*.c`) and human-readable BlitzBasic (`src/bb_src/*.bb`).
 - **Types, globals & `Data` tables (`src/bb/`):** All **87** Blitz3D Types (`bb_types.h`), **85** globals and **3** global arrays (`bb_globals.h`, `vog_globals.c`), **295** Blitz3D runtime API declarations (`bb_runtime.h`), and all **2,732** `Data` items (`bb_data.c`).
 - **`blitzsys.dll` (`src/blitzsys/`):** Clean-room portable C11 implementation of all `blitzsys.dll` exports used by the game (INI reading/writing, directory/file helpers, system time/cursor wrappers).
+
+## Methodology: Semantic Decompilation vs. Byte-Matching
+
+This project is a **semantic decompilation**, not a byte-for-byte matching rebuild of the original 2002 Windows executable (`vog.exe`):
+
+- **Why semantic lifting fits Blitz3D:** Unlike heavily optimizing C/C++ compilers targeting stripped console or Win32 binaries, the closed-source 2002 Blitz3D compiler emits straightforward, unoptimized stack-based x86 inside `RT_RCDATA/1111` while preserving all original function names, Type structures, global names, and `Data` tables. Every control-flow construct, expression, type, and runtime call can therefore be lifted 1-to-1 into strongly typed, portable 64-bit ISO C11 (`src/game/`) and BlitzBasic (`src/bb_src/`).
+- **Diminishing returns of exact byte-matching:** Chasing byte-identical output against a proprietary, Windows-only 2002 compiler yields steep diminishing returns — spending disproportionate effort matching legacy instruction selection, alignment padding, or compiler quirks often forces unnatural code patterns while adding zero extra readability, zero 64-bit portability, and zero practical value for modding or native preservation.
+- **Verification:** Instead of original-compiler hash matching, fidelity is verified by 100% function/data coverage (`639/639` functions, `2,732` `Data` entries), clean standalone ISO C11 compilation (`make check`), **26 automated semantic and gameplay regression self-tests**, and a full start-to-finish playthrough across all 10 stages in [`vampiromania-port-public`](https://github.com/experimentos-aleatorios/vampiromania-port-public).
 
 ## Verified Retail Checksums
 
